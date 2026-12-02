@@ -101,7 +101,7 @@ function Rob() {
                             </p>
                         </div>
                         <div className="experience-item">
-                            <h3>Undergraduate Teaching Assistant</h3>
+                            <h3>Undergrad Teaching Assistant</h3>
                             <p className="experience-meta">UVA Department of Computer Science • August 2023 - May 2025</p>
                             <p className="experience-description">
                                 - Assisted the teaching of various CS courses including Intro to Programming, Data Structures and Algorithms I,
