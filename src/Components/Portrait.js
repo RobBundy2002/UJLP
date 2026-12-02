@@ -12,7 +12,7 @@ function Portrait({ src, name, className = '' }) {
     } : crop ? {
         width: `${crop.width}%`,
         left: `${crop.left}%`,
-        top: `${crop.top}%`,
+        '--portrait-top': crop.top / 100,
     } : undefined;
 
     return (

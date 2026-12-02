@@ -29,9 +29,8 @@ const server = http.createServer((req, res) => {
             assert.equal(Object.keys(manuscript.footnotes).length, slug === 'unequalopportunity' ? 54 : 34);
             await page.goto(`${base}/${slug}`, {waitUntil:'domcontentloaded'});
             console.log('Checking', slug);
-            await page.locator('.pdf-object').waitFor();
-            assert.equal(await page.getByRole('tab', { name: 'Original PDF', exact: true }).getAttribute('aria-selected'), 'true');
-            await page.getByRole('tab', { name: 'Read online', exact: true }).click();
+            assert.equal(await page.getByRole('tab', { name: 'Read online', exact: true }).getAttribute('aria-selected'), 'true');
+            assert.equal(await page.locator('.reading-paper').count(), 1);
             await page.locator('.article-reader-text').waitFor();
             assert.equal(await page.locator('.article-endnotes li').count(), Object.keys(manuscript.footnotes).length);
             const toc = page.locator('.article-desktop-contents');

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { newStaffMembers, willStaffMember } from '../Data/staffData';
+import React from 'react';
+import { useBrowserState } from '../Hooks/useBrowserState';
+import { teamRosters } from '../Data/people';
 import { Link } from 'react-router-dom';
 import '../Styling/About.css';
 import '../Styling/Home.css';
@@ -8,10 +9,8 @@ import Timeline from '../Components/Timeline';
 import Portrait from '../Components/Portrait';
 import { PrintingPressIntro } from '../Components/JournalCinema';
 import ParticleBackground from '../Components/ParticleBackground';
-import shelbyImg from '../ProfilePictures/Shelby.jpeg';
-import derekImg from '../ProfilePictures/Derek.png';
-import robImg from '../ProfilePictures/Rob.jpg';
-import evanImg from '../ProfilePictures/Evan.jpeg';
+
+const pastRosters = teamRosters.slice(1);
 
 const teamRoleOrder = [
     'executive-editor',
@@ -44,10 +43,25 @@ const compareTeamMembers = (left, right) => {
     return String(left.id).localeCompare(String(right.id), undefined, { sensitivity: 'base' });
 };
 
-const caseyStaffMember = newStaffMembers.find(member => member.id === 'casey-pita');
+function TeamMemberCard({ member }) {
+    return <div className="team-member-card jh-roster-member visible">
+        <Portrait src={member.img} name={member.name} className="team-member-photo" />
+        <div className="team-member-info">
+            <h3>{member.link ? <Link to={member.link} className="author-link">{member.name}</Link> : member.name}</h3>
+            <span className="team-member-role">{member.role}</span>
+        </div>
+    </div>;
+}
 
 function About() {
-    const [activeFilter, setActiveFilter] = useState('all');
+    const [activeFilter, setActiveFilter] = useBrowserState('ujlp:team-role', 'all', 'sessionStorage');
+    const roster = teamRosters[0];
+    const [historyYear, setHistoryYear] = useBrowserState('ujlp:team-history-year', '', 'sessionStorage');
+    const historicalRoster = pastRosters.find(item => item.year === historyYear);
+    const historicalMembers = historicalRoster ? [
+        ...historicalRoster.leaders.map(id => historicalRoster.members.find(member => member.id === id)).filter(Boolean),
+        ...historicalRoster.members.filter(member => !historicalRoster.leaders.includes(member.id)).sort(compareTeamMembers),
+    ] : [];
 
     return (
         <div className="about-container jh-page jh-about fade-in">
@@ -88,65 +102,14 @@ function About() {
                         <span>Meet the students guiding the Journal’s editorial vision, operations, research, and digital work.</span>
                     </div>
                     <div className="leadership-grid jh-leadership-grid">
-                        <div className="leader-card">
-                            <div className="jh-leader-thumbnail">
-                                <Portrait src={derekImg} name="Derek Tsai" />
-                            </div>
+                        {roster.leaders.map(id => roster.members.find(member => member.id === id)).filter(Boolean).map(member => <div className="leader-card" key={member.id}>
+                            <div className="jh-leader-thumbnail"><Portrait src={member.img} name={member.name} /></div>
                             <div className="leader-info">
-                                <h3><Link to="/author/derek" className="author-link">Derek Tsai</Link></h3>
-                                <span className="leader-role">Editor-in-Chief</span>
-                                <p>Derek Tsai leads the Undergraduate Journal of Law and Politics, setting editorial vision, overseeing all operations, and representing the organization in official capacities.</p>
+                                <h3><Link to={member.link} className="author-link">{member.name}</Link></h3>
+                                <span className="leader-role">{member.role}</span>
+                                {member.bio && <p>{member.bio}</p>}
                             </div>
-                        </div>
-                        <div className="leader-card">
-                            <div className="jh-leader-thumbnail">
-                                <Portrait src={shelbyImg} name="Shelby Eliasek" />
-                            </div>
-                            <div className="leader-info">
-                                <h3><Link to="/author/shelby" className="author-link">Shelby Eliasek</Link></h3>
-                                <span className="leader-role">Director of Operations</span>
-                                <p>Shelby Eliasek manages logistics, events, and organizational strategy, ensuring the smooth day-to-day functioning of the Journal.</p>
-                            </div>
-                        </div>
-                        <div className="leader-card">
-                            <div className="jh-leader-thumbnail">
-                                <Portrait src={evanImg} name="Evan Proudkii" />
-                            </div>
-                            <div className="leader-info">
-                                <h3><Link to="/author/evan" className="author-link">Evan Proudkii</Link></h3>
-                                <span className="leader-role">Managing Editor</span>
-                                <p>Evan Proudkii coordinates editorial workflows, supports writers and editors, and ensures the quality and timely publication of all articles.</p>
-                            </div>
-                        </div>
-                        <div className="leader-card">
-                            <div className="jh-leader-thumbnail">
-                                <Portrait src={willStaffMember.img} name="Will Olszewski" />
-                            </div>
-                            <div className="leader-info">
-                                <h3><Link to="/author/will" className="author-link">Will Olszewski</Link></h3>
-                                <span className="leader-role">{willStaffMember.role}</span>
-                                <p>Will Olszewski leads legal research initiatives and ensures the accuracy and integrity of legal content.</p>
-                            </div>
-                        </div>
-                        <div className="leader-card">
-                            <div className="jh-leader-thumbnail">
-                                <Portrait src={caseyStaffMember.img} name={caseyStaffMember.name} />
-                            </div>
-                            <div className="leader-info">
-                                <h3><Link to={caseyStaffMember.link} className="author-link">{caseyStaffMember.name}</Link></h3>
-                                <span className="leader-role">{caseyStaffMember.role}</span>
-                            </div>
-                        </div>
-                        <div className="leader-card">
-                            <div className="jh-leader-thumbnail">
-                                <Portrait src={robImg} name="Rob Bundy" />
-                            </div>
-                            <div className="leader-info">
-                                <h3><Link to="/author/rob" className="author-link">Rob Bundy</Link></h3>
-                                <span className="leader-role">Director of Technology</span>
-                                <p>Rob Bundy manages technical infrastructure and ensures seamless digital experiences for all platforms.</p>
-                            </div>
-                        </div>
+                        </div>)}
                     </div>
                 </div>
             </section>
@@ -207,38 +170,17 @@ function About() {
                     </div>
                     <div>
                         {(() => {
-                            const teamMembers = [
-                                ...newStaffMembers.filter(member => member.id !== caseyStaffMember.id),
-                                // { id: 'comingsoon1', img: require('../ProfilePictures/ComingSoon.jpg'), name: 'Coming Soon', link: '/author/comingsoon1', types: ['executive-editor'], role: 'Executive Editor' },
-                                // { id: 'comingsoon5', img: require('../ProfilePictures/ComingSoon.jpg'), name: 'Coming Soon', link: '/author/comingsoon5', types: ['staff-writer'], role: 'Staff Writer' },
-                                // { id: 'comingsoon6', img: require('../ProfilePictures/ComingSoon.jpg'), name: 'Coming Soon', link: '/author/comingsoon6', types: ['staff-writer'], role: 'Staff Writer' },
-                                // { id: 'comingsoon7', img: require('../ProfilePictures/ComingSoon.jpg'), name: 'Coming Soon', link: '/author/comingsoon7', types: ['event-coordinator'], role: 'Event Coordinator' },
-                                // { id: 'comingsoon8', img: require('../ProfilePictures/ComingSoon.jpg'), name: 'Coming Soon', link: '/author/comingsoon8', types: ['event-coordinator'], role: 'Event Coordinator' },
-                                // { id: 'comingsoon14', img: require('../ProfilePictures/ComingSoon.jpg'), name: 'Coming Soon', link: '/author/comingsoon8', types: ['event-coordinator'], role: 'Event Coordinator' },
-                                // { id: 'comingsoon10', img: require('../ProfilePictures/ComingSoon.jpg'), name: 'Coming Soon', link: '/author/comingsoon10', types: ['staff-writer'], role: 'Staff Writer' },
-                                // { id: 'comingsoon11', img: require('../ProfilePictures/ComingSoon.jpg'), name: 'Coming Soon', link: '/author/comingsoon11', types: ['event-coordinator'], role: 'Event Coordinator' },
-                            ];
+                            const teamMembers = roster.members.filter(member => !roster.leaders.includes(member.id));
 
                             const filtered = teamMembers
-                                .filter(m => activeFilter === 'all' || m.types.includes(activeFilter))
+                                .filter(m => activeFilter === 'all' || m.types?.includes(activeFilter))
                                 .sort(compareTeamMembers);
                             const gridClass = `team-members-grid ${filtered.length === 2 ? 'two-up' : ''}`.trim();
 
                             return (
                                 <div className={`${gridClass} jh-roster-grid`}>
-                                    {filtered.map((m) => (
-                                        <div key={m.id} className={`team-member-card jh-roster-member visible`}>
-                                            <Portrait src={m.img} name={m.name} className="team-member-photo" />
-                                            <div className="team-member-info">
-                                                {m.link ? (
-                                                    <h3><Link to={m.link} className="author-link">{m.name}</Link></h3>
-                                                ) : (
-                                                    <h3>{m.name}</h3>
-                                                )}
-                                                <span className="team-member-role">{m.role}</span>
-                                            </div>
-                                        </div>
-                                    ))}
+                                    {!filtered.length && <p className="browse-empty" role="status">No team members in this role.</p>}
+                                    {filtered.map(member => <TeamMemberCard key={member.id} member={member} />)}
                                 </div>
                             );
                         })()}
@@ -247,6 +189,23 @@ function About() {
             </section>
 
             <Timeline />
+            <section className="team-history" aria-labelledby="team-history-heading">
+                <div className="section-content">
+                    <div className="team-history-heading">
+                        <h2 id="team-history-heading">Our Editorial History</h2>
+                        <label>Academic Year<select value={historicalRoster?.year || ''} onChange={event => setHistoryYear(event.target.value)}>
+                            <option value="">Choose a year</option>
+                            {pastRosters.map(item => <option key={item.year} value={item.year}>{item.year}</option>)}
+                        </select></label>
+                    </div>
+                    {historicalRoster && <div className="team-history-roster">
+                        <h3>{historicalRoster.year} Team</h3>
+                        <div className="team-members-grid jh-roster-grid">
+                            {historicalMembers.map(member => <TeamMemberCard key={member.id} member={member} />)}
+                        </div>
+                    </div>}
+                </div>
+            </section>
         </div>
     );
 }

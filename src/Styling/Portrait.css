@@ -1,4 +1,5 @@
-.jh-about .portrait-frame {
+.portrait-frame {
+    --portrait-width: 8rem;
     position: relative;
     display: block;
     width: 100%;
@@ -6,8 +7,14 @@
     overflow: hidden;
 }
 
+.portrait-frame img.portrait-framed-image,
 .jh-about .portrait-frame img.portrait-framed-image {
     position: absolute;
+    --portrait-offset: calc(var(--portrait-width) * var(--portrait-top));
+    top: var(--portrait-offset);
+    min-height: calc(100% - var(--portrait-offset));
+    object-fit: cover;
+    object-position: center top;
     display: block;
     height: auto;
     max-width: none;
@@ -18,6 +25,7 @@
     transform: none;
 }
 
+.portrait-frame img.portrait-default-image,
 .jh-about .portrait-frame img.portrait-default-image {
     display: block;
     width: 100%;

@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { BrowserRouter as Router, Route, Routes, Link, Navigate, useLocation } from 'react-router-dom';
 import './Styling/App.css';
+import './Styling/Browsing.css';
+import SearchBar from './Components/SearchBar';
+import { readBrowserState } from './Hooks/useBrowserState';
+import { useNavigationType } from 'react-router-dom';
 import './Styling/GlobalOverhaul.css';
 import Home from './GeneralPages/Home';
 import About from './GeneralPages/About';
@@ -57,38 +61,21 @@ import { getAlumniPhoto } from './Data/alumniPhotoRegistry';
 
 function ScrollToTop() {
     const { pathname } = useLocation();
-
+    const navigation = useNavigationType();
     useLayoutEffect(() => {
-        if (pathname.startsWith('/author/') || window.scrollY === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-            return;
-        }
-
-        let animationFrame;
-        const startPosition = window.pageYOffset;
-        const duration = 500;
-        let startTime = null;
-
-        const animation = (currentTime) => {
-            if (!startTime) startTime = currentTime;
-            const progress = currentTime - startTime;
-            const easeInOutQuad = (t) => (
-                t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t
-            );
-
-            if (progress < duration) {
-                const newPosition = startPosition * (1 - easeInOutQuad(progress / duration));
-                window.scrollTo(0, newPosition);
-                animationFrame = requestAnimationFrame(animation);
-            } else {
-                window.scrollTo(0, 0);
-            }
+        const key = `ujlp:scroll:${pathname}`;
+        const top = navigation === 'POP' ? readBrowserState(key, 0, 'sessionStorage') : 0;
+        window.scrollTo({ top: Number.isFinite(top) ? top : 0, behavior: 'instant' });
+        let frame;
+        const save = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                try { window.sessionStorage.setItem(key, JSON.stringify(window.scrollY)); } catch { /* Optional browsing history. */ }
+            });
         };
-
-        animationFrame = requestAnimationFrame(animation);
-        return () => cancelAnimationFrame(animationFrame);
+        window.addEventListener('scroll', save, { passive: true });
+        return () => { window.removeEventListener('scroll', save); cancelAnimationFrame(frame); };
     }, [pathname]);
-
     return null;
 }
 
@@ -388,6 +375,7 @@ function Navigation() {
                     {canAccessAlumniNetwork && <Link to="/alumni" className={`App-link ${location.pathname === '/alumni' ? 'active' : ''}`} onClick={closeMobileMenu}>Alumni</Link>}
                     <Link to="/announcements" className={`App-link ${location.pathname === '/announcements' ? 'active' : ''}`} onClick={closeMobileMenu}>Announcements</Link>
                     <Link to="/jointheteam" className={`App-link ${location.pathname === '/jointheteam' ? 'active' : ''}`} onClick={closeMobileMenu}>Apply</Link>
+                    <div className="header-search"><SearchBar /></div>
                     <div className="mobile-nav-footer"><span>University of Virginia</span><span>Est. 2024</span></div>
                 </nav>
 
@@ -452,6 +440,9 @@ function Navigation() {
 function App() {
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', 'dark');
+        const previous = window.history.scrollRestoration;
+        window.history.scrollRestoration = 'manual';
+        return () => { window.history.scrollRestoration = previous; };
     }, []);
 
     return (

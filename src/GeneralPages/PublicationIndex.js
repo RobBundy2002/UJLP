@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import ArticleLibrary from '../Components/ArticleLibrary';
 import ParticleBackground from '../Components/ParticleBackground';
-import { articles, getIssueLabel, issues, researchAreas } from '../Data/journalData';
+import { articles, researchAreas } from '../Data/journalData';
 
 const editorialWorkflow = [
     ['Intake', 'Published work is tagged by issue, author, and research field.'],
@@ -10,18 +11,6 @@ const editorialWorkflow = [
 ];
 
 function PublicationIndex() {
-    const location = useLocation();
-    const requestedIssue = new URLSearchParams(location.search).get('issue');
-    const [query, setQuery] = useState('');
-    const [issue, setIssue] = useState(issues.some(item => item.id === requestedIssue) ? requestedIssue : 'all');
-    const normalizedQuery = query.trim().toLowerCase();
-    const visibleArticles = useMemo(() => articles
-        .filter(article => {
-            const matchesIssue = issue === 'all' || article.issue === issue;
-            const searchable = `${article.title} ${article.author} ${article.category}`.toLowerCase();
-            return matchesIssue && (!normalizedQuery || searchable.includes(normalizedQuery));
-        })
-        .sort((left, right) => left.articleNumber - right.articleNumber), [issue, normalizedQuery]);
     const fieldEntries = useMemo(() => Object.entries(researchAreas).map(([slug, area]) => ({
         slug,
         area,
@@ -37,12 +26,6 @@ function PublicationIndex() {
                 <span>A complete record of published undergraduate scholarship, its authors, fields, and journal issues.</span>
             </div></section>
             <section className="publication-index-body"><div className="section-content">
-                <div className="index-tools">
-                    <label><span>Search the index</span><input value={query} onChange={event => setQuery(event.target.value)} type="search" placeholder="Title, author, or research area" /></label>
-                    <div className="index-issue-tabs" aria-label="Filter complete index by issue">
-                        {issues.map(item => <button key={item.id} type="button" className={issue === item.id ? 'active' : ''} onClick={() => setIssue(item.id)}>{item.label}</button>)}
-                    </div>
-                </div>
                 <div className="field-index-console" aria-label="Research field visual index">
                     <div className="field-index-map">
                         <div className="field-index-panel-heading">
@@ -111,15 +94,7 @@ function PublicationIndex() {
                         </div>
                     </div>
                 </div>
-                <div className="index-count"><span>{String(visibleArticles.length).padStart(2, '0')}</span> published works</div>
-                <div className="index-ledger">
-                    {visibleArticles.map(article => <article key={article.pageLink}>
-                        <span className="index-number">{String(article.articleNumber).padStart(2, '0')}</span>
-                        <div className="index-entry-main"><div><Link to={`/research/${article.researchSlug}`}>{article.category}</Link><span>{getIssueLabel(article.issue)}</span></div><h2><Link to={article.pageLink}>{article.title}</Link></h2></div>
-                        <div className="index-byline"><small>Published by</small><Link to={article.authorLink}>{article.author}</Link><span>{article.date}</span></div>
-                    </article>)}
-                </div>
-                {!visibleArticles.length && <p className="index-empty">No published work matches this search.</p>}
+                <ArticleLibrary />
             </div></section>
         </div>
     );

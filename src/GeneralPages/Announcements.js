@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import '../Styling/Announcements.css';
 import '../Styling/EditorialPages.css';
 import ParticleBackground from '../Components/ParticleBackground';
+import CalendarButton from '../Components/CalendarButton';
+import { useBrowserState } from '../Hooks/useBrowserState';
 import MeetingArchive from '../Components/MeetingArchive';
 import { ALUMNI_SESSION_EVENT, getStoredAlumniSession, isAlumniAdmin } from '../Services/alumniApi';
 import { deletePortalItem, fetchPortalContent, fetchPublicAnnouncements, savePortalItem } from '../Services/alumniPortalApi';
@@ -32,6 +34,9 @@ function Announcements() {
     const [announcementDraft, setAnnouncementDraft] = useState(defaultAnnouncementDraft);
     const [adminMessage, setAdminMessage] = useState('');
     const isAdmin = isAlumniAdmin(session);
+    const [category, setCategory] = useBrowserState('ujlp:announcement-category', 'All', 'sessionStorage');
+    const categories = ['All', ...new Set(announcements.map(item => item.category || 'Update'))];
+    const currentCategory = categories.includes(category) ? category : 'All';
 
     useEffect(() => {
         let isMounted = true;
@@ -67,12 +72,12 @@ function Announcements() {
     }, []);
 
     const [leadAnnouncement, secondaryAnnouncements] = useMemo(() => {
-        const sorted = [...announcements].sort((left, right) => {
+        const sorted = announcements.filter(item => currentCategory === 'All' || (item.category || 'Update') === currentCategory).sort((left, right) => {
             if (left.pinned !== right.pinned) return left.pinned ? -1 : 1;
             return String(right.publishDate).localeCompare(String(left.publishDate));
         });
-        return [sorted[0], sorted.slice(1, 3)];
-    }, [announcements]);
+        return [sorted[0], sorted.slice(1)];
+    }, [announcements, currentCategory]);
 
     const handleAnnouncementSave = async (event) => {
         event.preventDefault();
@@ -210,6 +215,7 @@ function Announcements() {
                 </div>
             </section>
 
+            <section className="section-content browse-chips announcement-filters" aria-label="Filter announcements">{categories.map(value => <button type="button" key={value} aria-pressed={currentCategory === value} onClick={() => setCategory(value)}>{value === 'All' ? 'All updates' : value}</button>)}</section>
             <section className="announcements-section">
                 <div className="section-content announcements-board">
                     {leadAnnouncement && (
@@ -217,6 +223,7 @@ function Announcements() {
                             <span>{leadAnnouncement.category}</span>
                             <h2>{leadAnnouncement.title}</h2>
                             <time>{formatDate(leadAnnouncement.publishDate)}</time>
+                            {/meeting|event|deadline/i.test(leadAnnouncement.category) && <CalendarButton title={leadAnnouncement.title} description={leadAnnouncement.body} id={leadAnnouncement.id} />}
                             <p>{leadAnnouncement.body}</p>
                         </article>
                     )}
@@ -231,6 +238,8 @@ function Announcements() {
                                 <span>{announcement.category}</span>
                                 <h3>{announcement.title}</h3>
                                 <time>{formatDate(announcement.publishDate)}</time>
+                                <p>{announcement.body}</p>
+                                {/meeting|event|deadline/i.test(announcement.category) && <CalendarButton title={announcement.title} description={announcement.body} id={announcement.id} />}
                             </article>
                         ))}
                         {secondaryAnnouncements.length === 0 && (

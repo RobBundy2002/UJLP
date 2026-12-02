@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ALUMNI_SESSION_EVENT, getStoredAlumniSession, isAlumniAdmin } from '../Services/alumniApi';
 import { fetchMeetingRecaps, getMeetingFileUrl, safeResourceUrl } from '../Services/communityApi';
+import CalendarButton from './CalendarButton';
 import MeetingRecapEditor, { emptyMeetingRecap } from './MeetingRecapEditor';
 import '../Styling/Community.css';
 
@@ -32,6 +33,7 @@ function MeetingAttachment({ file, session }) {
 function MeetingCard({ meeting, onEdit, session }) {
     const date = new Date(`${meeting.meeting_date}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     return <article className="meeting-card">
+        <CalendarButton title={meeting.title} description={meeting.summary} date={meeting.meeting_date} id={meeting.id} />
         <div className="meeting-meta"><span>{meeting.kind}</span><time dateTime={meeting.meeting_date}>{date}</time>{!meeting.published && <strong>Draft · admin only</strong>}</div>
         <h2>{meeting.title}</h2>
         <p>{meeting.summary}</p>

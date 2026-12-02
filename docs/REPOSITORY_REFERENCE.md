@@ -11,6 +11,7 @@
 | `npm run validate` | `node scripts/validate-content.js` |
 | `npm run screenshots` | `node scripts/capture-screenshots.js` |
 | `npm run test:reading` | `node scripts/test-reading-features.js` |
+| `npm run test:browsing` | `node scripts/test-browsing-features.js` |
 | `npm run test:community` | `node scripts/test-community-features.js` |
 | `npm run docs:generate` | `node scripts/automation/docs.cjs` |
 | `npm run docs:check` | `node scripts/automation/docs.cjs --check` |

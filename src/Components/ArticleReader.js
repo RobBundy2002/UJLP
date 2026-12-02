@@ -1,4 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { createPortal } from 'react-dom';
+import { articles } from '../Data/journalData';
+import { readBrowserState, useBrowserState } from '../Hooks/useBrowserState';
+import AuthorPanel from './AuthorPanel';
 import PDFViewer from './PDFViewer';
 import unequalOpportunity from '../Data/articleTexts/unequalopportunity.json';
 import schoolhouseSecrets from '../Data/articleTexts/schoolhousesecrets.json';
@@ -17,7 +22,69 @@ function CitationText({ text }) {
 
 function ArticleReader({ articleId, title, author }) {
     const manuscript = manuscripts[articleId];
-    const [mode, setMode] = useState('pdf');
+    const deepLink = window.location.hash.slice(1).split(':~:text=')[0];
+    const [mode, setMode] = useState('online');
+    const [saved, setSaved] = useBrowserState('ujlp:saved-articles', []);
+    const [selection, setSelection] = useState(null);
+    const selectionRef = useRef(null);
+    const [shareMessage, setShareMessage] = useState('');
+    const [shareUrl, setShareUrl] = useState('');
+    const [showAuthor, setShowAuthor] = useState(false);
+    const textRef = useRef(null);
+    const article = articles.find(item => item.pageLink === `/${articleId}`);
+    const issueArticles = articles.filter(item => item.issue === article?.issue).sort((a, b) => a.articleNumber - b.articleNumber);
+    const articleIndex = issueArticles.findIndex(item => item.pageLink === article?.pageLink);
+    const bookmarks = Array.isArray(saved) ? saved : [];
+    const isSaved = bookmarks.includes(`/${articleId}`);
+
+    useEffect(() => {
+        const recent = readBrowserState('ujlp:recent-articles', []);
+        const paths = Array.isArray(recent) ? recent.filter(path => path !== `/${articleId}`) : [];
+        try { window.localStorage.setItem('ujlp:recent-articles', JSON.stringify([`/${articleId}`, ...paths].slice(0, 20))); } catch { /* Reading does not require storage. */ }
+    }, [articleId]);
+
+    useEffect(() => {
+        if (mode !== 'online') return;
+        const selectedText = () => {
+            if (document.activeElement?.closest('.reader-passage-share input')) return;
+            const selection = window.getSelection();
+            const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+            const node = range?.startContainer;
+            const paragraph = (node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement)?.closest('p[id]');
+            const text = selection?.toString().trim();
+            const next = text && paragraph && textRef.current?.contains(range.commonAncestorContainer) ? { text, id: paragraph.id } : null;
+            if (next?.id === selectionRef.current?.id && next?.text === selectionRef.current?.text) return;
+            selectionRef.current = next;
+            setSelection(next);
+            if (next) {
+                setShareMessage('');
+                setShareUrl('');
+            }
+        };
+        selectedText();
+        document.addEventListener('selectionchange', selectedText);
+        return () => document.removeEventListener('selectionchange', selectedText);
+    }, [mode]);
+
+    useEffect(() => {
+        if (mode !== 'online' || !deepLink) return;
+        const frame = requestAnimationFrame(() => document.getElementById(deepLink)?.scrollIntoView({ block: 'center' }));
+        return () => cancelAnimationFrame(frame);
+    }, [mode, deepLink]);
+
+    async function sharePassage() {
+        if (!selection) return;
+        const url = new URL(window.location.href);
+        url.hash = `${selection.id}:~:text=${encodeURIComponent(selection.text)}`;
+        try {
+            await navigator.clipboard.writeText(url.href);
+            setShareMessage('Passage link copied.');
+            setShareUrl('');
+        } catch {
+            setShareMessage('Copy this passage link:');
+            setShareUrl(url.href);
+        }
+    }
     const [activeSection, setActiveSection] = useState(manuscript.sections[0].id);
     const [activeNote, setActiveNote] = useState(null);
     const dialogRef = useRef(null);
@@ -67,7 +134,7 @@ function ArticleReader({ articleId, title, author }) {
     );
 
     return (
-        <section className="article-reading-room" aria-label="Read the article">
+        <section className="article-reading-room reading-paper" aria-label="Read the article">
             <div className="article-reader-tabs" role="tablist" aria-label="Article format">
                 {['online', 'pdf'].map(format => <button key={format} id={`${articleId}-tab-${format}`} type="button" role="tab" aria-selected={mode === format} aria-controls={`${articleId}-panel`} tabIndex={mode === format ? 0 : -1} onClick={() => setMode(format)} onKeyDown={event => {
                     if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
@@ -78,6 +145,16 @@ function ArticleReader({ articleId, title, author }) {
                     }
                 }}>{format === 'online' ? 'Read online' : 'Original PDF'}</button>)}
             </div>
+            <div className="reader-actions">
+                <button type="button" aria-pressed={isSaved} onClick={() => setSaved(isSaved ? bookmarks.filter(path => path !== `/${articleId}`) : [...bookmarks, `/${articleId}`])}>{isSaved ? 'Saved ✓' : 'Save article'}</button>
+                <button type="button" onClick={() => setShowAuthor(true)}>About {author}</button>
+            </div>
+            {mode === 'online' && (selection || shareUrl) && createPortal(<div className="reader-passage-share" aria-label="Share selected text">
+                <button type="button" onMouseDown={event => event.preventDefault()} onClick={sharePassage}>Copy passage link</button>
+                {shareMessage && <span role="status">{shareMessage}</span>}
+                <button type="button" aria-label="Dismiss passage sharing" onClick={() => { selectionRef.current = null; setSelection(null); setShareUrl(''); setShareMessage(''); }}>×</button>
+                {shareUrl && <input aria-label="Passage link" readOnly value={shareUrl} onFocus={event => event.target.select()} />}
+            </div>, document.body)}
             <div id={`${articleId}-panel`} role="tabpanel" aria-labelledby={`${articleId}-tab-${mode}`} tabIndex={0}>
                 {mode === 'pdf' ? <PDFViewer pdfPath={manuscript.sourcePdf} title={title} author={author} /> : <>
                     <details className="article-mobile-contents" ref={mobileContentsRef}>
@@ -85,11 +162,10 @@ function ArticleReader({ articleId, title, author }) {
                     </details>
                     <div className="article-reader-layout">
                         <nav className="article-desktop-contents" aria-label="Article sections"><p>On this page</p>{contents()}<a href={manuscript.sourcePdf} target="_blank" rel="noopener noreferrer">Open published PDF ↗</a></nav>
-                        <div className="article-reader-text">
-                            <p className="article-reader-note">Published May 2026 · Footnote numbers open citation previews.</p>
+                        <div className="article-reader-text" ref={textRef}>
                             {manuscript.sections.map(section => <section key={section.id} ref={element => { sectionRefs.current[section.id] = element; }} aria-labelledby={`${articleId}-${section.id}`}>
                                 <h2 id={`${articleId}-${section.id}`} tabIndex={-1}>{section.title}</h2>
-                                {section.paragraphs.map((tokens, paragraphIndex) => <p key={paragraphIndex}>{tokens.map((token, tokenIndex) => {
+                                {section.paragraphs.map((tokens, paragraphIndex) => <p key={paragraphIndex} id={`${articleId}-${section.id}-p-${paragraphIndex}`}>{tokens.map((token, tokenIndex) => {
                                     if (token.note) return <sup key={tokenIndex}><button type="button" className="article-footnote-reference" id={`${articleId}-ref-${token.note}`} aria-label={`Read footnote ${token.note}`} aria-haspopup="dialog" onClick={event => openNote(token.note, event)}>{token.note}</button></sup>;
                                     return token.italic ? <em key={tokenIndex}>{token.text}</em> : <React.Fragment key={tokenIndex}>{token.text}</React.Fragment>;
                                 })}</p>)}
@@ -102,6 +178,12 @@ function ArticleReader({ articleId, title, author }) {
                     </div>
                 </>}
             </div>
+            <nav className="reader-next" aria-label="More articles in this issue">
+                {issueArticles[articleIndex - 1] && <Link to={issueArticles[articleIndex - 1].pageLink}><span>Previous article</span>{issueArticles[articleIndex - 1].title}</Link>}
+                {article && <Link to={`/journal/issue/${article.issue}`}>Issue contents</Link>}
+                {issueArticles[articleIndex + 1] && <Link to={issueArticles[articleIndex + 1].pageLink}><span>Next article</span>{issueArticles[articleIndex + 1].title}</Link>}
+            </nav>
+            {showAuthor && <AuthorPanel author={author} onClose={() => setShowAuthor(false)} />}
             <dialog ref={dialogRef} className="article-citation-dialog" aria-labelledby={`${articleId}-citation-title`} onClick={event => { if (event.target === dialogRef.current) dialogRef.current.close(); }} onClose={() => { setActiveNote(null); triggerRef.current?.focus({ preventScroll: true }); }}>
                 <div className="article-citation-panel">
                     <div><h2 id={`${articleId}-citation-title`}>Footnote {activeNote}</h2><button type="button" autoFocus aria-label="Close citation preview" onClick={() => dialogRef.current.close()}>Close ×</button></div>

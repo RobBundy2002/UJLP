@@ -45,8 +45,13 @@ Screenshots show a dated local source snapshot. The meeting archive uses an empt
 ## Current site features
 
 - Public journal, permanent issue pages, complete-issue PDF downloads, and author profiles.
-- Original PDF view by default, with an optional online reader, section navigation, and 88 citation previews across the two published articles.
+- Paper-style online reading by default, with an optional original PDF view, section navigation, and 88 citation previews across the two published articles.
 - Public [meeting and event recaps](https://ujlawandpolitics.org/announcements): approved recordings, slides, notes, resources, and follow-up questions, inside Announcements, with direct admin file uploads, private drafts, and publishing controls.
+- Search suggestions from the publication and current-team data, topic-aware search, grid browsing, article detail and author panels, and a year-grouped issue archive.
+- Browser-local saved articles, recently viewed articles, retained archive filters and back-navigation position. These preferences do not sync between devices.
+- Online-reader passage links, previous/next article navigation, and public author publication lists. Articles open online in the paper theme; original PDFs remain available in the format tabs.
+- Current team directory and a separate “Team year by year” section backed by `src/Data/people.js`. The archive offers 2025–26 (the current executive team without Casey, plus Richard; Will was Executive Editor) and 2024–25 (Sam Burnett, Derek Tsai, Shelby Eliasek, and Rob Bundy). The current year stays in the main team section.
+- Announcement category filters and downloadable all-day calendar entries. The calendar asks for the actual event date when the announcement has no stored event date.
 - A signed-in member network with profiles, directory filters, feed, calendar, resources, weekly tasks, and notifications.
 - Affiliation review requests, admin confirmation/revocation, and explicit verified or self-reported labels. Backend migration is required; existing profiles are not automatically verified.
 

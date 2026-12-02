@@ -1,42 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../Styling/SearchBar.css';
+import { articles, issues } from '../Data/journalData';
+import { people } from '../Data/people';
 
 const searchData = {
-    articles: [
-        {
-            title: "Unequal Opportunity: Desegregation at the University of Virginia School of Law",
-            author: "Derek Tsai",
-            category: "Civil Rights Law",
-            link: "/unequalopportunity",
-            type: "article"
-        },
-        {
-            title: "Schoolhouse Secrets: Parental Rights and Gender Identity Disclosure in the American Classroom",
-            author: "Shelby Eliasek",
-            category: "Education Law",
-            link: "/schoolhousesecrets",
-            type: "article"
-        }
-    ],
-    authors: [
-        { name: "Derek Tsai", role: "Editor-in-Chief", link: "/author/derek", type: "author" },
-        { name: "Shelby Eliasek", role: "Director of Operations", link: "/author/shelby", type: "author" },
-        { name: "Rob Bundy", role: "Director of Technology", link: "/author/rob", type: "author" },
-        { name: "Evan Proudkii", role: "Managing Editor", link: "/author/evan", type: "author" },
-        { name: "Richard Xu", role: "Former Director of Legal Writing & Research", link: "/author/richard", type: "author" },
-        { name: "Will Olszewski", role: "Director of Legal Research", link: "/author/will", type: "author" },
-        { name: "Rishi Chandra", role: "Executive Editor", link: "/author/rishi", type: "author" },
-        { name: "Mia Petersen", role: "Former Executive Editor", link: "/author/mia", type: "author" },
-        { name: "Charlie", role: "Executive Editor", link: "/author/charlie", type: "author" },
-        { name: "Rhett", role: "Staff Writer", link: "/author/rhett", type: "author" }
-    ],
+    articles: articles.map(article => ({ ...article, link: article.pageLink, type: 'article' })),
+    authors: people.filter(person => person.link).map(person => ({ ...person, type: 'author' })),
     pages: [
-        { title: "About UJLP", link: "/about", type: "page" },
-        { title: "Journal", link: "/journal", type: "page" },
-        { title: "Announcements", link: "/announcements", type: "page" },
-        { title: "Contact", link: "/contact", type: "page" },
-        { title: "Join The Team", link: "/jointheteam", type: "page" },
+        { title: 'About UJLP', link: '/about', type: 'page' },
+        { title: 'Journal', link: '/journal', type: 'page' },
+        { title: 'Announcements', link: '/announcements', type: 'page' },
+        { title: 'Contact', link: '/contact', type: 'page' },
+        { title: 'Join the Team', link: '/jointheteam', type: 'page' },
+        ...issues.filter(issue => issue.id !== 'all').map(issue => ({ title: issue.label, link: `/journal/issue/${issue.id}`, type: 'issue' }))
     ]
 };
 
@@ -217,11 +194,14 @@ function SearchBar() {
                     aria-autocomplete="list"
                     aria-expanded={isOpen}
                     aria-controls="site-search-results"
+                    aria-activedescendant={selectedIndex >= 0 ? `site-search-option-${selectedIndex}` : undefined}
                     autoComplete="off"
                 />
                 {query && (
                     <button
                         className="search-clear"
+                        type="button"
+                        aria-label="Clear search"
                         onClick={() => {
                             setQuery('');
                             setResults([]);
@@ -236,12 +216,12 @@ function SearchBar() {
             </div>
 
             {isOpen && (
-                <div className="search-results" id="site-search-results">
+                <div className="search-results">
                     <div className="search-results-header">
                         <span>Search results</span>
                         <b>{results.length}</b>
                     </div>
-                    <div className="search-results-list" role="listbox">
+                    <div className="search-results-list" id="site-search-results" role="listbox" aria-label="Search suggestions">
                         {results.length === 0 && (
                             <div className="search-empty">
                                 <span>No close matches</span>
@@ -255,6 +235,7 @@ function SearchBar() {
                                 className={`search-result-item ${selectedIndex === index ? 'selected' : ''}`}
                                 onClick={() => handleResultClick(result)}
                                 onMouseEnter={() => setSelectedIndex(index)}
+                                id={`site-search-option-${index}`}
                                 role="option"
                                 aria-selected={selectedIndex === index}
                             >
