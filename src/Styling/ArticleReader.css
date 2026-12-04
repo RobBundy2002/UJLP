@@ -45,3 +45,15 @@
 @media (max-width: 850px) {
     .article-page .article-reader-text { padding-inline: .5rem; }
 }
+
+.article-reader-tabs .article-mobile-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid #f18c62;
+    border-radius: 2rem;
+    background: #f18c62;
+    color: #07111f;
+    text-decoration: none;
+}

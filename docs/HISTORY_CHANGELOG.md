@@ -453,3 +453,11 @@ This snapshot extends the September baseline without relabeling its historical c
 ![Mobile issue page](changelog-assets/history-screenshots/2026-10-31/issue-mobile.png)
 
 ![Mobile meeting archive](changelog-assets/history-screenshots/2026-10-31/announcements-mobile.png)
+
+## December 2026 · v3.5.0 snapshot
+
+The v3.5.0 source snapshot captures the new issue reader and updated public site. The [release notes](../CHANGELOG.md) cover My Bookshelf, passage discussions, and UJLP Network Resources. The [manifest](changelog-assets/history-screenshots/2026-12-03/manifest.json) records the source commit, working-tree state, routes, and viewports. Backend reads used an empty fixture.
+
+![Desktop issue book reader](changelog-assets/history-screenshots/2026-12-03/book-desktop.png)
+
+![Mobile issue page with PDF access](changelog-assets/history-screenshots/2026-12-03/issue-mobile.png)

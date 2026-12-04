@@ -733,3 +733,17 @@
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }
+
+.article-author-mobile {
+    display: none;
+}
+
+@media (max-width: 62rem) {
+    .article-page .article-meta :is(.article-author-trigger, .article-meta-separator) {
+        display: none;
+    }
+
+    .article-page .article-meta :is(span:not(.article-meta-separator), time) {
+        display: block;
+    }
+}

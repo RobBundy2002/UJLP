@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { articles } from '../Data/journalData';
 import { readBrowserState, useBrowserState } from '../Hooks/useBrowserState';
 import PDFViewer from './PDFViewer';
+import useNarrowReader from '../Hooks/useNarrowReader';
 import unequalOpportunity from '../Data/articleTexts/unequalopportunity.json';
 import schoolhouseSecrets from '../Data/articleTexts/schoolhousesecrets.json';
 import '../Styling/ArticleReader.css';
@@ -22,7 +23,9 @@ function CitationText({ text }) {
 function ArticleReader({ articleId, title, author, onAuthorPreview }) {
     const manuscript = manuscripts[articleId];
     const deepLink = window.location.hash.slice(1).split(':~:text=')[0];
-    const [mode, setMode] = useState('online');
+    const [format, setFormat] = useState('online');
+    const narrow = useNarrowReader();
+    const mode = narrow ? 'online' : format;
     const [saved, setSaved] = useBrowserState('ujlp:saved-articles', []);
     const [selection, setSelection] = useState(null);
     const selectionRef = useRef(null);
@@ -133,19 +136,21 @@ function ArticleReader({ articleId, title, author, onAuthorPreview }) {
 
     return (
         <section className="article-reading-room reading-paper" aria-label="Read the article">
-            <div className="article-reader-tabs" role="tablist" aria-label="Article format">
-                {['online', 'pdf'].map(format => <button key={format} id={`${articleId}-tab-${format}`} type="button" role="tab" aria-selected={mode === format} aria-controls={`${articleId}-panel`} tabIndex={mode === format ? 0 : -1} onClick={() => setMode(format)} onKeyDown={event => {
+            {narrow ? <div className="article-reader-tabs">
+                <a className="article-mobile-pdf" href={manuscript.sourcePdf} target="_blank" rel="noopener noreferrer">Open original PDF <span aria-hidden="true">↗</span></a>
+            </div> : <div className="article-reader-tabs" role="tablist" aria-label="Article format">
+                {['online', 'pdf'].map(format => <button key={format} id={`${articleId}-tab-${format}`} type="button" role="tab" aria-selected={mode === format} aria-controls={`${articleId}-panel`} tabIndex={mode === format ? 0 : -1} onClick={() => setFormat(format)} onKeyDown={event => {
                     if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
                         event.preventDefault();
                         const next = event.key === 'Home' ? 'online' : event.key === 'End' ? 'pdf' : mode === 'online' ? 'pdf' : 'online';
-                        setMode(next);
+                        setFormat(next);
                         document.getElementById(`${articleId}-tab-${next}`)?.focus();
                     }
                 }}>{format === 'online' ? 'Read online' : 'Original PDF'}</button>)}
-            </div>
+            </div>}
             <div className="reader-actions">
                 <button type="button" aria-pressed={isSaved} onClick={() => setSaved(isSaved ? bookmarks.filter(path => path !== `/${articleId}`) : [...bookmarks, `/${articleId}`])}>{isSaved ? 'Saved ✓' : 'Save article'}</button>
-                <button type="button" onClick={onAuthorPreview}>About {author}</button>
+                {!narrow && <button type="button" onClick={onAuthorPreview}>About {author}</button>}
             </div>
             {mode === 'online' && (selection || shareUrl) && createPortal(<div className="reader-passage-share" aria-label="Share selected text">
                 <button type="button" onMouseDown={event => event.preventDefault()} onClick={sharePassage}>Copy passage link</button>
@@ -153,7 +158,7 @@ function ArticleReader({ articleId, title, author, onAuthorPreview }) {
                 <button type="button" aria-label="Dismiss passage sharing" onClick={() => { selectionRef.current = null; setSelection(null); setShareUrl(''); setShareMessage(''); }}>×</button>
                 {shareUrl && <input aria-label="Passage link" readOnly value={shareUrl} onFocus={event => event.target.select()} />}
             </div>, document.body)}
-            <div id={`${articleId}-panel`} role="tabpanel" aria-labelledby={`${articleId}-tab-${mode}`} tabIndex={0}>
+            <div id={`${articleId}-panel`} role={narrow ? undefined : 'tabpanel'} aria-labelledby={narrow ? undefined : `${articleId}-tab-${mode}`} tabIndex={narrow ? undefined : 0}>
                 {mode === 'pdf' ? <PDFViewer pdfPath={manuscript.sourcePdf} title={title} author={author} /> : <>
                     <details className="article-mobile-contents" ref={mobileContentsRef}>
                         <summary>On this page</summary><nav aria-label="Article sections on mobile">{contents()}</nav>

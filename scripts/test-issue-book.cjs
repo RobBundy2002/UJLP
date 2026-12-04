@@ -76,6 +76,11 @@ const session = { access_token: 'local-book-test', user: { id: userId, email: 'r
         await book.getByRole('button', { name: 'Article 2', exact: true }).click();
         assert((await book.locator('.book-tools').innerText()).includes('Schoolhouse Secrets'));
         await book.getByRole('button', { name: 'Read this article' }).click();
+        await page.waitForFunction(() => {
+            const page = document.querySelector('[data-page-index] .book-leaf-scroll');
+            const probe = document.querySelector('.book-pagination-probe');
+            return page?.clientWidth && probe?.style.getPropertyValue('--book-measure-width') === `${page.clientWidth}px`;
+        });
         const paragraph = book.locator('.book-spread [data-page-index] [data-paragraph] > p').first();
         async function selectPassage() {
             return paragraph.evaluate(element => {
@@ -122,7 +127,7 @@ const session = { access_token: 'local-book-test', user: { id: userId, email: 'r
         await book.getByRole('button', { name: 'Closing page', exact: true }).click();
         await book.getByRole('heading', { name: 'Keep the conversation going.' }).waitFor();
         assert.equal(await book.locator('.book-spread [data-page-index]').count(), 1);
-        assert.equal((await book.locator('.book-closing-actions > :last-child').textContent()).trim(), 'Mark issue as finished');
+        assert.equal((await book.locator('[data-page-index] .book-closing-actions > :last-child').textContent()).trim(), 'Mark issue as finished');
 
         const finish = book.getByRole('button', { name: 'Mark issue as finished' });
         while (!(await finish.count())) await book.getByRole('button', { name: 'Next book pages' }).click();
@@ -167,7 +172,8 @@ const session = { access_token: 'local-book-test', user: { id: userId, email: 'r
         await book.getByRole('link', { name: 'Sign in to keep private notes' }).waitFor();
         assert.equal(await book.getByLabel('Notes for this article').count(), 0);
         await book.getByRole('button', { name: 'Close book tools' }).click();
-        for (const width of [1440, 390]) {
+        {
+            const width = 1440;
             await page.setViewportSize({ width, height: 900 });
             await page.emulateMedia({ reducedMotion: 'no-preference' });
             await book.locator('.book-spread').focus();
@@ -181,7 +187,7 @@ const session = { access_token: 'local-book-test', user: { id: userId, email: 'r
             await book.locator('.book-turning-sheet').waitFor({ state: 'detached' });
         }
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        for (const width of [1440, 1024, 768, 390, 320]) {
+        for (const width of [1440, 1024]) {
             await page.setViewportSize({ width, height: 900 });
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             await book.locator('.book-spread').focus();
@@ -220,10 +226,30 @@ const session = { access_token: 'local-book-test', user: { id: userId, email: 'r
             }
             await book.getByRole('button', { name: /^Chapter 1:/ }).click();
             if (width === 1440) await page.screenshot({ path: '/tmp/ujlp-book-fitted-desktop.png', animations: 'disabled' });
-            if (width === 390) await page.screenshot({ path: '/tmp/ujlp-book-fitted-mobile.png', animations: 'disabled' });
             console.log(`Fitted and lossless: ${width}, ${turns + 1} book views`);
         }
+        for (const width of [768, 390, 320]) {
+            await page.setViewportSize({ width, height: 900 });
+            await page.goto(`${base}/journal/issue/2026-1?book=1`);
+            const pdf = page.getByRole('link', { name: 'Open complete issue PDF' });
+            await pdf.waitFor();
+            assert.match(await pdf.getAttribute('href'), /\.pdf$/i);
+            assert.equal(await book.count(), 0);
+            assert.equal(await page.getByRole('button', { name: 'Open book reader' }).count(), 0);
+        }
+        for (const route of ['/unequalopportunity', '/schoolhousesecrets']) {
+            await page.goto(base + route);
+            const pdf = page.getByRole('link', { name: 'Open original PDF' });
+            await pdf.waitFor();
+            const pdfUrl = await pdf.getAttribute('href');
+            assert.match(pdfUrl, /\.pdf$/i);
+            const response = await context.request.get(base + pdfUrl);
+            assert.equal(response.ok(), true);
+            assert.match(response.headers()['content-type'], /application\/pdf/);
+            assert.equal(await page.getByRole('button', { name: /^About / }).count(), 0);
+            assert(await page.locator('.article-meta .article-author-mobile').isVisible());
+        }
         assert.deepEqual(errors, []);
-        console.log('PASS: desktop spreads, mobile pages, keyboard turns, chapter tabs, manuscript search, preview, follow, private notes, ribbon, discussion, closing page, and bookshelf.');
+        console.log('PASS: desktop spreads, mobile PDF access, keyboard turns, chapter tabs, manuscript search, preview, follow, private notes, ribbon, discussion, closing page, and bookshelf.');
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => server.close());

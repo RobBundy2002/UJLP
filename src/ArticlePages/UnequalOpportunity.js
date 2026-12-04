@@ -15,7 +15,14 @@ function UnequalOpportunity() {
                 Unequal Opportunity:<br /><em>Desegregation at the University of Virginia School of Law</em>
             </h1>
             <Link className="article-issue-link" to="/journal/issue/2026-1">Volume 1 · Issue 1 ↗</Link>
-            <p className="article-meta"><button className="article-author-trigger" type="button" onClick={() => setShowAuthor(true)}>Derek Tsai</button> • Volume 1 · Issue 1 • May 2026</p>
+            <p className="article-meta">
+                <button className="article-author-trigger" type="button" onClick={() => setShowAuthor(true)}>Derek Tsai</button>
+                <span className="article-author-mobile">Derek Tsai</span>
+                <span className="article-meta-separator" aria-hidden="true"> • </span>
+                <span>Volume 1 · Issue 1</span>
+                <span className="article-meta-separator" aria-hidden="true"> • </span>
+                <time dateTime="2026-05">May 2026</time>
+            </p>
 
             <div className="article-summary">
                 <div className="article-summary-heading">

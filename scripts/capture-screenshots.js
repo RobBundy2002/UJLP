@@ -13,8 +13,10 @@ const shots = [
     ['journal-desktop', '/journal', 1440, 950],
     ['article-desktop', '/schoolhousesecrets', 1440, 950],
     ['issue-desktop', '/journal/issue/2026-1', 1440, 950],
+    ['book-desktop', '/journal/issue/2026-1?book=1', 1440, 950],
     ['announcements-desktop', '/announcements', 1440, 950],
     ['home-mobile', '/', 390, 844],
+    ['article-mobile', '/schoolhousesecrets', 390, 844],
     ['issue-mobile', '/journal/issue/2026-1', 390, 844],
     ['announcements-mobile', '/announcements', 390, 844]
 ];
@@ -31,7 +33,12 @@ const shots = [
             await page.route('**/rest/v1/**', handler => handler.fulfill({ json: [] }));
             await page.goto(`${process.env.SCREENSHOT_BASE_URL || server.url}${route}`, { waitUntil: 'domcontentloaded' });
             if (route === '/announcements') await page.getByText('No meeting recaps published yet.').waitFor();
-            await page.screenshot({ path: path.join(outputDir, `${name}.png`), animations: 'disabled', fullPage: true });
+            if (name.startsWith('book-')) await page.locator('.issue-book-dialog[data-pagination-ready="true"]').waitFor();
+            await page.evaluate(async () => {
+                await document.fonts.ready;
+                await Promise.all([...document.images].map(image => image.decode().catch(() => {})));
+            });
+            await page.screenshot({ path: path.join(outputDir, `${name}.png`), animations: 'disabled', fullPage: !name.startsWith('book-') });
             fs.copyFileSync(path.join(outputDir, `${name}.png`), path.join(historyDir, `${name}.png`));
             await page.close();
             console.log(`Captured ${name}`);

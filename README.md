@@ -32,6 +32,10 @@ We create space for undergraduate writers to ask difficult questions, follow evi
 
 ![UJLP issue landing page](docs/screenshots/issue-desktop.png)
 
+### Digital book reader
+
+![Volume 1, Issue 1 book reader](docs/screenshots/book-desktop.png)
+
 ### Meetings and events
 
 ![UJLP meeting archive, before recaps are published](docs/screenshots/announcements-desktop.png)
@@ -40,13 +44,13 @@ We create space for undergraduate writers to ask difficult questions, follow evi
 
 ![UJLP mobile home page](docs/screenshots/home-mobile.png)
 
-Screenshots show a dated local source snapshot. The meeting archive uses an empty fixture, not production data. See the [visual history](docs/HISTORY_CHANGELOG.md) and [snapshot manifest](docs/changelog-assets/history-screenshots/2026-10-31/manifest.json) for provenance.
+Screenshots show a dated local source snapshot. The meeting archive uses an empty fixture, not production data. See the [visual history](docs/HISTORY_CHANGELOG.md) and [snapshot manifest](docs/changelog-assets/history-screenshots/2026-12-03/manifest.json) for provenance.
 
 ## Current site features
 
-- Open an issue cover or choose **Open book reader** for the two-page desktop book and single-page mobile reader. Includes clickable contents, chapter tabs, previews, keyboard navigation (focus the book), in-issue search, citation previews, ribbon and page bookmarks, a reading route, author openings, and a closing page.
-- Signed-in **My Reading** page with saved issues, reading sessions, followed authors, and personal bookplates. Bookshelf, progress, and private notes are per-account **in this browser**, not cloud-synced.
-- Author follows and public article discussions use Supabase, with authenticated posting and owner-scoped follow records. Schema: [journal-community.sql](docs/journal-community.sql). Apply it once for another deployment; the UJLP project was updated during this change.
+- Open an issue cover or choose **Open book reader** for the two-page desktop book. On mobile, open or download the complete issue PDF. Includes corner page turns, search, citation previews, contributor panels, ribbons, text highlights, and comments that link to passages.
+- Signed-in **My Bookshelf** with saved issues, followed authors, and per-issue notebooks. Highlights and notes are stored in the current browser. Readers can copy a note with its issue link to share it.
+- Author follows and public article discussions use Supabase, with authenticated posting and owner-scoped follow records. Schema: [journal-community.sql](docs/journal-community.sql). Apply the schema for new deployments and rerun it on existing deployments to add passage links.
 
 - Public journal, permanent issue pages, complete-issue PDF downloads, and author profiles.
 - Paper-style online reading by default, with an optional original PDF view, section navigation, and 88 citation previews across the two published articles.
@@ -56,10 +60,12 @@ Screenshots show a dated local source snapshot. The meeting archive uses an empt
 - Online-reader passage links, previous/next article navigation, and public author publication lists. Articles open online in the paper theme; original PDFs remain available in the format tabs.
 - Current team directory and a separate “Team year by year” section backed by `src/Data/people.js`. The archive offers 2025–26 (the current executive team without Casey, plus Richard; Will was Executive Editor) and 2024–25 (Sam Burnett, Derek Tsai, Shelby Eliasek, and Rob Bundy). The current year stays in the main team section.
 - Announcement category filters and downloadable all-day calendar entries. The calendar asks for the actual event date when the announcement has no stored event date.
-- A signed-in member network with profiles, directory filters, feed, calendar, resources, weekly tasks, and notifications.
+- UJLP Network gives signed-in members a Home feed with a post composer and upcoming calendar, plus Directory, Calendar, Resources, Weekly Tasks, and Notifications. Resources includes the searchable Bluebook Quick Reference.
 - Affiliation review requests, admin confirmation/revocation, and explicit verified or self-reported labels. Backend migration is required; existing profiles are not automatically verified.
 
 For backend setup and rollout checks, see [community features](docs/community-features.md) and the [alumni database setup](docs/alumni-database-setup.md). These repository changes do not apply migrations or publish the site automatically.
+
+See the [v3.5.0 release notes](CHANGELOG.md) and [reader and member architecture](docs/ARCHITECTURE.md).
 
 ## Our purpose
 

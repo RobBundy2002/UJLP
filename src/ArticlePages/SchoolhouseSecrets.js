@@ -15,7 +15,14 @@ function SchoolhouseSecrets() {
                     Schoolhouse Secrets:<br /><em>Parental Rights and Gender Identity Disclosure in the American Classroom</em>
                 </h1>
                 <Link className="article-issue-link" to="/journal/issue/2026-1">Volume 1 · Issue 1 ↗</Link>
-            <p className="article-meta"><button className="article-author-trigger" type="button" onClick={() => setShowAuthor(true)}>Shelby Eliasek</button> • Volume 1 · Issue 1 • May 2026</p>
+                <p className="article-meta">
+                    <button className="article-author-trigger" type="button" onClick={() => setShowAuthor(true)}>Shelby Eliasek</button>
+                    <span className="article-author-mobile">Shelby Eliasek</span>
+                    <span className="article-meta-separator" aria-hidden="true"> • </span>
+                    <span>Volume 1 · Issue 1</span>
+                    <span className="article-meta-separator" aria-hidden="true"> • </span>
+                    <time dateTime="2026-05">May 2026</time>
+                </p>
 
                 <div className="article-summary">
                     <div className="article-summary-heading">
