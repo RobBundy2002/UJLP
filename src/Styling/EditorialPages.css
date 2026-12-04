@@ -366,6 +366,7 @@
 .jh-issue .issue-edition-button,
 .jh-issue .issue-edition-footer-link {
     display: inline-flex;
+    cursor: pointer;
     align-items: center;
     justify-content: center;
     padding: .92rem 1.15rem;

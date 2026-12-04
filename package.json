@@ -17,6 +17,8 @@
     "screenshots": "node scripts/capture-screenshots.js",
     "test:reading": "node scripts/test-reading-features.js",
     "test:browsing": "node scripts/test-browsing-features.js",
+    "test:book": "node scripts/test-issue-book.cjs",
+    "test:journal-database": "node scripts/test-journal-sql.cjs",
     "test:community": "node scripts/test-community-features.js",
     "docs:generate": "node scripts/automation/docs.cjs",
     "docs:check": "node scripts/automation/docs.cjs --check",

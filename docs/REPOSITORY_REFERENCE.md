@@ -12,6 +12,8 @@
 | `npm run screenshots` | `node scripts/capture-screenshots.js` |
 | `npm run test:reading` | `node scripts/test-reading-features.js` |
 | `npm run test:browsing` | `node scripts/test-browsing-features.js` |
+| `npm run test:book` | `node scripts/test-issue-book.cjs` |
+| `npm run test:journal-database` | `node scripts/test-journal-sql.cjs` |
 | `npm run test:community` | `node scripts/test-community-features.js` |
 | `npm run docs:generate` | `node scripts/automation/docs.cjs` |
 | `npm run docs:check` | `node scripts/automation/docs.cjs --check` |
@@ -40,6 +42,7 @@ Parameterized routes require a real identifier. Staff routes are also generated 
 - `/alumni/profile`
 - `/alumni/signin`
 - `/alumni/confirmed`
+- `/my-reading`
 - `/journal/index`
 - `/journal/issue/:issueId`
 - `/research/:slug`

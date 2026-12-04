@@ -44,6 +44,10 @@ Screenshots show a dated local source snapshot. The meeting archive uses an empt
 
 ## Current site features
 
+- Open an issue cover or choose **Open book reader** for the two-page desktop book and single-page mobile reader. Includes clickable contents, chapter tabs, previews, keyboard navigation (focus the book), in-issue search, citation previews, ribbon and page bookmarks, a reading route, author openings, and a closing page.
+- Signed-in **My Reading** page with saved issues, reading sessions, followed authors, and personal bookplates. Bookshelf, progress, and private notes are per-account **in this browser**, not cloud-synced.
+- Author follows and public article discussions use Supabase, with authenticated posting and owner-scoped follow records. Schema: [journal-community.sql](docs/journal-community.sql). Apply it once for another deployment; the UJLP project was updated during this change.
+
 - Public journal, permanent issue pages, complete-issue PDF downloads, and author profiles.
 - Paper-style online reading by default, with an optional original PDF view, section navigation, and 88 citation previews across the two published articles.
 - Public [meeting and event recaps](https://ujlawandpolitics.org/announcements): approved recordings, slides, notes, resources, and follow-up questions, inside Announcements, with direct admin file uploads, private drafts, and publishing controls.

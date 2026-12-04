@@ -26,7 +26,7 @@ function AlumniSignIn() {
         if (typeof requested === 'string' && requested && requested !== '/alumni/signin') {
             return requested;
         }
-        return '/alumni/profile';
+        return '/my-reading';
     }, [location.state]);
 
     const handleAuthSubmit = async (event) => {

@@ -1,0 +1,240 @@
+.my-reading-page {
+    min-height: 85vh;
+    padding: clamp(7rem, 12vw, 11rem) 1.5rem 6rem;
+    background: radial-gradient(ellipse at 75% 0, #1b354b, transparent 55rem), #081423;
+    color: #f3e8d8;
+}
+
+.reading-room-inner {
+    max-width: 70rem;
+    margin-inline: auto;
+}
+
+.my-reading-page :is(h1, h2, h3) {
+    color: inherit;
+    font-family: Georgia, serif;
+    font-weight: normal;
+    text-align: left;
+    letter-spacing: normal;
+    margin: 0;
+}
+
+.reading-room-header {
+    padding-bottom: clamp(1.5rem, 4vw, 3rem);
+    border-bottom: 1px solid #bd8d6c66;
+}
+
+.reading-room-header h1 {
+    font-size: clamp(2.65rem, 6vw, 5.25rem);
+    line-height: 1.05;
+}
+
+.reading-room-header p {
+    margin: 1rem 0 1.5rem;
+    color: #c5d1db;
+}
+
+.reading-room-section {
+    margin-top: clamp(2.25rem, 5vw, 4rem);
+}
+
+.reading-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #bac6d134;
+}
+
+.reading-section-heading h2 {
+    font-size: clamp(1.75rem, 3vw, 2.55rem);
+}
+
+.my-reading-page a {
+    color: #f3ac83;
+    text-underline-offset: 0.25em;
+}
+
+.my-reading-page :focus-visible {
+    outline: 2px solid #f4a37d;
+    outline-offset: 4px;
+}
+
+.reading-room-empty {
+    margin: 0;
+    padding-block: 1.5rem;
+    color: #c5d1db;
+}
+
+.personal-bookshelf {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.reading-issue {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid #bac6d134;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #152b40, #0d1d30);
+}
+
+.personal-issue-book {
+    display: block;
+    text-decoration: none;
+}
+
+.personal-issue-book .issue-landing-cover {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.3rem;
+}
+
+.personal-issue-book .issue-landing-cover > strong {
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    margin-block: 1rem;
+}
+
+.personal-issue-book .issue-cover-monogram {
+    font-size: 3rem;
+}
+
+.personal-issue-book .issue-landing-cover > div:last-child {
+    margin-top: 1.1rem;
+}
+
+.reading-issue-details h3 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.my-reading-page .reading-room-action {
+    display: inline-block;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #f4a37d80;
+    border-radius: 0.25rem;
+    text-decoration: none;
+}
+
+.reading-notebook {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #bac6d134;
+}
+
+.reading-notebook summary {
+    width: fit-content;
+    cursor: pointer;
+    color: #f3ac83;
+}
+
+.reading-notebook label {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+}
+
+.reading-notebook :is(select, textarea) {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.65rem;
+    border: 1px solid #a38569;
+    border-radius: 0.2rem;
+    background: #fcf4e6;
+    color: #28201b;
+    font: inherit;
+}
+
+.reading-notebook textarea {
+    resize: vertical;
+    line-height: 1.55;
+}
+
+.reading-notebook p {
+    margin: 0.65rem 0 0;
+    color: #c5d1db;
+    font-size: 0.8rem;
+}
+
+.reading-author-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.reading-author {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid #bac6d134;
+    border-top-color: #ca8c68;
+    border-radius: 0.35rem;
+    background: #13273b;
+}
+
+.reading-author-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.reading-author-header .portrait-frame {
+    --portrait-width: 3.75rem;
+    flex: none;
+    width: 3.75rem;
+    height: 3.75rem;
+    margin: 0;
+    border-radius: 50%;
+}
+
+.reading-author h3 {
+    font-size: 1.45rem;
+}
+
+.reading-author h3 a {
+    color: inherit;
+}
+
+.reading-author ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    border-top: 1px solid #bac6d134;
+    list-style: none;
+}
+
+.reading-author li {
+    margin-top: 0.8rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 40rem) {
+    .reading-issue {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .personal-issue-book {
+        width: min(100%, 16rem);
+    }
+}
+
+.reading-note-share button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #f4a37d80;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: #f3ac83;
+    font: inherit;
+    cursor: pointer;
+}
+
+.reading-note-share button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

@@ -24,6 +24,7 @@ coverage/
 *.sql
 !docs/community-features.sql
 !docs/community-storage.sql
+!docs/journal-community.sql
 docs/*.txt
 
 # Logs

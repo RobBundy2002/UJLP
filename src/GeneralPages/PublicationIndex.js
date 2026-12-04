@@ -27,39 +27,6 @@ function PublicationIndex() {
             </div></section>
             <section className="publication-index-body"><div className="section-content">
                 <div className="field-index-console" aria-label="Research field visual index">
-                    <div className="field-index-map">
-                        <div className="field-index-panel-heading">
-                            <span>Research field map</span>
-                            <strong>{fieldEntries.length} active fields</strong>
-                        </div>
-                        <div className="field-index-map-stage">
-                            <svg viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
-                                <path d="M180 290 C 330 150, 570 145, 820 260" />
-                                <path d="M240 360 C 405 460, 610 455, 780 345" />
-                                <path d="M500 92 L500 430" className="field-index-axis" />
-                                <path d="M130 260 L870 260" className="field-index-axis" />
-                            </svg>
-                            <div className="field-index-core">
-                                <span>UJLP</span>
-                                <strong>{String(articles.length).padStart(2, '0')}</strong>
-                                <small>published works</small>
-                            </div>
-                            {fieldEntries.map(({ slug, area, articles: fieldArticles }, index) => (
-                                <Link
-                                    key={slug}
-                                    className={`field-map-node field-map-node-${index + 1}`}
-                                    style={area.mapPosition}
-                                    to={`/research/${slug}`}
-                                >
-                                    <span>{String(index + 1).padStart(2, '0')}</span>
-                                    <strong>{area.name}</strong>
-                                    <small>{fieldArticles.length} work{fieldArticles.length === 1 ? '' : 's'}</small>
-                                </Link>
-                            ))}
-                            <div className="field-map-coordinate field-map-coordinate-left">Law</div>
-                            <div className="field-map-coordinate field-map-coordinate-right">Politics</div>
-                        </div>
-                    </div>
                     <div className="field-index-workflow">
                         <div className="field-index-panel-heading">
                             <span>Index workflow</span>

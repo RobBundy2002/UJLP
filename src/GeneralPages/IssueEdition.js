@@ -1,5 +1,8 @@
 import React from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import IssueBook from '../Components/IssueBook';
+import IssueCover from '../Components/IssueCover';
+import useJournalSession from '../Hooks/useJournalSession';
 import ParticleBackground from '../Components/ParticleBackground';
 import { articles, issues } from '../Data/journalData';
 import '../Styling/EditorialPages.css';
@@ -8,6 +11,10 @@ import '../Styling/IssueLanding.css';
 
 function IssueEdition() {
     const { issueId } = useParams();
+    const [params, setParams] = useSearchParams();
+    const { session, name } = useJournalSession();
+    const openBook = () => setParams({ book: '1' }, { replace: true });
+    const closeBook = () => setParams({}, { replace: true });
     const issue = issues.find(item => item.id === issueId && item.id !== 'all');
 
     if (!issue) {
@@ -33,16 +40,14 @@ function IssueEdition() {
                         <span>{issueArticles.length} article{issueArticles.length === 1 ? '' : 's'}</span>
                     </div>
                     <div className="issue-landing-intro">
-                        <div className="issue-landing-cover" role="img" aria-label={`Journal cover: Volume ${issue.volume}, Issue ${issue.number}, ${issuePublished}`}>
-                            <span>University of Virginia</span>
-                            <strong>Undergraduate<br />Journal of<br /><em>Law &amp; Politics</em></strong>
-                            <div className="issue-cover-monogram" aria-hidden="true">UJLP</div>
-                            <div><span>Volume {issue.volume} · Issue {issue.number}</span><span>{issuePublished}</span></div>
-                        </div>
+                        <button type="button" className="issue-book-entry" onClick={openBook} aria-label="Open issue as a book">
+                            <IssueCover issue={issue} />
+                        </button>
                         <div className="issue-landing-overview">
                             <p className="issue-section-kicker">In this issue</p>
                             <h2>Two inquiries.<br /><em>A wider perspective.</em></h2>
                             <p>{issue.overview}</p>
+                            <button type="button" className="issue-edition-button" onClick={openBook}>Open book reader →</button>
                             {issue.pdfPath && <a href={issue.pdfPath} download className="issue-edition-button">Download complete issue <span aria-hidden="true">↓</span></a>}
                             <a href="#issue-contents" onClick={event => { event.preventDefault(); const contents = document.getElementById('issue-contents'); if (contents) { window.scrollTo({ top: contents.getBoundingClientRect().top + window.scrollY - 110, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); contents.focus({ preventScroll: true }); } }} className="issue-browse-contents">Explore the contents ↓</a>
                         </div>
@@ -108,6 +113,7 @@ function IssueEdition() {
                 </div>
             </section>
 
+            {params.get('book') === '1' && <IssueBook key={`${issueId}:${session?.user?.id || 'guest'}`} issue={issue} articles={issueArticles} passage={params.get('passage')} session={session} name={name} onClose={closeBook} />}
             <section className="issue-edition-footer">
                 <div className="section-content issue-edition-footer-links">
                     <Link to="/journal" className="issue-edition-footer-link">Back to Journal</Link>

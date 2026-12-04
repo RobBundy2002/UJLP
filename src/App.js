@@ -42,6 +42,7 @@ import ComingSoon8 from "./Bios/ComingSoon8";
 import BackToTop from "./Components/BackToTop";
 import PublicationIndex from './GeneralPages/PublicationIndex';
 import IssueEdition from './GeneralPages/IssueEdition';
+import MyReading from './GeneralPages/MyReading';
 import ResearchArea from './GeneralPages/ResearchArea';
 import BioFrame from './Components/BioFrame';
 import StaffProfile from './Bios/StaffProfile';
@@ -412,6 +413,7 @@ function Navigation() {
                                     </div>
                                 </div>
                                 <Link to="/alumni/profile" role="menuitem">Manage profile</Link>
+                                <Link to="/my-reading" role="menuitem" onClick={() => setIsAccountMenuOpen(false)}>My Bookshelf</Link>
                                 {canAccessAlumniNetwork && <Link to="/alumni" role="menuitem">Alumni network</Link>}
                                 {isAdmin && <Link to="/announcements" role="menuitem">Manage announcements</Link>}
                                 <button type="button" role="menuitem" onClick={handleGlobalSignOut}>Sign out</button>
@@ -460,6 +462,7 @@ function App() {
                         <Route path="/alumni/profile" element={<AlumniProfile />} />
                         <Route path="/alumni/signin" element={<AlumniSignIn />} />
                         <Route path="/alumni/confirmed" element={<AlumniEmailConfirmed />} />
+                        <Route path="/my-reading" element={<MyReading />} />
                         <Route path="/journal/index" element={<PublicationIndex />} />
                         <Route path="/journal/issue/:issueId" element={<IssueEdition />} />
                         <Route path="/research/:slug" element={<ResearchArea />} />
