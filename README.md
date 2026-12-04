@@ -44,7 +44,7 @@ We create space for undergraduate writers to ask difficult questions, follow evi
 
 ![UJLP mobile home page](docs/screenshots/home-mobile.png)
 
-Screenshots show a dated local source snapshot. The meeting archive uses an empty fixture, not production data. See the [visual history](docs/HISTORY_CHANGELOG.md) and [snapshot manifest](docs/changelog-assets/history-screenshots/2026-12-03/manifest.json) for provenance.
+Screenshots show a dated local source snapshot. The meeting archive uses an empty fixture, not production data. See the [visual history](CHANGELOG.md#visual-history) and [snapshot manifest](docs/changelog-assets/history-screenshots/2026-12-03/manifest.json) for provenance.
 
 ## Current site features
 
@@ -65,7 +65,7 @@ Screenshots show a dated local source snapshot. The meeting archive uses an empt
 
 For backend setup and rollout checks, see [community features](docs/community-features.md) and the [alumni database setup](docs/alumni-database-setup.md). These repository changes do not apply migrations or publish the site automatically.
 
-See the [v3.5.0 release notes](CHANGELOG.md) and [reader and member architecture](docs/ARCHITECTURE.md).
+See the [v3.5.0 release notes](CHANGELOG.md) and [whole-site architecture](docs/ARCHITECTURE.md).
 
 ## Our purpose
 
