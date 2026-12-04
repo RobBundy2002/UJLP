@@ -69,7 +69,8 @@ Most release tags resolve cleanly to source commits on `main`. `v1.0.0` is the e
 | `v2.0.0` | 2026-01-17 | `75fc2c5e` | 4 commits | 31 | 2,511 insertions, 87 deletions |
 | `V2.1.0` | 2026-05-08 | `3fbda74f` | 9 commits | 96 | 370 insertions, 1,333 deletions |
 | `v3.0.0` | 2026-07-24 | `b8fd9706` | 35 commits | 57 | 4,065 insertions, 790 deletions |
-| Current `main` | 2026-09-12 | `383c3acf` | 15 commits | 44 | 1,836 insertions, 1,017 deletions |
+| September baseline | 2026-09-12 | `383c3acf` | 15 commits | 44 | 1,836 insertions, 1,017 deletions |
+| `v3.5.0` | 2026-12-03 | `82891911` | 121 commits since September baseline | 270 | 24,483 insertions, 18,813 deletions |
 
 ### Pre-Release History
 
