@@ -8,7 +8,7 @@ const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const fallbackFeedPosts = [
     {
         id: 'feed-welcome',
-        title: 'Welcome to the UJLP alumni portal',
+        title: 'Welcome to UJLP Network',
         body: 'Use this space for alumni updates, deadlines, event notes, and opportunities for the Journal network.',
         category: 'Network',
         postType: 'update',
@@ -50,8 +50,8 @@ const fallbackAnnouncements = [
     },
     {
         id: 'announcement-alumni-network',
-        title: 'Alumni network opens for member profiles',
-        body: 'Members can now sign in, browse the private directory, and create alumni profiles with an invite code.',
+        title: 'UJLP Network opens for member profiles',
+        body: 'Members can now sign in, browse the private directory, and create member profiles with an invite code.',
         category: 'Alumni',
         publishDate: '2026-09-18',
         audience: 'public',
@@ -87,8 +87,8 @@ const fallbackTasks = [
 const fallbackCalendarEvents = [
     {
         id: 'calendar-welcome-meetup',
-        title: 'Alumni portal office hours',
-        details: 'Drop in for questions about profiles, directory access, and upcoming UJLP alumni features.',
+        title: 'UJLP Network office hours',
+        details: 'Drop in for questions about profiles, directory access, and upcoming UJLP Network features.',
         category: 'Office Hours',
         eventDate: '2026-10-02',
         startTime: '17:00',

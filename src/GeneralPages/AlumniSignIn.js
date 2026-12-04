@@ -65,13 +65,13 @@ function AlumniSignIn() {
                         <p className="jh-eyebrow"><strong>UJLP</strong> / Member Access</p>
                         <h1>Member<br /><em>Sign in.</em></h1>
                         <p>
-                            Sign in or create an account before opening the alumni network and profile manager.
+                            Sign in or create an account before opening UJLP Network and your profile manager.
                         </p>
                     </div>
                     <div className="alumni-hero-panel">
                         <span>Private access</span>
                         <strong>Profiles stay separate from the directory view</strong>
-                        <p>After sign in, you can manage your profile or continue into the network.</p>
+                        <p>After sign in, you can manage your profile or continue to UJLP Network.</p>
                     </div>
                 </div>
             </section>
@@ -84,7 +84,7 @@ function AlumniSignIn() {
                         <div className="alumni-lock-list">
                             <span>Verified accounts</span>
                             <span>Profile manager</span>
-                            <span>Alumni network</span>
+                            <span>UJLP Network</span>
                             <span>Contact preferences</span>
                         </div>
                     </div>

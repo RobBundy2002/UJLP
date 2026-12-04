@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { articles, issues, getIssueLabel } from '../Data/journalData';
 import { readBrowserState, useBrowserState } from '../Hooks/useBrowserState';
@@ -7,6 +7,7 @@ import SidePanel from './SidePanel';
 import AuthorPanel from './AuthorPanel';
 
 export default function ArticleLibrary({ showTimeline = true }) {
+    const results = useRef(null);
     const [params, setParams] = useSearchParams();
     const [stored, setStored] = useBrowserState('ujlp:article-browse', {}, 'sessionStorage');
     const [saved, setSaved] = useBrowserState('ujlp:saved-articles', []);
@@ -28,6 +29,11 @@ export default function ArticleLibrary({ showTimeline = true }) {
         setStored(clean);
         setParams(clean, { replace: true });
     }
+    function viewIssue(issueId) {
+        update({ issue: issueId, q: '', shelf: 'all' });
+        results.current?.focus({ preventScroll: true });
+        results.current?.scrollIntoView({ block: 'start' });
+    }
     function toggleSave(path) {
         setSaved(bookmarks.includes(path) ? bookmarks.filter(item => item !== path) : [...bookmarks, path]);
     }
@@ -48,7 +54,7 @@ export default function ArticleLibrary({ showTimeline = true }) {
             <label>Issue<select value={issue} onChange={event => update({ issue: event.target.value })}>{issues.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
             <label>Articles<select aria-label="Articles" value={shelf} onChange={event => update({ shelf: event.target.value })}><option value="all">All articles</option><option value="saved">Saved articles</option><option value="recent">Recently viewed</option></select></label>
         </div>
-        <p className="browse-count" role="status">{visible.length} article{visible.length === 1 ? '' : 's'}</p>
+        <p className="browse-count" role="status" ref={results} tabIndex={-1}>{visible.length} article{visible.length === 1 ? '' : 's'}</p>
         <div className="browse-articles browse-grid">
             {visible.map(article => <article className="browse-article" key={article.pageLink}>
                 <div className="browse-article-meta"><Link to={`/research/${article.researchSlug}`}><Highlight query={query}>{article.category}</Highlight></Link><span>{getIssueLabel(article.issue)}</span></div>
@@ -68,7 +74,7 @@ export default function ArticleLibrary({ showTimeline = true }) {
             </article>)}
         </div>
         {!visible.length && <div className="browse-empty"><p>{shelf === 'saved' ? 'No saved articles match these filters.' : shelf === 'recent' ? 'No recently viewed articles match these filters.' : 'No articles match these filters.'}</p><button type="button" onClick={() => update({ q: '', issue: 'all', shelf: 'all' })}>Show all articles</button></div>}
-        {showTimeline && <div className="browse-timeline"><h3>Issues by year</h3>{[...new Set(issues.filter(item => item.id !== 'all').map(item => item.id.split('-')[0]))].sort().reverse().map(year => <details key={year}><summary>{year}</summary>{issues.filter(item => item.id.startsWith(`${year}-`)).map(item => <div key={item.id}><Link to={`/journal/issue/${item.id}`}>{getIssueLabel(item.id)}</Link><span>{item.publicationDate}</span><button type="button" onClick={() => update({ issue: item.id, shelf: 'all' })}>View articles</button></div>)}</details>)}</div>}
+        {showTimeline && <div className="browse-timeline"><h3>Issues by year</h3>{[...new Set(issues.filter(item => item.id !== 'all').map(item => item.id.split('-')[0]))].sort().reverse().map(year => <details key={year}><summary>{year}</summary>{issues.filter(item => item.id.startsWith(`${year}-`)).map(item => <div key={item.id}><Link to={`/journal/issue/${item.id}`}>{getIssueLabel(item.id)}</Link><span>{item.publicationDate}</span><button type="button" onClick={() => viewIssue(item.id)}>View articles</button></div>)}</details>)}</div>}
         {preview && <SidePanel title="Article details" onClose={() => setPreview(null)}><p className="browse-eyebrow">{preview.category}</p><h3>{preview.title}</h3><p>By {preview.author} · {preview.date}</p><p>{getIssueLabel(preview.issue)} · pp. {preview.pageRange}</p><h4>Abstract</h4><p>{preview.excerpt}</p><div className="browse-actions"><Link to={preview.pageLink}>Read article →</Link><button type="button" aria-pressed={bookmarks.includes(preview.pageLink)} onClick={() => toggleSave(preview.pageLink)}>{bookmarks.includes(preview.pageLink) ? 'Saved ✓' : 'Save article'}</button></div></SidePanel>}
         {author && <AuthorPanel author={author} onClose={() => setAuthor(null)} />}
     </section>;

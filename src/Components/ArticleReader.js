@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { articles } from '../Data/journalData';
 import { readBrowserState, useBrowserState } from '../Hooks/useBrowserState';
-import AuthorPanel from './AuthorPanel';
 import PDFViewer from './PDFViewer';
 import unequalOpportunity from '../Data/articleTexts/unequalopportunity.json';
 import schoolhouseSecrets from '../Data/articleTexts/schoolhousesecrets.json';
@@ -20,7 +19,7 @@ function CitationText({ text }) {
     });
 }
 
-function ArticleReader({ articleId, title, author }) {
+function ArticleReader({ articleId, title, author, onAuthorPreview }) {
     const manuscript = manuscripts[articleId];
     const deepLink = window.location.hash.slice(1).split(':~:text=')[0];
     const [mode, setMode] = useState('online');
@@ -29,7 +28,6 @@ function ArticleReader({ articleId, title, author }) {
     const selectionRef = useRef(null);
     const [shareMessage, setShareMessage] = useState('');
     const [shareUrl, setShareUrl] = useState('');
-    const [showAuthor, setShowAuthor] = useState(false);
     const textRef = useRef(null);
     const article = articles.find(item => item.pageLink === `/${articleId}`);
     const issueArticles = articles.filter(item => item.issue === article?.issue).sort((a, b) => a.articleNumber - b.articleNumber);
@@ -147,7 +145,7 @@ function ArticleReader({ articleId, title, author }) {
             </div>
             <div className="reader-actions">
                 <button type="button" aria-pressed={isSaved} onClick={() => setSaved(isSaved ? bookmarks.filter(path => path !== `/${articleId}`) : [...bookmarks, `/${articleId}`])}>{isSaved ? 'Saved ✓' : 'Save article'}</button>
-                <button type="button" onClick={() => setShowAuthor(true)}>About {author}</button>
+                <button type="button" onClick={onAuthorPreview}>About {author}</button>
             </div>
             {mode === 'online' && (selection || shareUrl) && createPortal(<div className="reader-passage-share" aria-label="Share selected text">
                 <button type="button" onMouseDown={event => event.preventDefault()} onClick={sharePassage}>Copy passage link</button>
@@ -183,7 +181,6 @@ function ArticleReader({ articleId, title, author }) {
                 {article && <Link to={`/journal/issue/${article.issue}`}>Issue contents</Link>}
                 {issueArticles[articleIndex + 1] && <Link to={issueArticles[articleIndex + 1].pageLink}><span>Next article</span>{issueArticles[articleIndex + 1].title}</Link>}
             </nav>
-            {showAuthor && <AuthorPanel author={author} onClose={() => setShowAuthor(false)} />}
             <dialog ref={dialogRef} className="article-citation-dialog" aria-labelledby={`${articleId}-citation-title`} onClick={event => { if (event.target === dialogRef.current) dialogRef.current.close(); }} onClose={() => { setActiveNote(null); triggerRef.current?.focus({ preventScroll: true }); }}>
                 <div className="article-citation-panel">
                     <div><h2 id={`${articleId}-citation-title`}>Footnote {activeNote}</h2><button type="button" autoFocus aria-label="Close citation preview" onClick={() => dialogRef.current.close()}>Close ×</button></div>

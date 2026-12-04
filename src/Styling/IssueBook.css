@@ -881,3 +881,129 @@
 .reading-note-share {
     margin-top: 0.75rem;
 }
+
+.book-closing-actions {
+    display: grid;
+    justify-items: start;
+    gap: 0.7rem;
+    padding-top: 1rem;
+    margin-top: 1.25rem;
+    border-top: 1px solid #c6b295;
+}
+
+.issue-book-dialog .book-leaf .book-closing-actions button {
+    margin: 0;
+    background: #75432f;
+    color: #fff4e5;
+    border-color: #75432f;
+}
+
+.issue-book-dialog .book-leaf .book-closing-actions a {
+    margin: 0;
+    line-height: 1.55;
+    text-underline-offset: 0.2em;
+}
+
+.book-main-closing .book-spread {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.book-main-closing .book-spread::after,
+.book-main-closing .book-turn-back {
+    display: none;
+}
+
+.book-main-closing .book-turning-sheet {
+    inset: 0;
+}
+
+.book-main-closing [data-page-index] .book-leaf-scroll {
+    overflow-y: auto;
+}
+
+.issue-book-dialog .book-closing-content h2 {
+    margin-block: 0 0.65rem;
+}
+
+.issue-book-dialog .book-closing-content h3 {
+    margin-block: 0.85rem 0.35rem;
+}
+
+.book-closing-content .book-closing-author {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    margin-block: 0.3rem;
+}
+
+.book-closing-content .book-closing-author :is(strong, .book-follow) {
+    margin: 0;
+}
+
+.book-closing-discussion {
+    display: block;
+    text-align: left;
+}
+
+.book-closing-actions {
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+@media (min-width: 62.001rem) {
+    .book-main-closing {
+        width: calc((100% + 2.75rem) / 2);
+    }
+}
+
+.book-author-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-block: 0.75rem 1rem;
+}
+
+.book-author-preview-header .portrait-frame {
+    --portrait-width: 3.5rem;
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0;
+    border-radius: 50%;
+}
+
+.issue-book-dialog .book-author-preview-header :is(h3, p) {
+    margin: 0;
+}
+
+.book-author-preview h4 {
+    margin-block: 1.25rem 0.5rem;
+    color: #f1d4b6;
+}
+
+.book-author-preview > button {
+    text-align: left;
+}
+
+.book-author-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+@media (min-width: 62.001rem) {
+    .book-workspace.with-author-preview {
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+    }
+}
+
+.issue-book-dialog .book-author-byline .book-text-button {
+    padding: 0;
+    border: 0;
+    font: 1rem Georgia, serif;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}

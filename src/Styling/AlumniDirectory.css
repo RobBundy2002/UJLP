@@ -3099,3 +3099,82 @@
         width: 100%;
     }
 }
+
+.alumni-directory-page .alumni-citation-reference {
+    display: block;
+    grid-column: 1 / -1;
+    min-height: 0;
+}
+
+.alumni-citation-reference summary {
+    cursor: pointer;
+    color: var(--alumni-ink);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.alumni-citation-reference label {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 30rem;
+    margin-block: 1rem;
+}
+
+.alumni-citation-reference input,
+.alumni-citation-reference button,
+.alumni-citation-entry a {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid currentColor;
+    border-radius: 0.3rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.alumni-citation-reference button {
+    cursor: pointer;
+}
+
+.alumni-citation-reference button[aria-pressed="true"] {
+    color: var(--alumni-gold);
+}
+
+.alumni-citation-shortcuts,
+.alumni-citation-entry > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.alumni-citation-entry {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #a2b4c755;
+}
+
+.alumni-citation-entry > div {
+    margin-top: 1.15rem;
+}
+
+.alumni-citation-entry h3 {
+    margin: 0;
+    color: var(--alumni-ink);
+    text-align: left;
+}
+
+.alumni-citation-entry code {
+    display: block;
+    margin-block: 0.65rem;
+    padding: 0.7rem;
+    border-radius: 0.3rem;
+    background: #071827;
+    color: #f9e8d5;
+    overflow-wrap: anywhere;
+}
+
+.alumni-directory-page .alumni-citation-entry a {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+}

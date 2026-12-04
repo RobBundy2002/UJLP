@@ -518,3 +518,7 @@ mark {
 .jh-about .team-history .jh-roster-member .team-member-role {
     text-align: center;
 }
+
+.article-library .browse-count {
+    scroll-margin-top: 8rem;
+}

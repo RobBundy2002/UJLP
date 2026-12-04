@@ -308,7 +308,7 @@ as $$
 $$;
 
 drop policy if exists "Directory admins can read all alumni profiles" on public.alumni_profiles;
-drop policy if exists "Directory admins can create alumni profiles" on public.alumni_profiles;
+drop policy if exists "Directory admins can create member profiles" on public.alumni_profiles;
 drop policy if exists "Directory admins can update all alumni profiles" on public.alumni_profiles;
 
 create policy "Directory admins can read all alumni profiles"
@@ -317,7 +317,7 @@ for select
 to authenticated
 using (public.is_alumni_directory_admin());
 
-create policy "Directory admins can create alumni profiles"
+create policy "Directory admins can create member profiles"
 on public.alumni_profiles
 for insert
 to authenticated
@@ -692,7 +692,7 @@ insert into public.alumni_feed_posts (
 values
   (
     '00000000-0000-0000-0000-000000000101',
-    'Welcome to the UJLP alumni portal',
+    'Welcome to UJLP Network',
     'Use this space for alumni updates, deadlines, event notes, and opportunities for the Journal network.',
     'Network',
     'update',
@@ -741,8 +741,8 @@ values
   ),
   (
     '00000000-0000-0000-0000-000000000202',
-    'Alumni network opens for member profiles',
-    'Members can now sign in, browse the private directory, and create alumni profiles with an invite code.',
+    'UJLP Network opens for member profiles',
+    'Members can now sign in, browse the private directory, and create member profiles with an invite code.',
     'Alumni',
     '2026-09-18',
     'public',

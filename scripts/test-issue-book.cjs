@@ -121,6 +121,9 @@ const session = { access_token: 'local-book-test', user: { id: userId, email: 'r
         await book.getByRole('button', { name: 'Close book tools' }).click();
         await book.getByRole('button', { name: 'Closing page', exact: true }).click();
         await book.getByRole('heading', { name: 'Keep the conversation going.' }).waitFor();
+        assert.equal(await book.locator('.book-spread [data-page-index]').count(), 1);
+        assert.equal((await book.locator('.book-closing-actions > :last-child').textContent()).trim(), 'Mark issue as finished');
+
         const finish = book.getByRole('button', { name: 'Mark issue as finished' });
         while (!(await finish.count())) await book.getByRole('button', { name: 'Next book pages' }).click();
         await finish.click();
@@ -188,7 +191,7 @@ const session = { access_token: 'local-book-test', user: { id: userId, email: 'r
             let chapterSharesPage = false;
             let shelbyStartsPage = false;
             while (true) {
-                const overflow = await book.locator('.book-spread .book-leaf-scroll').evaluateAll(elements => elements.map(element => ({ page: element.getAttribute('aria-label'), height: element.clientHeight, content: element.scrollHeight })).filter(element => element.content > element.height + 1));
+                const overflow = await book.locator('.book-main:not(.book-main-closing) .book-spread .book-leaf-scroll').evaluateAll(elements => elements.map(element => ({ page: element.getAttribute('aria-label'), height: element.clientHeight, content: element.scrollHeight })).filter(element => element.content > element.height + 1));
                 assert.deepEqual(overflow, [], `Every book page fits at ${width}`);
                 assert.equal(await book.getByRole('button', { name: 'Discuss this article' }).count(), 0);
                 assert.equal(await book.getByRole('link', { name: 'Standalone reader' }).count(), 0);

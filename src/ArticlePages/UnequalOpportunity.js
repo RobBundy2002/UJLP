@@ -1,19 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import '../Styling/Journal.css';
 import profilePic from '../ProfilePictures/Derek.png';
 import editorPic from '../ProfilePictures/Will.jpg';
 import ArticleReader from '../Components/ArticleReader';
+import AuthorPanel from '../Components/AuthorPanel';
 import { Link } from 'react-router-dom';
 import CiteShare from '../Components/CiteShare';
 
 function UnequalOpportunity() {
+    const [showAuthor, setShowAuthor] = useState(false);
     return (
         <div className="article-page fade-in">
             <h1>
                 Unequal Opportunity:<br /><em>Desegregation at the University of Virginia School of Law</em>
             </h1>
             <Link className="article-issue-link" to="/journal/issue/2026-1">Volume 1 · Issue 1 ↗</Link>
-            <p className="article-meta">Derek Tsai • Volume 1 · Issue 1 • May 2026</p>
+            <p className="article-meta"><button className="article-author-trigger" type="button" onClick={() => setShowAuthor(true)}>Derek Tsai</button> • Volume 1 · Issue 1 • May 2026</p>
 
             <div className="article-summary">
                 <div className="article-summary-heading">
@@ -28,6 +30,7 @@ function UnequalOpportunity() {
             <ArticleReader articleId="unequalopportunity"
                 title="Unequal Opportunity: Desegregation at the University of Virginia School of Law"
                 author="Derek Tsai"
+                onAuthorPreview={() => setShowAuthor(true)}
             />
 
             <div className="pdf-actions">
@@ -75,6 +78,7 @@ function UnequalOpportunity() {
                     </div>
                 </div>
             </footer>
+            {showAuthor && <AuthorPanel author="Derek Tsai" onClose={() => setShowAuthor(false)} />}
         </div>
     );
 }

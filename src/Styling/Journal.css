@@ -720,3 +720,16 @@
     .journal-article-topline { align-items: flex-start; flex-direction: column; gap: .35rem; }
     .jh-journal .constellation-heading h2 { transform: translateX(1.5rem); }
 }
+
+.article-page .article-author-trigger {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}

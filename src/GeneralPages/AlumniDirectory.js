@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import BluebookReference from '../Components/BluebookReference';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import ParticleBackground from '../Components/ParticleBackground';
 import { AffiliationBadge, AffiliationReviewPanel, useAffiliationReviews } from '../Components/AffiliationVerification';
@@ -76,7 +77,6 @@ const getPathLabel = (profile) => pathTypeLabels[profile?.pathType] || 'Other';
 
 const portalTabs = [
     ['home', 'Home', 'M6 10.5 12 5l6 5.5v7.5a1 1 0 0 1-1 1h-3.5v-5h-3v5H7a1 1 0 0 1-1-1v-7.5Z'],
-    ['feed', 'Feed', 'M5 6h14M5 12h14M5 18h9'],
     ['calendar', 'Calendar', 'M7 3v3M17 3v3M4 8h16M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2ZM8 12h3M13 12h3M8 16h3M13 16h3'],
     ['directory', 'Directory', 'M8 7a3 3 0 1 0 0 .1M4 19a4 4 0 0 1 8 0M17 8a2.5 2.5 0 1 0 0 .1M14 19a3.5 3.5 0 0 1 6 0'],
     ['resources', 'Resources', 'M6 5h12v14H6zM9 8h6M9 12h6M9 16h4'],
@@ -440,30 +440,6 @@ function AlumniDirectory() {
             return matchesQuery && matchesStatus && matchesPath && matchesClass && matchesAvailability && matchesVerification;
         });
     }, [profiles, filters, verification.reviews]);
-
-    const classYearDistribution = useMemo(() => {
-        const counts = profiles.reduce((accumulator, profile) => {
-            if (!profile.classYear) return accumulator;
-            accumulator[profile.classYear] = (accumulator[profile.classYear] || 0) + 1;
-            return accumulator;
-        }, {});
-        return Object.entries(counts).sort(([left], [right]) => left.localeCompare(right));
-    }, [profiles]);
-
-    const dashboardMetrics = useMemo(() => {
-        const alumniCount = profiles.filter(profile => profile.status === 'alumni' && profile.profileType !== 'unaffiliated').length;
-        const currentCount = profiles.filter(profile => profile.status === 'current').length;
-        const locationCount = new Set(profiles.map(profile => profile.location).filter(Boolean)).size;
-        const yearValues = classYearDistribution.map(([year]) => year);
-        const yearSpread = yearValues.length ? `${yearValues[0]}-${yearValues[yearValues.length - 1]}` : 'No years yet';
-
-        return [
-            { label: 'Profiles', value: profiles.length, detail: `${currentCount} current members` },
-            { label: 'Alumni', value: alumniCount, detail: `${Math.max(profiles.length - alumniCount, 0)} current or external` },
-            { label: 'Class-year spread', value: classYearDistribution.length, detail: yearSpread },
-            { label: 'Locations', value: locationCount, detail: locationCount ? 'standardized places' : 'not listed yet' }
-        ];
-    }, [classYearDistribution, profiles]);
 
     const profileMentionLookup = useMemo(() => {
         const lookup = new Map();
@@ -863,7 +839,7 @@ function AlumniDirectory() {
             setFeedDraft(defaultFeedDraft);
             setFeedMentionMenu(defaultFeedMentionMenu);
             setIsFeedComposerOpen(false);
-            setFeedMessage(feedDraft.id ? 'Feed post updated.' : 'Posted to the alumni feed.');
+            setFeedMessage(feedDraft.id ? 'Feed post updated.' : 'Posted to the UJLP Network feed.');
         } catch (error) {
             setFeedMessage(error.message);
         }
@@ -887,7 +863,7 @@ function AlumniDirectory() {
         setFeedMessage('');
         setFeedMentionMenu(defaultFeedMentionMenu);
         setIsFeedComposerOpen(true);
-        setActiveView('feed');
+        setActiveView('home');
         window.requestAnimationFrame(() => feedPostTextareaRef.current?.focus());
     };
 
@@ -1089,40 +1065,6 @@ function AlumniDirectory() {
         }
     };
 
-    const renderDashboard = () => (
-        <section className="alumni-dashboard">
-            <div className="section-content">
-                <div className="alumni-dashboard-overview">
-                    <div className="alumni-panel-heading">
-                        <span>Network snapshot</span>
-                        <strong>Profiles, alumni, and class-year reach</strong>
-                    </div>
-                    <div className="alumni-metrics" aria-label="Directory summary">
-                        {dashboardMetrics.map(metric => (
-                            <div key={metric.label}>
-                                <strong>{metric.value}</strong>
-                                <span>{metric.label}</span>
-                                <p>{metric.detail}</p>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="alumni-class-year-spread" aria-label="Class year distribution">
-                        {classYearDistribution.length > 0 ? classYearDistribution.map(([year, count]) => {
-                            const maxCount = Math.max(...classYearDistribution.map(([, value]) => value), 1);
-                            return (
-                                <div key={year}>
-                                    <span>{year}</span>
-                                    <i style={{ '--year-share': `${Math.max((count / maxCount) * 100, 12)}%` }} />
-                                    <b>{count}</b>
-                                </div>
-                            );
-                        }) : <p className="alumni-system-note">Class years will appear as profiles are added.</p>}
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-
     const renderProfileCard = (profile) => (
         <article className="alumni-profile-row" key={profile.userId || profile.id}>
             <div className="alumni-profile-photo" aria-hidden="true">
@@ -1245,7 +1187,7 @@ function AlumniDirectory() {
                                 <p className="jh-section-label">My profile</p>
                                 <h2>You do not have a profile yet.</h2>
                                 <p>
-                                    Use the UJLP alumni invite code to create your directory profile.
+                                    Use the UJLP Network invite code to create your directory profile.
                                 </p>
                                 <Link to="/alumni/profile" className="alumni-primary-action">Manage profile</Link>
                             </div>
@@ -1807,34 +1749,11 @@ function AlumniDirectory() {
     );
 
     const renderHome = () => (
-        <div className="alumni-portal-stack">
-            {renderDashboard()}
-            <div className="alumni-home-grid">
-                <section className="alumni-home-feed">
-                    <div className="alumni-panel-heading">
-                        <span>Feed</span>
-                        <strong>Latest from the network</strong>
-                    </div>
-                    {sortedFeedPosts.slice(0, 3).map(renderFeedCard)}
-                </section>
-                <aside className="alumni-home-rail">
-                    <div className="alumni-panel-heading">
-                        <span>Upcoming</span>
-                        <strong>Events and deadlines</strong>
-                    </div>
-                    {upcomingItems.map(item => renderCalendarEventCard(item, true))}
-                    {upcomingItems.length === 0 && <p className="alumni-system-note">No calendar events are posted.</p>}
-                </aside>
-            </div>
-        </div>
-    );
-
-    const renderFeed = () => (
         <div className="alumni-home-grid">
             <section className="alumni-home-feed">
                 <div className="alumni-panel-heading alumni-feed-heading">
                     <div>
-                        <span>Alumni network</span>
+                        <span>UJLP Network</span>
                         <strong>Member updates and opportunities</strong>
                     </div>
                     {!isFeedComposerOpen && (
@@ -2033,6 +1952,7 @@ function AlumniDirectory() {
 
     const renderResources = () => (
         <div className="alumni-resource-grid">
+            <BluebookReference />
             {[
                 ['Career Development', 'Law school applications, clerkship paths, internships, government service, and recruiting notes.'],
                 ['Club Resources', 'Editorial standards, source collection, article development, and publication workflow materials.'],
@@ -2085,8 +2005,8 @@ function AlumniDirectory() {
                     </div>
                     <p>{item.body}</p>
                     {item.postId && (
-                        <button type="button" className="alumni-secondary-action" onClick={() => setActiveView('feed')}>
-                            Open feed
+                        <button type="button" className="alumni-secondary-action" onClick={() => setActiveView('home')}>
+                            View posts
                         </button>
                     )}
                     <button type="button" className="alumni-secondary-action" onClick={() => handleNotificationDismiss(item.id)}>
@@ -2182,7 +2102,6 @@ function AlumniDirectory() {
 
     const renderActivePortalView = () => {
         if (activeView === 'home') return renderHome();
-        if (activeView === 'feed') return renderFeed();
         if (activeView === 'calendar') return renderCalendar();
         if (activeView === 'directory') return renderDirectory();
         if (activeView === 'resources') return renderResources();
@@ -2197,7 +2116,7 @@ function AlumniDirectory() {
         <section className="alumni-portal-section">
             <div className="section-content alumni-portal-shell">
                 <aside className="alumni-portal-sidebar">
-                    <nav className="alumni-portal-nav" aria-label="Alumni portal">
+                    <nav className="alumni-portal-nav" aria-label="UJLP Network">
                         {portalTabs.map(([key, label, iconPath]) => (
                             <button key={key} type="button" className={activeView === key ? 'active' : ''} onClick={() => setActiveView(key)}>
                                 <Icon path={iconPath} />
@@ -2248,8 +2167,8 @@ function AlumniDirectory() {
                 <ParticleBackground />
                 <div className="section-content alumni-hero-grid">
                     <div className="alumni-hero-copy">
-                        <p className="jh-eyebrow"><strong>UJLP</strong> / Members Network</p>
-                        <h1>Alumni<br /><em>Directory.</em></h1>
+                        <p className="jh-eyebrow">Member workspace</p>
+                        <h1>UJLP <em>Network</em></h1>
                         <p>
                             A private workspace for member profiles, career paths, law school information, and alumni contact preferences.
                         </p>

@@ -373,7 +373,7 @@ function Navigation() {
                     <Link to="/" className={`App-link ${location.pathname === '/' ? 'active' : ''}`} onClick={closeMobileMenu}>Home</Link>
                     <Link to="/about" className={`App-link ${location.pathname === '/about' ? 'active' : ''}`} onClick={closeMobileMenu}>About</Link>
                     <Link to="/journal" className={`App-link ${location.pathname === '/journal' ? 'active' : ''}`} onClick={closeMobileMenu}>Journal</Link>
-                    {canAccessAlumniNetwork && <Link to="/alumni" className={`App-link ${location.pathname === '/alumni' ? 'active' : ''}`} onClick={closeMobileMenu}>Alumni</Link>}
+                    {canAccessAlumniNetwork && <Link to="/alumni" className={`App-link ${location.pathname === '/alumni' ? 'active' : ''}`} onClick={closeMobileMenu}>UJLP Network</Link>}
                     <Link to="/announcements" className={`App-link ${location.pathname === '/announcements' ? 'active' : ''}`} onClick={closeMobileMenu}>Announcements</Link>
                     <Link to="/jointheteam" className={`App-link ${location.pathname === '/jointheteam' ? 'active' : ''}`} onClick={closeMobileMenu}>Apply</Link>
                     <div className="header-search"><SearchBar /></div>
@@ -414,14 +414,14 @@ function Navigation() {
                                 </div>
                                 <Link to="/alumni/profile" role="menuitem">Manage profile</Link>
                                 <Link to="/my-reading" role="menuitem" onClick={() => setIsAccountMenuOpen(false)}>My Bookshelf</Link>
-                                {canAccessAlumniNetwork && <Link to="/alumni" role="menuitem">Alumni network</Link>}
+                                {canAccessAlumniNetwork && <Link to="/alumni" role="menuitem">UJLP Network</Link>}
                                 {isAdmin && <Link to="/announcements" role="menuitem">Manage announcements</Link>}
                                 <button type="button" role="menuitem" onClick={handleGlobalSignOut}>Sign out</button>
                             </div>
                         )}
                     </div>
                 ) : (
-                    <Link to="/alumni/signin" className="header-account-signin" aria-label="Sign in to alumni">
+                    <Link to="/alumni/signin" className="header-account-signin" aria-label="Sign in to UJLP Network">
                         <svg className="header-account-signin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20a7.5 7.5 0 0 1 15 0" />
                         </svg>

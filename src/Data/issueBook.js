@@ -29,7 +29,7 @@ export function createIssuePages(articles) {
         pages.push({ type: 'sources', article, notes: manuscript?.footnotes || {} });
     });
     if (pages.length % 2) pages.push({ type: 'blank' });
-    pages.push({ type: 'closing' });
+    pages.push({ type: 'closing', startsPage: true });
     return pages;
 }
 

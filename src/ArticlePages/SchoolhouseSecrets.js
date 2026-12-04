@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import '../Styling/Journal.css';
 import profilePic from "../ProfilePictures/Shelby.jpeg";
 import ArticleReader from '../Components/ArticleReader';
+import AuthorPanel from '../Components/AuthorPanel';
 import { Link } from 'react-router-dom';
 import CiteShare from '../Components/CiteShare';
 
 function SchoolhouseSecrets() {
+    const [showAuthor, setShowAuthor] = useState(false);
     return (
         <div className="article-page fade-in">
             <div id="article-content">
@@ -13,7 +15,7 @@ function SchoolhouseSecrets() {
                     Schoolhouse Secrets:<br /><em>Parental Rights and Gender Identity Disclosure in the American Classroom</em>
                 </h1>
                 <Link className="article-issue-link" to="/journal/issue/2026-1">Volume 1 · Issue 1 ↗</Link>
-            <p className="article-meta">Shelby Eliasek • Volume 1 · Issue 1 • May 2026</p>
+            <p className="article-meta"><button className="article-author-trigger" type="button" onClick={() => setShowAuthor(true)}>Shelby Eliasek</button> • Volume 1 · Issue 1 • May 2026</p>
 
                 <div className="article-summary">
                     <div className="article-summary-heading">
@@ -38,6 +40,7 @@ function SchoolhouseSecrets() {
                 <ArticleReader articleId="schoolhousesecrets"
                     title="Schoolhouse Secrets: Parental Rights and Gender Identity Disclosure in the American Classroom"
                     author="Shelby Eliasek"
+                onAuthorPreview={() => setShowAuthor(true)}
                 />
 
                 <div className="pdf-actions">
@@ -75,6 +78,7 @@ function SchoolhouseSecrets() {
                     </div>
                 </footer>
             </div>
+            {showAuthor && <AuthorPanel author="Shelby Eliasek" onClose={() => setShowAuthor(false)} />}
         </div>
     );
 }

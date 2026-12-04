@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createIssuePages, paragraphText, paragraphPieces, searchIssuePages } from '../Data/issueBook';
-import { issues } from '../Data/journalData';
 import { people } from '../Data/people';
 import { useBrowserState } from '../Hooks/useBrowserState';
 import Portrait from './Portrait';
@@ -28,6 +27,8 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
     const [query, setQuery] = useState('');
     const [citation, setCitation] = useState(null);
     const [previewArticle, setPreviewArticle] = useState(articles[0]);
+    const [authorArticle, setAuthorArticle] = useState(null);
+    const toolsPanel = useRef(null);
     const [turn, setTurn] = useState(null);
     const turnId = useRef(0);
     const [selectedArticle, setSelectedArticle] = useState(null);
@@ -39,11 +40,14 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
         const anchor = (old[position] || previousPage.current)?.ranges[0];
         if (!anchor) return;
         const index = pageContaining(next, anchor.source, anchor.start);
-        if (index >= 0) setPosition(mobile ? index : index - index % 2);
+        if (index >= 0) setPosition(spreadStart(index, next.length, mobile));
     } });
     const pages = sheets.length ? sheets : sourcePages.flatMap((page, source) => page.type === 'blank' ? [] : [
         { ranges: [{ source, start: 0, end: Infinity }], key: `${source}:0` }
     ]);
+    const lastPage = pages.length - 1;
+    const closingPage = position === lastPage;
+    const hasRightPage = !mobile && position + 1 < lastPage;
     previousPage.current = pages[position];
     const visibleArticles = pages.slice(position, position + step).flatMap(page =>
         page.ranges.map(range => sourcePages[range.source].article).filter(Boolean)
@@ -66,7 +70,7 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
     function go(page, article = null) {
         if (page < 0) return;
         const target = Math.min(pages.length - 1, page);
-        const spread = mobile ? target : target - target % 2;
+        const spread = spreadStart(target, pages.length, mobile);
         setSelectedArticle(article);
         setSelection([]);
         setCitation(null);
@@ -77,8 +81,8 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
             setTurn({
                 id: ++turnId.current,
                 forward,
-                front: pages[position + (forward && !mobile ? 1 : 0)],
-                back: mobile ? null : pages[spread + (forward ? 0 : 1)]
+                front: pages[position + (forward && hasRightPage ? 1 : 0)],
+                back: mobile || spread + (forward ? 0 : 1) > lastPage ? null : pages[spread + (forward ? 0 : 1)]
             });
         }
         setPosition(spread);
@@ -90,6 +94,10 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
     }
     function chapter(article) {
         go(findSection('author', article), article);
+    }
+    function previewAuthor(article) {
+        setAuthorArticle(article);
+        setPanel('author');
     }
     function toggleRibbon(index) {
         if (!pages[index]) return;
@@ -108,16 +116,22 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
         return () => { document.body.style.overflow = previousOverflow; media.removeEventListener('change', resize); previousFocus.current?.focus({ preventScroll: true }); };
     }, []);
     useEffect(() => {
-        if (!mobile && position % 2) setPosition(value => value - 1);
-    }, [mobile, position]);
+        const spread = spreadStart(position, pages.length, mobile);
+        if (spread !== position) setPosition(spread);
+    }, [mobile, position, pages.length]);
     useEffect(() => { setTurn(null); }, [mobile, sheets]);
+    useEffect(() => {
+        if (panel !== 'author') return;
+        toolsPanel.current?.querySelector('button')?.focus({ preventScroll: true });
+        if (mobile) toolsPanel.current?.scrollIntoView({ block: 'nearest' });
+    }, [panel, mobile]);
 
     function leaf(page, measuring = false) {
         if (!page || page.type === 'blank') return <div className="book-blank"><span>UJLP</span></div>;
         if (page.type === 'overview') return <>
             <div className="book-volume-title"><span>Undergraduate Journal of Law &amp; Politics</span><h2>Volume <strong>{issue.volume}</strong></h2><p>Issue {issue.number} <span>·</span> {issue.publicationDate}</p></div>
             <p>{issue.bookSummary || issue.overview}</p>
-            <div className="book-contributors"><h3>Contributors</h3>{articles.map(article => <p key={article.pageLink}><button className="book-text-button" type="button" onClick={() => chapter(article)}>{article.author}</button><span>{article.category}</span></p>)}</div>
+            <div className="book-contributors"><h3>Contributors</h3>{articles.map(article => <p key={article.pageLink}><button className="book-text-button" type="button" aria-expanded={panel === 'author' && authorArticle === article} onClick={() => previewAuthor(article)}>{article.author}</button><span>{article.category}</span></p>)}</div>
             <div className="book-issue-links">
                 {session ? <button type="button" aria-pressed={Boolean(record.savedAt)} onClick={toggleShelf}>{record.savedAt ? 'On your bookshelf ✓' : 'Save to my bookshelf'}</button> : <Link to="/alumni/signin" state={{ from: returnTo }}>Sign in for your own bookshelf</Link>}
                 {issue.pdfPath && <a href={issue.pdfPath} download>Download the complete PDF ↓</a>}
@@ -136,7 +150,8 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
                     <h2>{page.article.title}</h2>
                     <div className="book-author-byline">
                         {person && <Portrait src={person.img} name={person.name} />}
-                        <Link to={page.article.authorLink}>{page.article.author}</Link>
+                        <button className="book-text-button" type="button" aria-expanded={panel === 'author' && authorArticle === page.article}
+                            onClick={() => previewAuthor(page.article)}>{page.article.author}</button>
                     </div>
                 </header>
                 {person?.bio && <p>{person.bio}</p>}
@@ -174,14 +189,16 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
             })}
         </>;
         if (page.type === 'sources') return <><span hidden /><h2 data-keep-next>Footnotes</h2>{Object.entries(page.notes).flatMap(([number, text]) => paragraphPieces([{ text }]).map((tokens, part) => <ol className="book-sources" data-note={number} key={`${number}-${part}`} start={Number(number)}><li className={part ? 'book-source-continuation' : undefined}>{paragraphText(tokens)}</li></ol>))}</>;
-        return <>
-            <h2 data-keep-next>Keep the conversation going.</h2><p>You have reached the end of Volume {issue.volume}, Issue {issue.number}.</p>
-            <h3 data-keep-next>Authors to follow</h3>{articles.map(article => <div className="book-closing-author" key={article.pageLink}><strong>{article.author}</strong><FollowAuthor author={article.author} session={session} returnTo={returnTo} measuring={measuring} /></div>)}
-            <h3 data-keep-next>Join the discussion</h3>{articles.map(article => <button key={article.pageLink} type="button" onClick={() => { setPreviewArticle(article); setPanel('closing-discussion'); }}>{article.title}</button>)}
-            <h3 data-keep-next>Read next</h3>{issues.filter(item => item.id !== 'all' && item.id !== issue.id).map(item => <Link key={item.id} to={`/journal/issue/${item.id}`}>{item.label}</Link>)}
-            <Link to="/journal">Explore the journal archive →</Link><Link to="/my-reading">Your bookshelf →</Link>
-            <button type="button" onClick={() => { save({ finishedAt: new Date().toISOString() }); setPanel('finished'); }}>Mark issue as finished</button>
-        </>;
+        return <div className="book-closing-content">
+            <h2>Keep the conversation going.</h2><p>You have reached the end of Volume {issue.volume}, Issue {issue.number}.</p>
+            <h3>Authors to follow</h3>{articles.map(article => <div className="book-closing-author" key={article.pageLink}><strong>{article.author}</strong><FollowAuthor author={article.author} session={session} returnTo={returnTo} measuring={measuring} /></div>)}
+            <h3>Join the discussion</h3>{articles.map(article => <button className="book-closing-discussion" key={article.pageLink} type="button" onClick={() => { setPreviewArticle(article); setPanel('closing-discussion'); }}>{article.title}</button>)}
+            <div className="book-closing-actions">
+                <Link to="/journal/index">Explore the journal archive <span aria-hidden="true">→</span></Link>
+                <Link to="/my-reading">Your bookshelf <span aria-hidden="true">→</span></Link>
+                <button type="button" onClick={() => { save({ finishedAt: new Date().toISOString() }); setPanel('finished'); }}>Mark issue as finished</button>
+            </div>
+        </div>;
     }
 
     function renderSheet(sheet, measuring = false) {
@@ -253,6 +270,26 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
     }
 
     function tools() {
+        if (panel === 'author' && authorArticle) {
+            const person = people.find(item => item.name === authorArticle.author);
+            return <div className="book-author-preview">
+                <div className="book-author-preview-header">
+                    {person?.img && <Portrait src={person.img} name="" />}
+                    <div>
+                        <h3>{authorArticle.author}</h3>
+                        {person?.role && <p>{person.role}</p>}
+                    </div>
+                </div>
+                {person?.bio && <p>{person.bio}</p>}
+                <h4>In this issue</h4>
+                <button type="button" onClick={() => { chapter(authorArticle); setPanel(''); frame.current?.focus(); }}>{authorArticle.title} <span aria-hidden="true">→</span></button>
+                <div className="book-author-preview-actions">
+                    <FollowAuthor key={authorArticle.author} author={authorArticle.author} session={session} returnTo={returnTo} />
+                    {authorArticle.authorLink && <Link to={authorArticle.authorLink}>View full profile <span aria-hidden="true">↗</span></Link>}
+                </div>
+            </div>;
+        }
+
         if (panel === 'search') return <><label>Search inside this issue<input autoFocus type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a word or phrase" /></label>{query.trim() && <p role="status">{results.length} matching passages</p>}{results.map(result => <button type="button" className="book-search-result" key={result.id} onClick={() => openSearchResult(result)}><strong>{result.title}</strong><span>Matching passage</span><p><Highlight query={query}>{result.excerpt}</Highlight></p></button>)}</>;
         if (panel === 'preview') return <><div className="book-preview-tabs">{articles.map(article => <button type="button" key={article.pageLink} aria-pressed={previewArticle.pageLink === article.pageLink} onClick={() => setPreviewArticle(article)}>Article {article.articleNumber}</button>)}</div><h3>{previewArticle.title}</h3><p>{previewArticle.excerpt}</p><blockquote>{paragraphText(sourcePages.find(page => page.type === 'text' && page.article.pageLink === previewArticle.pageLink)?.blocks[0]?.tokens || []).slice(0, 550)}…</blockquote><button type="button" onClick={() => { chapter(previewArticle); setPanel(''); }}>Read this article →</button></>;
         if (panel === 'notes') return session ? <><h3>Your private notebook</h3><p>{activeArticle.title}</p><label>Notes for this article<textarea rows={12} value={note} maxLength={20000} onChange={event => save({ notes: { ...record.notes, [activeArticle.pageLink]: event.target.value } })} placeholder="Write your thoughts, questions, or useful passages…" /></label><p className="book-status">Saved automatically for your account in this browser.</p><ShareReadingNote key={activeArticle.pageLink} note={note} title={activeArticle.title} url={returnTo} /></> : <Link to="/alumni/signin" state={{ from: returnTo }}>Sign in to keep private notes</Link>;
@@ -272,17 +309,17 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
         if (event.key.toLowerCase() === 'b') { event.preventDefault(); toggleRibbon(Number(event.target.closest('[data-page-index]')?.dataset.pageIndex ?? position)); }
         if (event.key === 'Home') { event.preventDefault(); go(0); }
         if (event.key === 'End') { event.preventDefault(); go(pages.length - 1); }
-        if (event.key === 'ArrowRight' && position + step < pages.length) { event.preventDefault(); go(position + step); }
-        if (event.key === 'ArrowLeft' && position > 0) { event.preventDefault(); go(position - step); }
+        if (event.key === 'ArrowRight' && position < lastPage) { event.preventDefault(); go(position + step); }
+        if (event.key === 'ArrowLeft' && position > 0) { event.preventDefault(); go(position - 1); }
     }}>
         <div className="book-leaf book-pagination-probe" ref={measure} aria-hidden="true" inert>{sourcePages.map((page, index) => <div className="book-leaf-scroll" key={index}>{page.type !== 'blank' && leaf(page, true)}</div>)}</div>
-        <div className={`book-workspace ${panel ? 'with-panel' : ''}`}>
-            <div className="book-main">
+        <div className={`book-workspace ${panel ? 'with-panel' : ''}${panel === 'author' ? ' with-author-preview' : ''}`}>
+            <div className={closingPage ? 'book-main book-main-closing' : 'book-main'}>
                 <div className="book-spread" ref={frame} onMouseUp={event => {
                     if (!event.target.closest('.book-selection-tools')) setSelection(selectedPassages(frame.current));
-                }} tabIndex={0} aria-label={`Reader pages ${position + 1}${!mobile && pages[position + 1] ? `–${position + 2}` : ''}`}>
+                }} tabIndex={0} aria-label={`Reader pages ${position + 1}${hasRightPage ? `–${position + 2}` : ''}`}>
                     <button className="book-page-close" type="button" onClick={() => dialog.current.close()} aria-label="Close book">×</button>
-                    {[position, ...(!mobile ? [position + 1] : [])].map(index => <div className="book-leaf" key={index - position} data-page-index={index} onClick={event => {
+                    {[position, ...(hasRightPage ? [position + 1] : [])].map(index => <div className="book-leaf" key={index - position} data-page-index={index} onClick={event => {
                         if (event.target.closest('button, a, input, textarea, select, summary') || window.getSelection()?.toString()) return;
                         toggleRibbon(index);
                     }}>
@@ -300,14 +337,17 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
                         <button type="button" onClick={saveHighlight}>Highlight selection</button>
                         <button type="button" onClick={startPassageComment}>Comment on passage</button>
                     </div>}
-                <div className="book-navigation"><button type="button" disabled={position === 0} onClick={() => go(position - step)} aria-label="Previous book pages" className="book-turn book-turn-previous" title="Turn back"><span aria-hidden="true">‹</span></button><div role="status">{position + 1}{!mobile && pages[position + 1] ? `–${position + 2}` : ''} / {pages.length}</div><button type="button" disabled={position + step >= pages.length} onClick={() => go(position + step)} aria-label="Next book pages" className="book-turn book-turn-next" title="Turn page"><span aria-hidden="true">›</span></button></div>
+                <div className="book-navigation"><button type="button" disabled={position === 0} onClick={() => go(position - 1)} aria-label="Previous book pages" className="book-turn book-turn-previous" title="Turn back"><span aria-hidden="true">‹</span></button><div role="status">{position + 1}{hasRightPage ? `–${position + 2}` : ''} / {pages.length}</div><button type="button" disabled={closingPage} onClick={() => go(position + step)} aria-label="Next book pages" className="book-turn book-turn-next" title="Turn page"><span aria-hidden="true">›</span></button></div>
                 </div>
                 <nav className="book-chapter-tabs" aria-label="Issue chapters"><button type="button" onClick={() => go(findSection('contents'))}>Table of Contents</button>{articles.map(article => <button type="button" key={article.pageLink} aria-label={`Chapter ${article.articleNumber}: ${article.title}`} aria-current={activeArticle?.pageLink === article.pageLink && position > 1 ? 'page' : undefined} onClick={() => chapter(article)}>{article.category}</button>)}<button type="button" aria-pressed={panel === 'search'} onClick={() => setPanel(panel === 'search' ? '' : 'search')}>Search issue</button><button type="button" aria-pressed={panel === 'notes'} onClick={() => setPanel(panel === 'notes' ? '' : 'notes')}>Notebook</button><button type="button" aria-pressed={panel === 'discussion'} onClick={() => setPanel(panel === 'discussion' ? '' : 'discussion')}>Discussion</button><button type="button" onClick={() => go(findSection('closing'))}>Closing page</button></nav>
 
-                <progress className="book-progress" value={record.finishedAt ? pages.length : Math.min(position + step, pages.length)} max={pages.length} aria-label="Issue reading progress" />
+                <progress className="book-progress" value={record.finishedAt ? pages.length : position + (hasRightPage ? 2 : 1)} max={pages.length} aria-label="Issue reading progress" />
                 {citation && <aside className="book-citation" aria-label={`Footnote ${citation.number}`}><strong>Footnote {citation.number}</strong><p>{citation.text}</p><button type="button" onClick={() => setCitation(null)}>Close footnote</button></aside>}
             </div>
-            {panel && <aside className="book-tools" aria-label="Book side panel"><button className="book-close-tools" type="button" aria-label="Close book tools" onClick={() => setPanel('')}>Close ×</button>{tools()}</aside>}
+            {panel && <aside ref={toolsPanel} className="book-tools" aria-label={panel === 'author' ? 'Author preview' : 'Book side panel'}><button className="book-close-tools" type="button" aria-label="Close book tools" onClick={() => {
+                setPanel('');
+                if (panel === 'author') (frame.current?.querySelector('[data-page-index] .book-text-button[aria-expanded="true"]') || frame.current)?.focus();
+            }}>Close ×</button>{tools()}</aside>}
         </div>
     </dialog>;
 }
@@ -316,4 +356,8 @@ function pageContaining(pages, source, index) {
     return pages.findIndex(page => page.ranges.some(range =>
         range.source === source && range.start <= index && index < range.end
     ));
+}
+
+function spreadStart(index, pageCount, mobile) {
+    return mobile || index === pageCount - 1 ? index : index - index % 2;
 }
