@@ -15,7 +15,7 @@ const [command, ...arguments_] = process.argv.slice(2);
 function buildLocalSchema() {
     const setup = fs.readFileSync('docs/alumni-database-setup.md', 'utf8');
     const sql = [...setup.matchAll(/^```sql\n([\s\S]*?)^```/gm)].map(([, block]) => block.replaceAll('your-email@example.com', 'admin@example.test'));
-    for (const file of ['community-features.sql', 'community-storage.sql', 'journal-community.sql']) {
+    for (const file of ['community-features.sql', 'community-storage.sql', 'journal-community.sql', 'notification-email.sql']) {
         sql.push(fs.readFileSync(path.join('docs', file), 'utf8'));
     }
     fs.mkdirSync('supabase/migrations', { recursive: true });

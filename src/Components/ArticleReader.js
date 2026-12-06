@@ -27,6 +27,10 @@ function ArticleReader({ articleId, title, author, onAuthorPreview }) {
     const narrow = useNarrowReader();
     const mode = narrow ? 'online' : format;
     const [saved, setSaved] = useBrowserState('ujlp:saved-articles', []);
+    const [reading, setReading] = useBrowserState('ujlp:article-reading-preferences', {});
+    const textSize = ['standard', 'large', 'extra-large'].includes(reading?.textSize) ? reading.textSize : 'standard';
+    const lineSpacing = ['standard', 'relaxed', 'wide'].includes(reading?.lineSpacing) ? reading.lineSpacing : 'standard';
+
     const [selection, setSelection] = useState(null);
     const selectionRef = useRef(null);
     const [shareMessage, setShareMessage] = useState('');
@@ -135,7 +139,8 @@ function ArticleReader({ articleId, title, author, onAuthorPreview }) {
     );
 
     return (
-        <section className="article-reading-room reading-paper" aria-label="Read the article">
+        <section className="article-reading-room reading-paper" aria-label="Read the article"
+            data-text-size={textSize} data-line-spacing={lineSpacing}>
             {narrow ? <div className="article-reader-tabs">
                 <a className="article-mobile-pdf" href={manuscript.sourcePdf} target="_blank" rel="noopener noreferrer">Open original PDF <span aria-hidden="true">↗</span></a>
             </div> : <div className="article-reader-tabs" role="tablist" aria-label="Article format">
@@ -152,6 +157,25 @@ function ArticleReader({ articleId, title, author, onAuthorPreview }) {
                 <button type="button" aria-pressed={isSaved} onClick={() => setSaved(isSaved ? bookmarks.filter(path => path !== `/${articleId}`) : [...bookmarks, `/${articleId}`])}>{isSaved ? 'Saved ✓' : 'Save article'}</button>
                 {!narrow && <button type="button" onClick={onAuthorPreview}>About {author}</button>}
             </div>
+            {mode === 'online' && <details className="article-reading-preferences">
+                <summary>Reading settings</summary>
+                <div>
+                    <label>Text size
+                        <select value={textSize} onChange={event => setReading({ textSize: event.target.value, lineSpacing })}>
+                            <option value="standard">Standard</option>
+                            <option value="large">Large</option>
+                            <option value="extra-large">Extra large</option>
+                        </select>
+                    </label>
+                    <label>Line spacing
+                        <select value={lineSpacing} onChange={event => setReading({ textSize, lineSpacing: event.target.value })}>
+                            <option value="standard">Standard</option>
+                            <option value="relaxed">Relaxed</option>
+                            <option value="wide">Wide</option>
+                        </select>
+                    </label>
+                </div>
+            </details>}
             {mode === 'online' && (selection || shareUrl) && createPortal(<div className="reader-passage-share" aria-label="Share selected text">
                 <button type="button" onMouseDown={event => event.preventDefault()} onClick={sharePassage}>Copy passage link</button>
                 {shareMessage && <span role="status">{shareMessage}</span>}

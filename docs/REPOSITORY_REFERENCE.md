@@ -26,6 +26,7 @@
 | `npm run docs:links` | `node scripts/automation/docs-links.cjs` |
 | `npm run docs:diagrams` | `node scripts/automation/diagram-export.cjs` |
 | `npm run validate:publication` | `node scripts/automation/publication.mjs` |
+| `npm run test:notification-email` | `node scripts/test-notification-email.cjs` |
 
 ## Local developer commands
 

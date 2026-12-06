@@ -121,6 +121,28 @@ function IssueEdition() {
                 </div>
             </section>
 
+            {issueArticles.length > 0 && <section className="issue-masthead" aria-labelledby="issue-masthead-title">
+                <div className="section-content">
+                    <h2 id="issue-masthead-title">Issue masthead</h2>
+                    <div className="issue-masthead-grid">
+                        <div>
+                            <h3>Authors</h3>
+                            <ul>{issueArticles.map(article => <li key={article.pageLink}>
+                                <Link to={article.authorLink}>{article.author}</Link>
+                                <Link className="issue-masthead-article" to={article.pageLink}>{article.title}</Link>
+                            </li>)}</ul>
+                        </div>
+                        {issue.editors?.length > 0 && <div>
+                            <h3>Article editors</h3>
+                            <ul>{issue.editors.map(editor => <li key={`${editor.profile}:${editor.article}`}>
+                                <Link to={editor.profile}>{editor.name}</Link>
+                                <Link className="issue-masthead-article" to={editor.article}>{issueArticles.find(article => article.pageLink === editor.article)?.title}</Link>
+                            </li>)}</ul>
+                        </div>}
+                    </div>
+                </div>
+            </section>}
+
             {showBookControls && params.get('book') === '1' && <IssueBook key={`${issueId}:${session?.user?.id || 'guest'}`} issue={issue} articles={issueArticles} passage={params.get('passage')} session={session} name={name} onClose={closeBook} />}
             <section className="issue-edition-footer">
                 <div className="section-content issue-edition-footer-links">

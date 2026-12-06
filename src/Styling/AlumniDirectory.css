@@ -3178,3 +3178,55 @@
     color: #fff;
     text-decoration: none;
 }
+
+.alumni-contributor-materials {
+    display: grid;
+    gap: 0.85rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--alumni-line, #597088);
+    border-radius: 0.5rem;
+    scroll-margin-top: 7rem;
+}
+
+.alumni-contributor-materials legend {
+    padding-inline: 0.4rem;
+    font-weight: 700;
+}
+
+.alumni-contributor-materials p {
+    margin: 0;
+}
+
+.alumni-resource-card > .alumni-secondary-action {
+    justify-self: start;
+}
+
+.alumni-email-preferences {
+    padding: 1rem;
+    border: 1px solid #a2b4c755;
+    border-radius: 0.4rem;
+}
+
+.alumni-email-preferences summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.alumni-email-preferences fieldset {
+    display: grid;
+    gap: 0.65rem;
+    margin-block: 0.75rem;
+    padding: 0.65rem;
+    border: 1px solid #a2b4c755;
+}
+
+.alumni-email-preferences label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alumni-feed-card[id^="network-post-"] {
+    scroll-margin-top: 7rem;
+}

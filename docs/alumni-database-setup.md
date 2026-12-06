@@ -821,3 +821,7 @@ For local testing without Supabase, leave the Supabase variables unset and creat
 ## Clean URLs on GitHub Pages
 
 The app uses browser routes such as `/alumni`. GitHub Pages serves `public/404.html` for direct route visits, and `public/index.html` restores the intended path before React mounts. Old hash routes such as `/#/alumni` are redirected in the browser to `/alumni`.
+
+## Notification email
+
+See the [email notification setup](NOTIFICATION_EMAIL.md) for opt-in preferences, the processing queue, and sender setup.

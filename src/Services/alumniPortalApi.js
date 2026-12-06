@@ -523,3 +523,31 @@ export const toggleFeedCommentLike = async (comment, actor, liked, session) => {
     writeLocalPortalContent(content);
     return exists ? null : like;
 };
+
+const emailPreferenceKeys = ['announcements', 'mentions', 'replies', 'deadlines'];
+const normalizeEmailPreferences = value => Object.fromEntries(emailPreferenceKeys.map(key => [key, value?.[key] === true]));
+
+export async function getEmailNotificationPreferences(session) {
+    const id = session?.user?.id;
+    if (!id) throw new Error('Sign in to view email preferences.');
+    if (!isSupabaseConfigured) {
+        return normalizeEmailPreferences(JSON.parse(localStorage.getItem(`ujlp:email-preferences:${id}`) || '{}'));
+    }
+    const rows = await supabaseRequest(`/rest/v1/alumni_email_preferences?select=announcements,mentions,replies,deadlines&user_id=eq.${encodeURIComponent(id)}`, {}, session);
+    return normalizeEmailPreferences(rows[0]);
+}
+
+export async function saveEmailNotificationPreferences(session, preferences) {
+    const id = session?.user?.id;
+    if (!id) throw new Error('Sign in to save email preferences.');
+    const value = normalizeEmailPreferences(preferences);
+    if (!isSupabaseConfigured) {
+        localStorage.setItem(`ujlp:email-preferences:${id}`, JSON.stringify(value));
+        return;
+    }
+    await supabaseRequest('/rest/v1/alumni_email_preferences?on_conflict=user_id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ user_id: id, ...value })
+    }, session);
+}

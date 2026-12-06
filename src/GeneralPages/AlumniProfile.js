@@ -227,6 +227,17 @@ function AlumniProfile() {
     const targetProfileUserId = isAdmin && requestedProfileUserId
         ? requestedProfileUserId
         : session?.user?.id || '';
+    const hasProfileType = Boolean(profileDraft?.profileType);
+    useEffect(() => {
+        if (location.hash !== '#contributor-materials' || !hasProfileType) return undefined;
+        const frame = window.requestAnimationFrame(() => {
+            const materials = document.getElementById('contributor-materials');
+            materials?.scrollIntoView({ block: 'start' });
+            materials?.focus({ preventScroll: true });
+        });
+        return () => window.cancelAnimationFrame(frame);
+    }, [location.hash, hasProfileType]);
+
     const isEditingAnotherProfile = Boolean(
         targetProfileUserId && session?.user?.id && targetProfileUserId !== session.user.id
     );
@@ -869,18 +880,25 @@ function AlumniProfile() {
 
     const renderContactFields = () => (
         <>
-            <div className="alumni-image-email-row alumni-wide">
-                <label>
-                    <span>Preferred Email*</span>
-                    <input
-                        type="email"
-                        value={profileDraft.email || ''}
-                        onChange={(event) => updateDraft('email', event.target.value)}
-                        required
-                    />
-                </label>
+            <fieldset className="alumni-wide alumni-contributor-materials" id="contributor-materials" tabIndex={-1}>
+                <legend>Contributor bio and headshot</legend>
+                <p>Save your bio and photo together in your member profile.</p>
                 {renderPhotoManager()}
-            </div>
+            <label className="alumni-wide">
+                <span>Bio*</span>
+                <textarea
+                    value={profileDraft.bio || ''}
+                    onChange={(event) => updateDraft('bio', event.target.value)}
+                    rows="4"
+                    required
+                />
+            </label>
+            </fieldset>
+            <label>
+                <span>Preferred Email*</span>
+                <input type="email" value={profileDraft.email || ''}
+                    onChange={(event) => updateDraft('email', event.target.value)} required />
+            </label>
             <div className="alumni-location-picker">
                 <label htmlFor="alumni-profile-location">Location</label>
                 <div className="alumni-location-field">
@@ -952,15 +970,6 @@ function AlumniProfile() {
                     value={profileDraft.interestsText || ''}
                     onChange={(event) => updateDraft('interestsText', event.target.value)}
                     placeholder="Law school admissions, litigation, campaigns..."
-                />
-            </label>
-            <label className="alumni-wide">
-                <span>Bio*</span>
-                <textarea
-                    value={profileDraft.bio || ''}
-                    onChange={(event) => updateDraft('bio', event.target.value)}
-                    rows="4"
-                    required
                 />
             </label>
             <label className="alumni-checkbox alumni-wide">

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import BluebookReference from '../Components/BluebookReference';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import EmailNotificationPreferences from '../Components/EmailNotificationPreferences';
 import ParticleBackground from '../Components/ParticleBackground';
 import { AffiliationBadge, AffiliationReviewPanel, useAffiliationReviews } from '../Components/AffiliationVerification';
 import { pathTypeLabels } from '../Data/alumniDemoData';
@@ -285,6 +286,9 @@ function AlumniDirectory() {
     const [accessChecked, setAccessChecked] = useState(false);
     const [filters, setFilters] = useState(defaultFilters);
     const [activeView, setActiveView] = useState('home');
+    const requestedPost = new URLSearchParams(location.search).get('post');
+    const linkedPost = /^[a-f0-9-]{36}$/i.test(requestedPost || '') ? requestedPost : null;
+    const openedPost = useRef(null);
     const [editingProfileUserId, setEditingProfileUserId] = useState(null);
     const [portalContent, setPortalContent] = useState(defaultPortalContentState);
     const [feedDraft, setFeedDraft] = useState(defaultFeedDraft);
@@ -320,6 +324,22 @@ function AlumniDirectory() {
 
     const isAdmin = isAlumniAdmin(session);
     const currentUserId = session?.user?.id || '';
+
+    useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        if (['tasks', 'notifications'].includes(params.get('view'))) setActiveView(params.get('view'));
+        else if (linkedPost) setActiveView('home');
+        openedPost.current = null;
+    }, [location.search, linkedPost]);
+
+    useEffect(() => {
+        if (!linkedPost || activeView !== 'home' || openedPost.current === linkedPost) return;
+        const post = document.getElementById(`network-post-${linkedPost}`);
+        if (!post) return;
+        openedPost.current = linkedPost;
+        post.scrollIntoView({ block: 'start' });
+        post.focus({ preventScroll: true });
+    }, [linkedPost, activeView, portalContent.feedPosts, accessChecked]);
 
     useEffect(() => {
         const syncSession = () => setSession(getStoredAlumniSession());
@@ -1501,7 +1521,7 @@ function AlumniDirectory() {
             const likesExpanded = expandedLikePostId === post.id;
             const likeSummary = formatLikeSummary(postLikes);
             return (
-                <article className="alumni-feed-card" key={post.id}>
+                <article className="alumni-feed-card" key={post.id} id={`network-post-${post.id}`} tabIndex={-1}>
                     <div className="alumni-feed-author">
                         <img src={getAlumniPhoto(authorProfile?.photoKey || post.authorPhotoKey || 'blank')} alt="" />
                         <div>
@@ -1953,6 +1973,11 @@ function AlumniDirectory() {
     const renderResources = () => (
         <div className="alumni-resource-grid">
             <BluebookReference />
+            <article className="alumni-resource-card">
+                <span>Contributor materials</span>
+                <p>Provide your bio and headshot together through your member profile.</p>
+                <Link className="alumni-secondary-action" to="/alumni/profile#contributor-materials">Update bio and headshot</Link>
+            </article>
             {[
                 ['Career Development', 'Law school applications, clerkship paths, internships, government service, and recruiting notes.'],
                 ['Club Resources', 'Editorial standards, source collection, article development, and publication workflow materials.'],
@@ -1993,6 +2018,7 @@ function AlumniDirectory() {
                 <span>Notifications</span>
                 <strong>{unreadNotificationCount > 0 ? `${unreadNotificationCount} unread update${unreadNotificationCount === 1 ? '' : 's'}` : 'All caught up'}</strong>
             </div>
+            <EmailNotificationPreferences key={currentUserId} session={session} />
             {notificationItems.map(item => (
                 <article className="alumni-notification-card" key={item.id}>
                     <div className="alumni-feed-author">
@@ -2138,7 +2164,7 @@ function AlumniDirectory() {
     );
 
     if (!session) {
-        return <Navigate to="/alumni/signin" replace state={{ from: '/alumni' }} />;
+        return <Navigate to="/alumni/signin" replace state={{ from: `/alumni${location.search}` }} />;
     }
 
     if (!accessChecked) {

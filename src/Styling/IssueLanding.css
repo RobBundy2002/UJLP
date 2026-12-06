@@ -78,3 +78,43 @@
     .jh-issue .issue-edition-list h3 { overflow-wrap: anywhere; }
     .jh-issue .issue-edition-footer .section-content { box-sizing: border-box; width: 100%; }
 }
+
+.jh-issue .issue-masthead {
+    padding-block: clamp(2rem, 5vw, 4rem);
+    background: #0e2132;
+    border-block: 1px solid #98b0c33b;
+}
+
+.jh-issue .issue-masthead h2,
+.jh-issue .issue-masthead h3 {
+    text-align: left;
+    color: #f3e7d7;
+}
+
+.issue-masthead-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.75rem;
+}
+
+.issue-masthead ul {
+    display: grid;
+    gap: 0.85rem;
+    padding: 0;
+    list-style: none;
+}
+
+.issue-masthead li {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.issue-masthead li a {
+    color: #ffb38f;
+    text-underline-offset: 0.2em;
+}
+
+.issue-masthead li .issue-masthead-article {
+    color: #c7d4df;
+    font-size: 0.9rem;
+}

@@ -30,7 +30,8 @@
     "test:browser": "node scripts/automation/browser-contract.cjs",
     "docs:links": "node scripts/automation/docs-links.cjs",
     "docs:diagrams": "node scripts/automation/diagram-export.cjs",
-    "validate:publication": "node scripts/automation/publication.mjs"
+    "validate:publication": "node scripts/automation/publication.mjs",
+    "test:notification-email": "node scripts/test-notification-email.cjs"
   },
   "browserslist": {
     "production": [
