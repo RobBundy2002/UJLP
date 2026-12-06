@@ -27,6 +27,19 @@
 | `npm run docs:diagrams` | `node scripts/automation/diagram-export.cjs` |
 | `npm run validate:publication` | `node scripts/automation/publication.mjs` |
 
+## Local developer commands
+
+- `npm run ujlp -- setup`
+- `npm run ujlp -- dev`
+- `npm run ujlp -- test`
+- `npm run ujlp -- preview`
+- `npm run ujlp -- db:start`
+- `npm run ujlp -- db:stop`
+- `npm run ujlp -- db:status`
+- `npm run ujlp -- db:dev`
+
+See the [developer guide](DEVELOPMENT.md) for setup and examples.
+
 ## Browser configuration
 
 These names are compiled into the browser bundle. Never use service-role keys or private credentials here.
@@ -76,6 +89,22 @@ Parameterized routes require a real identifier. Staff routes are also generated 
 - `/unequalopportunity`
 - `/schoolhousesecrets`
 - `*`
+
+## Fixture-only routes
+
+- `/__dev`
+
+## GitHub Actions workflows
+
+- [CI](../.github/workflows/ci.yml)
+- [Build and Deploy UJLP](../.github/workflows/deploy.yml)
+- [Weekly maintenance](../.github/workflows/maintenance.yml)
+- [Release evidence](../.github/workflows/release-evidence.yml)
+- [Release notes](../.github/workflows/releases.yml)
+- [Repository checks](../.github/workflows/repository-checks.yml)
+- [Deployed site health](../.github/workflows/site-health.yml)
+- [Visual site history](../.github/workflows/site-history.yml)
+- [Visual review](../.github/workflows/visual-review.yml)
 
 ## Content inventory
 
