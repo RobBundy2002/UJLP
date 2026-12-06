@@ -4,7 +4,8 @@ import { getEmailNotificationPreferences, saveEmailNotificationPreferences } fro
 const choices = [
     ['announcements', 'New UJLP announcements'],
     ['mentions', 'Direct mentions'],
-    ['replies', 'Replies to my posts'],
+    ['likes', 'Likes on my posts'],
+    ['replies', 'Comments on my posts'],
     ['deadlines', 'High-priority task deadlines']
 ];
 

@@ -11,10 +11,14 @@ export function notificationMessage(job, origin) {
         link.searchParams.set('view', 'tasks');
         subject = 'Upcoming UJLP deadline';
         message = 'A high-priority task is due soon.';
+    } else if (job.kind === 'like') {
+        link.searchParams.set('post', job.post_id);
+        subject = 'Someone liked your UJLP Network post';
+        message = 'A member liked your post.';
     } else {
         link.searchParams.set('post', job.post_id);
-        subject = job.kind === 'mention' ? 'You were mentioned in UJLP Network' : 'Your UJLP Network post has a reply';
-        message = job.kind === 'mention' ? 'A member mentioned you.' : 'A member replied to your post.';
+        subject = job.kind === 'mention' ? 'You were mentioned in UJLP Network' : 'New comment on your UJLP Network post';
+        message = job.kind === 'mention' ? 'A member mentioned you.' : 'A member commented on your post.';
     }
     const preferences = new URL('/alumni?view=notifications', origin);
     return { subject, text: `${message}\n\nOpen UJLP Network: ${link}\n\nManage email notifications: ${preferences}` };

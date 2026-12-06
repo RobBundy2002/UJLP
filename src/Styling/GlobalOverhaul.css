@@ -2075,12 +2075,29 @@ main { width: 100%; max-width: none; margin: 0; padding: 0; transform: none; }
     }
     .App .footer-content { grid-template-columns: 1fr; }
     .jh-announcements .announcements-hero {
-        margin: -1rem -1rem 3rem -1rem;
+        width: 100%;
+        margin: 0 0 1.5rem;
         background: radial-gradient(circle at 50% 20%, rgba(34,84,127,.58), transparent 28%), radial-gradient(circle 26rem at 50% 100%, rgba(144,52,34,.27), transparent 100%), #07111f !important;
+    }
+    .announcements-container.jh-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        overflow-x: hidden;
+    }
+    .jh-announcements .section-content {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        margin-inline: auto;
+        padding-right: 1rem;
+        padding-left: 1rem;
     }
     .jh-announcements .announcements-hero .section-content,
     .jh-announcements .announcements-section .section-content,
     .jh-announcements .jh-subscribe .section-content { text-align: center; }
+    .jh-announcements .announcements-hero .section-content { justify-items: center; }
+    .jh-announcements .announcements-hero h1 { white-space: normal; overflow-wrap: anywhere; }
     .jh-announcements .announcements-hero .jh-announcements-kicker { margin-right: auto; margin-left: auto; }
     .jh-announcements .announcements-section .section-content { padding-top: 3rem; padding-bottom: 3rem; }
     .jh-announcements .jh-announcement-intro { display: block; margin-bottom: 1.5rem; text-align: center; }

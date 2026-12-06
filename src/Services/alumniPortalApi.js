@@ -524,7 +524,7 @@ export const toggleFeedCommentLike = async (comment, actor, liked, session) => {
     return exists ? null : like;
 };
 
-const emailPreferenceKeys = ['announcements', 'mentions', 'replies', 'deadlines'];
+const emailPreferenceKeys = ['announcements', 'mentions', 'likes', 'replies', 'deadlines'];
 const normalizeEmailPreferences = value => Object.fromEntries(emailPreferenceKeys.map(key => [key, value?.[key] === true]));
 
 export async function getEmailNotificationPreferences(session) {
@@ -533,7 +533,7 @@ export async function getEmailNotificationPreferences(session) {
     if (!isSupabaseConfigured) {
         return normalizeEmailPreferences(JSON.parse(localStorage.getItem(`ujlp:email-preferences:${id}`) || '{}'));
     }
-    const rows = await supabaseRequest(`/rest/v1/alumni_email_preferences?select=announcements,mentions,replies,deadlines&user_id=eq.${encodeURIComponent(id)}`, {}, session);
+    const rows = await supabaseRequest(`/rest/v1/alumni_email_preferences?select=announcements,mentions,likes,replies,deadlines&user_id=eq.${encodeURIComponent(id)}`, {}, session);
     return normalizeEmailPreferences(rows[0]);
 }
 
