@@ -129,7 +129,7 @@ begin
     update public.alumni_email_outbox q
     set attempts = q.attempts + 1, next_attempt_at = now() + interval '5 minutes', lease_id = gen_random_uuid()
     from claim where q.id = claim.id
-    returning q.id, q.lease_id, q.kind, claim.email, q.post_id, q.due_date;
+    returning q.id, q.lease_id, q.kind, claim.email::text, q.post_id, q.due_date;
 end;
 $$;
 
