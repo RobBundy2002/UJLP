@@ -166,6 +166,12 @@ npm run test:community
 
 `npm run validate` checks the journal metadata, article routes, author routes, research-area references, and PDF asset references before production builds run.
 
+### One-command development setup
+
+With Node and npm installed, run `npm run ujlp -- setup`. It installs the lockfile dependencies and opens a loopback-only fixture server. Visit [the developer gallery](http://127.0.0.1:3000/__dev) for account roles and component states. Pass `--port 3002` if you already have a server on port 3000.
+
+See [developer tools and release checks](docs/DEVELOPMENT.md) for the local database, debugger, and report commands.
+
 ### Refresh screenshots and preserve history
 
 ```bash

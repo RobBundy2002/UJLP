@@ -7,9 +7,11 @@ const ALUMNI_ADMIN_EMAILS = (process.env.REACT_APP_ALUMNI_ADMIN_EMAILS || '')
     .map(email => email.trim().toLowerCase())
     .filter(Boolean);
 const PREVIEW_PROFILE_INVITE_CODE = (process.env.REACT_APP_ALUMNI_PREVIEW_INVITE_CODE || 'FREESPEECH').trim();
-const SESSION_KEY = 'ujlp_alumni_session';
-const PREVIEW_ACCOUNTS_KEY = 'ujlp_alumni_preview_accounts';
-const PREVIEW_PROFILES_KEY = 'ujlp_alumni_preview_profiles';
+const fixtureMode = import.meta.env.DEV && import.meta.env.MODE === 'fixture';
+const storagePrefix = fixtureMode ? 'ujlp_fixture' : 'ujlp_alumni';
+const SESSION_KEY = `${storagePrefix}_session`;
+const PREVIEW_ACCOUNTS_KEY = `${storagePrefix}_preview_accounts`;
+const PREVIEW_PROFILES_KEY = `${storagePrefix}_preview_profiles`;
 const ALUMNI_SESSION_MAX_AGE_MS = 60 * 60 * 1000;
 const SESSION_STARTED_AT_FIELD = 'ujlpSessionStartedAt';
 const SESSION_EXPIRES_AT_FIELD = 'ujlpSessionExpiresAt';

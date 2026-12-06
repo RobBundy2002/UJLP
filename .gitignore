@@ -45,3 +45,12 @@ automation-results/
 gitleaks.sarif
 visual-base/
 proposed-build/
+
+# Local Supabase state and SQL derived from the tracked setup guides
+supabase/.branches/
+supabase/.temp/
+supabase/migrations/20261206000000_local_bootstrap.sql
+.env.localdb.local
+!.vscode/
+.vscode/*
+!.vscode/launch.json

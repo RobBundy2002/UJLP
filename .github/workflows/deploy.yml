@@ -49,6 +49,9 @@ jobs:
           REACT_APP_ALUMNI_ADMIN_EMAILS: ${{ secrets.REACT_APP_ALUMNI_ADMIN_EMAILS }}
         run: npm run build
 
+      - name: Record deployed source and version
+        run: node scripts/automation/build-info.cjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

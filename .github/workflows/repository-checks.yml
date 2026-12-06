@@ -33,6 +33,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run docs:check
+      - run: npm run docs:links
+      - run: npm run validate:publication
       - run: npm run build
       - run: npm run test:reading
       - run: npm run test:community
@@ -41,7 +43,9 @@ jobs:
         if: always()
         with:
           name: accessibility-report
-          path: automation-results/accessibility.json
+          path: |
+            automation-results/accessibility.json
+            automation-results/editorial-inventory.md
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest
@@ -57,3 +61,89 @@ jobs:
         with:
           name: secret-scan-redacted
           path: gitleaks.sarif
+  browser-contract:
+    name: Browser contract (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+      - run: npm run test:browser
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-contract-${{ matrix.browser }}
+          path: automation-results/browser-*.json
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check Wiki links against the proposed tree
+        if: github.repository == 'RobBundy2002/UJLP'
+        continue-on-error: true
+        shell: bash
+        run: |
+          git clone --depth 1 "https://github.com/$GITHUB_REPOSITORY.wiki.git" /tmp/ujlp-wiki
+          npm run docs:links -- /tmp/ujlp-wiki 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run docs:diagrams
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architecture-diagrams
+          path: automation-results/diagrams/
+  onboarding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Try documented setup from a fresh checkout
+        run: |
+          npm run ujlp -- setup --port 4317 > /tmp/ujlp-onboarding.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/ujlp-onboarding.log' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4317/src/Components/DevGallery.js > /dev/null; then
+              npx playwright install --with-deps chromium
+              UJLP_FIXTURE_URL=http://127.0.0.1:4317 node scripts/automation/onboarding.cjs
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+  summary:
+    name: Repository check summary
+    if: always()
+    needs: [database, browser, browser-contract, documentation, onboarding, secrets]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize results
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          node -e 'for (const [job, info] of Object.entries(JSON.parse(process.env.RESULTS))) console.log("| " + job + " | " + info.result + " |")' > /tmp/ujlp-checks
+          {
+            printf '## Repository checks\n\n| Job | Result |\n| --- | --- |\n'
+            cat /tmp/ujlp-checks
+            printf '\n[Run details and reports](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } >> "$GITHUB_STEP_SUMMARY"

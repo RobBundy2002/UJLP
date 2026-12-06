@@ -439,6 +439,10 @@ function Navigation() {
     );
 }
 
+const DevGallery = import.meta.env.DEV && import.meta.env.MODE === 'fixture'
+    ? React.lazy(() => import('./Components/DevGallery'))
+    : null;
+
 function App() {
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -455,6 +459,7 @@ function App() {
                 <main className="fade-in">
                     <ScrollToTop />
                     <Routes>
+                        {DevGallery && <Route path={'/__dev'} element={<React.Suspense fallback="Loading gallery…"><DevGallery /></React.Suspense>} />}
                         <Route path="/" element={<Home />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/journal" element={<Journal />} />

@@ -1,5 +1,5 @@
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium, firefox, webkit } = require('playwright');
 const { startBuildServer } = require('../build-preview-server');
 const views = [
     ['home', '/', 1440, 950], ['journal', '/journal', 1440, 950],
@@ -10,7 +10,9 @@ const views = [
 ];
 async function withBrowser(run) {
     const server = await startBuildServer(path.resolve('build'));
-    const browser = await chromium.launch();
+    const engine = { chromium, firefox, webkit }[process.env.BROWSER || 'chromium'];
+    if (!engine) throw new Error('Unknown Playwright browser.');
+    const browser = await engine.launch();
     try { await run(browser, server.url); }
     finally { await browser.close(); await server.close(); }
 }

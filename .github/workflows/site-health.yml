@@ -8,6 +8,7 @@ on:
     - cron: '25 13 * * *'
 permissions:
   contents: read
+  actions: read
 jobs:
   smoke:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
@@ -16,6 +17,8 @@ jobs:
     steps:
       # Run trusted default-branch code, never a PR artifact with production credentials.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -23,3 +26,15 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:live
+        env:
+          EXPECTED_SITE_COMMIT: ${{ github.event.workflow_run.head_sha }}
+      - name: Report deployment timing
+        if: always() && github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          QUEUED_AT: ${{ github.event.workflow_run.created_at }}
+          STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DEPLOY_RUN/jobs" > /tmp/ujlp-deploy-jobs.json
+          node scripts/automation/deploy-timing.cjs /tmp/ujlp-deploy-jobs.json

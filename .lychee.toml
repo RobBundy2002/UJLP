@@ -3,6 +3,11 @@ max_retries = 2
 timeout = 25
 exclude_all_private = true
 exclude = [
+  # These SPA deep links are checked in a browser by test:live.
+  '^https://ujlawandpolitics\.org/(about|announcements|jointheteam|journal(?:/index)?|meetings|unequalopportunity|schoolhousesecrets)/?(?:[?#].*)?$',
+  # The JavaScript source contains an interpolated Nominatim query, not a literal URL.
+  '^https://nominatim\.openstreetmap\.org/search\?\$\{',
+
   '^https?://localhost',
   '^https?://127\.0\.0\.1',
   '^https://[^/]*\.example\.test',

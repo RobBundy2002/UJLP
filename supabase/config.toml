@@ -1,0 +1,25 @@
+project_id = "ujlp-local"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["http://localhost:3000/alumni/confirmed", "http://127.0.0.1:3000/alumni/confirmed"]
+enable_signup = true
+
+[auth.email]
+enable_confirmations = false

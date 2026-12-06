@@ -21,6 +21,11 @@
 | `npm run test:accessibility` | `node scripts/automation/accessibility.cjs` |
 | `npm run test:live` | `node scripts/automation/smoke.cjs` |
 | `npm run visual:capture` | `node scripts/automation/visual.cjs capture` |
+| `npm run ujlp` | `node scripts/ujlp.cjs` |
+| `npm run test:browser` | `node scripts/automation/browser-contract.cjs` |
+| `npm run docs:links` | `node scripts/automation/docs-links.cjs` |
+| `npm run docs:diagrams` | `node scripts/automation/diagram-export.cjs` |
+| `npm run validate:publication` | `node scripts/automation/publication.mjs` |
 
 ## Browser configuration
 
