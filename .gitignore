@@ -26,6 +26,7 @@ coverage/
 !docs/community-storage.sql
 !docs/journal-community.sql
 !docs/notification-email.sql
+!docs/notification-email-self-events.sql
 !docs/notification-email-announcements.sql
 !docs/notification-email-social.sql
 docs/*.txt
