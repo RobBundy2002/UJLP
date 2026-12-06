@@ -56,7 +56,7 @@
     "mermaid": "^12.4.1",
     "pdfjs-dist": "^6.5.438",
     "pixelmatch": "^8.0.0",
-    "playwright": "^1.62.1",
+    "playwright": "^1.65.2",
     "pngjs": "^7.0.0",
     "supabase": "^3.5.0",
     "vite": "^8.3.5",
