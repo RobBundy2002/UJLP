@@ -26,6 +26,7 @@ coverage/
 !docs/community-storage.sql
 !docs/journal-community.sql
 !docs/notification-email.sql
+!docs/notification-email-announcements.sql
 docs/*.txt
 
 # Logs
