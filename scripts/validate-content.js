@@ -82,7 +82,7 @@ issues
   });
 
 articles.forEach(article => {
-  ['title', 'author', 'authorLink', 'category', 'researchSlug', 'date', 'issue', 'articleNumber', 'pageRange', 'excerpt', 'pageLink'].forEach(field => {
+  ['title', 'author', 'category', 'researchSlug', 'date', 'issue', 'articleNumber', 'pageRange', 'excerpt', 'pageLink'].forEach(field => {
     if (!article[field]) fail(`Article ${article.title || '(missing title)'} is missing ${field}.`);
   });
 
@@ -90,15 +90,19 @@ articles.forEach(article => {
     fail(`Article "${article.title}" references unknown issue "${article.issue}".`);
   }
 
+  if (article.pdfPath && !fs.existsSync(path.join(rootDir, 'public', article.pdfPath.replace(/^\//, '')))) {
+    fail(`Missing article file: ${article.pdfPath}`);
+  }
+
   if (!researchAreas[article.researchSlug]) {
     fail(`Article "${article.title}" references unknown research area "${article.researchSlug}".`);
   }
 
-  if (!appRoutes.has(article.pageLink)) {
+  if (!article.pdfPath && !appRoutes.has(article.pageLink)) {
     fail(`Article "${article.title}" pageLink "${article.pageLink}" is not registered in App.js routes.`);
   }
 
-  if (!appRoutes.has(article.authorLink)) {
+  if (article.authorLink && !appRoutes.has(article.authorLink)) {
     fail(`Article "${article.title}" authorLink "${article.authorLink}" is not registered in App.js routes.`);
   }
 
