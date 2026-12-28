@@ -10,6 +10,19 @@ import '../Styling/EditorialPages.css';
 import '../Styling/Home.css';
 import '../Styling/IssueLanding.css';
 
+function MastheadEntry({ name, profile, article }) {
+    return (
+        <li>
+            <span className="issue-masthead-name">{profile ? <Link to={profile}>{name}</Link> : name}</span>
+            {article && (article.pdfPath ? (
+                <a className="issue-masthead-article" href={article.pdfPath} target="_blank" rel="noopener noreferrer">
+                    {article.title}<span aria-hidden="true"> ↗</span>
+                </a>
+            ) : <Link className="issue-masthead-article" to={article.pageLink}>{article.title}</Link>)}
+        </li>
+    );
+}
+
 function IssueEdition() {
     const { issueId } = useParams();
     const [params, setParams] = useSearchParams();
@@ -36,7 +49,7 @@ function IssueEdition() {
                 <div className="section-content">
                     <p className="issue-edition-kicker"><strong>UJLP</strong> · University of Virginia</p>
                     <h1>Volume {issue.volume || 1}</h1>
-                    <p className="issue-edition-subtitle">{issue.label}</p>
+                    <p className="issue-edition-subtitle">Issue {issue.number}</p>
                     <div className="issue-edition-meta" aria-label="Issue details">
                         <span>{issuePublished}</span>
                         <span>{issueArticles.length} article{issueArticles.length === 1 ? '' : 's'}</span>
@@ -122,22 +135,24 @@ function IssueEdition() {
             </section>
 
             {issueArticles.length > 0 && <section className="issue-masthead" aria-labelledby="issue-masthead-title">
-                <div className="section-content">
-                    <h2 id="issue-masthead-title">Issue masthead</h2>
+                <div className="issue-masthead-inner">
+                    <div className="issue-masthead-heading">
+                        <h2 id="issue-masthead-title">Issue <em>Masthead</em></h2>
+                        <p>{issuePublished} · Volume {issue.volume} · Issue {issue.number}</p>
+                    </div>
                     <div className="issue-masthead-grid">
                         <div>
                             <h3>Authors</h3>
-                            <ul>{issueArticles.map(article => <li key={article.pageLink}>
-                                {article.authorLink ? <Link to={article.authorLink}>{article.author}</Link> : <span>{article.author}</span>}
-                                {article.pdfPath ? <a className="issue-masthead-article" href={article.pdfPath} target="_blank" rel="noopener noreferrer">{article.title}</a> : <Link className="issue-masthead-article" to={article.pageLink}>{article.title}</Link>}
-                            </li>)}</ul>
+                            <ul>{issueArticles.map(article => (
+                                <MastheadEntry key={article.pageLink} name={article.author} profile={article.authorLink} article={article} />
+                            ))}</ul>
                         </div>
                         {issue.editors?.length > 0 && <div>
                             <h3>Article editors</h3>
-                            <ul>{issue.editors.map(editor => <li key={`${editor.profile}:${editor.article}`}>
-                                <Link to={editor.profile}>{editor.name}</Link>
-                                <Link className="issue-masthead-article" to={editor.article}>{issueArticles.find(article => article.pageLink === editor.article)?.title}</Link>
-                            </li>)}</ul>
+                            <ul>{issue.editors.map(editor => (
+                                <MastheadEntry key={`${editor.profile}:${editor.article}`} name={editor.name} profile={editor.profile}
+                                    article={issueArticles.find(article => article.pageLink === editor.article)} />
+                            ))}</ul>
                         </div>}
                     </div>
                 </div>
