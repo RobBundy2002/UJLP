@@ -3,54 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { articles, researchAreas } from '../Data/journalData';
 
 const topics = [
-    {
-        id: 'civil-rights',
-        label: 'Civil Rights',
-        short: 'Civil Rights',
-        lens: 'Field',
-        fieldSlug: 'civil-rights-law',
-        article: 'Unequal Opportunity',
-        author: 'Derek Tsai',
-        to: '/unequalopportunity',
-        researchTo: '/research/civil-rights-law',
-        position: { left: '17%', top: '25%' }
-    },
-    {
-        id: 'education',
-        label: 'Education Law',
-        short: 'Education',
-        lens: 'Field',
-        fieldSlug: 'education-law',
-        article: 'Schoolhouse Secrets',
-        author: 'Shelby Eliasek',
-        to: '/schoolhousesecrets',
-        researchTo: '/research/education-law',
-        position: { left: '83%', top: '25%' }
-    },
-    {
-        id: 'equal-opportunity',
-        label: 'Equality',
-        short: 'Equality',
-        lens: 'Topic',
-        fieldSlug: 'civil-rights-law',
-        article: 'Unequal Opportunity',
-        author: 'Derek Tsai',
-        to: '/unequalopportunity',
-        researchTo: '/research/civil-rights-law',
-        position: { left: '17%', top: '76%' }
-    },
-    {
-        id: 'parental-rights',
-        label: 'Parental Rights',
-        short: 'Parental Rights',
-        lens: 'Topic',
-        fieldSlug: 'education-law',
-        article: 'Schoolhouse Secrets',
-        author: 'Shelby Eliasek',
-        to: '/schoolhousesecrets',
-        researchTo: '/research/education-law',
-        position: { left: '83%', top: '76%' }
-    }
+    { id: 'civil-rights', label: 'Civil Rights Law', short: 'Civil Rights', lens: 'Field', fieldSlug: 'civil-rights-law', article: 'Unequal Opportunity', author: 'Derek Tsai', researchTo: '/research/civil-rights-law', position: { left: '16%', top: '23%' } },
+    { id: 'education', label: 'Education Law', short: 'Education', lens: 'Field', fieldSlug: 'education-law', article: 'Schoolhouse Secrets', author: 'Shelby Eliasek', researchTo: '/research/education-law', position: { left: '50%', top: '17%' } },
+    { id: 'criminal-justice', label: 'Criminal Justice', short: 'Criminal Justice', lens: 'Field', fieldSlug: 'criminal-justice', article: 'Justice on the Waitlist', author: 'Ian Gilstrap', researchTo: '/research/criminal-justice', position: { left: '84%', top: '23%' } },
+    { id: 'environmental-law', label: 'Environmental Law', short: 'Environment', lens: 'Field', fieldSlug: 'environmental-law', article: 'Redefining “Waters of the United States”', author: 'Caroline South', researchTo: '/research/environmental-law', position: { left: '15%', top: '74%' } },
+    { id: 'constitutional-law', label: 'Constitutional Law', short: 'Constitutional', lens: 'Field', fieldSlug: 'constitutional-law', article: 'The Cost of Automatic Justice', author: 'Amy Cherian', researchTo: '/research/constitutional-law', position: { left: '85%', top: '74%' } },
+    { id: 'privacy-law', label: 'Privacy Law', short: 'Privacy', lens: 'Field', fieldSlug: 'privacy-law', article: 'The Legal Balancing Act of Sharenting', author: 'Alexis Chen', researchTo: '/research/privacy-law', position: { left: '32%', top: '85%' } },
+    { id: 'family-law', label: 'Family Law', short: 'Family', lens: 'Field', fieldSlug: 'family-law', article: 'Beyond the Bruise', author: 'Pauline Tsui', researchTo: '/research/family-law', position: { left: '68%', top: '85%' } }
 ];
 
 const getPanelTopicLabel = (topic) => topic === 'Equal Opportunity' ? 'Equality' : topic;
@@ -92,23 +51,12 @@ function ResearchConstellation() {
                                 </linearGradient>
                             </defs>
                             <g className="constellation-spokes">
-                                <path d="M500 310 L240 180" />
-                                <path d="M500 310 L740 174" />
-                                <path d="M500 310 L210 446" />
-                                <path d="M500 310 L780 440" />
+                                {topics.map(topic => <path key={topic.id} className={topic.id === 'education' ? 'education-field-link' : undefined} d={`M500 310 L${Number.parseFloat(topic.position.left) * 10} ${Number.parseFloat(topic.position.top) * 6.2}`} />)}
                             </g>
-                            <g className="constellation-bridges">
-                                <path d="M240 180 C 370 238, 604 232, 740 174" />
-                                <path d="M210 446 C 348 383, 636 382, 780 440" />
-                                <path d="M240 180 C 184 274, 176 360, 210 446" className="constellation-line-secondary" />
-                                <path d="M740 174 C 812 278, 820 362, 780 440" className="constellation-line-secondary" />
-                            </g>
+
                             <g className="constellation-pin-lines">
                                 <circle cx="500" cy="310" r="5" />
-                                <circle cx="240" cy="180" r="4" />
-                                <circle cx="740" cy="174" r="4" />
-                                <circle cx="210" cy="446" r="4" />
-                                <circle cx="780" cy="440" r="4" />
+                                {topics.map(topic => <circle key={topic.id} cx={Number.parseFloat(topic.position.left) * 10} cy={Number.parseFloat(topic.position.top) * 6.2} r="4" />)}
                             </g>
                         </svg>
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 function IssueShelf({ issues, articles }) {
-    const publishedIssues = issues.filter(issue => issue.id !== 'all');
+    const publishedIssues = issues.filter(issue => issue.id !== 'all').sort((left, right) => Date.parse(right.publicationDate || '') - Date.parse(left.publicationDate || ''));
     const navigate = useNavigate();
     const [activeIssueId, setActiveIssueId] = useState(null);
 
@@ -47,7 +47,7 @@ function IssueShelf({ issues, articles }) {
                             >
                                     <span className="issue-book-pages">
                                         <small>Undergraduate Journal<br />of Law &amp; Politics</small>
-                                        <i>Volume 1 · {issue.label.replace(/^\d{4}\s*/, '')}</i>
+                                        <i>{issue.label.startsWith('Volume ') ? issue.label : `Volume ${issue.volume || 1} · ${issue.label.replace(/^\d{4}\s*/, '')}`}</i>
                                         <strong>Table of Contents</strong>
                                         <ol className="issue-book-contents">
                                             {issueArticles.map((article) => (
@@ -59,24 +59,25 @@ function IssueShelf({ issues, articles }) {
                                             ))}
                                         </ol>
                                         <span>Click again to enter this issue&nbsp; <u>→</u></span>
-                                        <b>University of Virginia · 2026</b>
+                                        <b>University of Virginia · {issue.publicationDate?.match(/\d{4}/)?.[0] || '2026'}</b>
                                     </span>
                                     <span className="issue-book-cover">
                                         <span className="issue-cover-face">
                                         <span className="issue-cover-frame" aria-hidden="true" />
                                         <span className="issue-volume-copy">
+                                            {index === 0 && <span className="issue-current-badge">Current issue</span>}
                                             <span className="issue-cover-mark" aria-hidden="true">
                                                 <span className="issue-logo-kicker">THE</span>
                                                 <strong>UJLP</strong>
                                                 <i />
                                                 <span className="issue-logo-footer">LAW · POLITICS</span>
                                             </span>
-                                            <strong>Volume 1</strong>
-                                            <em>Issue {publishedIssues.length - index}</em>
+                                            <strong>Volume {issue.volume || 1}</strong>
+                                            <em>Issue {issue.number || publishedIssues.length - index}</em>
                                             {issueArticles.length > 1 ? (
                                                 <span className="issue-volume-count">{issueArticles.length} articles</span>
                                             ) : null}
-                                            <small className="issue-cover-university">University of Virginia · 2026</small>
+                                            <small className="issue-cover-university">University of Virginia · {issue.publicationDate?.match(/\d{4}/)?.[0] || '2026'}</small>
                                         </span>
                                         <span className="issue-volume-arrow">↗</span>
                                     </span>

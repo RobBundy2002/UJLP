@@ -216,16 +216,18 @@
 }
 
 .book-contents-list {
-    margin: 0 0 1.5rem;
+    margin: 0 0 0.45rem;
     padding: 0;
     list-style: none;
 }
 
 .issue-book-dialog .book-contents-list button {
     display: grid;
-    gap: 0.5rem;
+    grid-template-columns: 1.35rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.16rem 0.45rem;
     width: 100%;
-    padding: 1rem 0;
+    padding: 0.34rem 0;
     border: 0;
     border-bottom: 0.0625rem solid #c6b295;
     border-radius: 0;
@@ -233,11 +235,14 @@
 }
 
 .book-contents-list strong {
-    font: 1.1rem/1.5 Georgia, serif;
+    font: 0.82rem/1.2 Georgia, serif;
 }
 
 .book-contents-list small {
+    grid-column: 2;
     color: #766857;
+    font-size: 0.66rem;
+    line-height: 1.2;
 }
 
 .book-bookplate {
@@ -319,13 +324,20 @@
     gap: 0.4rem;
     width: 2.75rem;
     max-height: calc(var(--book-page-height, 40rem) + 1.5rem);
+    overflow-x: visible;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 }
 
 .issue-book-dialog .book-chapter-tabs button {
     min-height: 0;
-    max-height: 8rem;
-    padding: 0.5rem 0.35rem;
+    flex: 0 0 auto;
+    max-height: none;
+    padding: 0.42rem 0.3rem;
     border: 0.0625rem solid #bf8057;
+    white-space: nowrap;
+    line-height: 1.1;
     border-radius: 0 0.4rem 0.4rem 0;
     background: #7c422f;
     color: #fff0db;

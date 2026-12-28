@@ -5,7 +5,7 @@ import { articles, issues } from '../Data/journalData';
 import { people } from '../Data/people';
 
 const searchData = {
-    articles: articles.map(article => ({ ...article, link: article.pageLink, type: 'article' })),
+    articles: articles.map(article => ({ ...article, link: article.pdfPath || article.pageLink, type: 'article' })),
     authors: people.filter(person => person.link).map(person => ({ ...person, type: 'author' })),
     pages: [
         { title: 'About UJLP', link: '/about', type: 'page' },

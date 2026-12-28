@@ -1,15 +1,31 @@
 import unequal from './articleTexts/unequalopportunity.json';
 import schoolhouse from './articleTexts/schoolhousesecrets.json';
+import justiceWaitlist from './articleTexts/justice-on-the-waitlist.json';
+import cleanSlateVolume2 from './articleTexts/who-gets-a-clean-slate-volume-2.json';
+import watersOfUs from './articleTexts/redefining-waters-of-the-united-states.json';
+import automaticJustice from './articleTexts/the-cost-of-automatic-justice.json';
+import sharenting from './articleTexts/the-legal-balancing-act-of-sharenting.json';
+import beyondBruise from './articleTexts/beyond-the-bruise.json';
 
-export const manuscripts = { '/unequalopportunity': unequal, '/schoolhousesecrets': schoolhouse };
+export const manuscripts = {
+    '/unequalopportunity': unequal,
+    '/schoolhousesecrets': schoolhouse,
+    '/justice-on-the-waitlist': justiceWaitlist,
+    '/who-gets-a-clean-slate-volume-2': cleanSlateVolume2,
+    '/redefining-waters-of-the-united-states': watersOfUs,
+    '/the-cost-of-automatic-justice': automaticJustice,
+    '/the-legal-balancing-act-of-sharenting': sharenting,
+    '/beyond-the-bruise': beyondBruise
+};
 export const paragraphText = tokens => tokens.map(token => token.text || (token.note ? ` ${token.note} ` : '')).join('');
 
-export function createIssuePages(articles) {
-    const pages = [{ type: 'overview' }, { type: 'contents' }];
+export function createIssuePages(articles, manuscriptMap = manuscripts) {
+    const pages = [{ type: 'overview' }, { type: 'contents', articles }];
     articles.forEach(article => {
         if (pages.length % 2) pages.push({ type: 'blank' });
-        pages.push({ type: 'author', article, startsPage: article.pageLink === '/schoolhousesecrets' });
-        const manuscript = manuscripts[article.pageLink];
+        // Begin each article on its own page in the fitted book reader.
+        pages.push({ type: 'author', article, startsPage: true });
+        const manuscript = manuscriptMap[article.pageLink];
         let blocks = [];
         let words = 0;
         function flush() {
@@ -26,7 +42,9 @@ export function createIssuePages(articles) {
             });
         });
         flush();
-        pages.push({ type: 'sources', article, notes: manuscript?.footnotes || {} });
+        if (Object.keys(manuscript?.footnotes || {}).length) {
+            pages.push({ type: 'sources', article, notes: manuscript.footnotes });
+        }
     });
     if (pages.length % 2) pages.push({ type: 'blank' });
     pages.push({ type: 'closing', startsPage: true });

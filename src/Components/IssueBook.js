@@ -11,10 +11,10 @@ import { highlightedPieces, mergeHighlights, readingText, selectedPassages } fro
 import { BookDiscussion, FollowAuthor } from './BookCommunity';
 import '../Styling/IssueBook.css';
 
-export default function IssueBook({ issue, articles, session, name, passage, onClose }) {
+export default function IssueBook({ issue, articles, session, name, passage, onClose, manuscriptMap }) {
     const dialog = useRef(null);
     const previousFocus = useRef(document.activeElement);
-    const sourcePages = React.useMemo(() => createIssuePages(articles), [articles]);
+    const sourcePages = React.useMemo(() => createIssuePages(articles, manuscriptMap), [articles, manuscriptMap]);
     const scope = session?.user?.id || 'guest';
     const [library, setLibrary] = useBrowserState(`ujlp:books:${scope}`, {});
     const record = library[issue.id] || {};
@@ -139,7 +139,7 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
         </>;
         if (page.type === 'contents') return <>
             <h2 data-keep-next>Table of Contents</h2>
-            <div className="book-contents-list">{articles.map(article => <div key={article.pageLink}><button type="button" onClick={() => chapter(article)}><span>{String(article.articleNumber).padStart(2, '0')}</span><strong>{article.title}</strong><small>{article.author} · pp. {article.pageRange}</small></button></div>)}</div>
+            <div className="book-contents-list">{(page.articles || articles).map(article => <div key={article.pageLink}><button type="button" onClick={() => chapter(article)}><span>{String(article.articleNumber).padStart(2, '0')}</span><strong>{article.title}</strong><small>{article.author} · pp. {article.pageRange}</small></button></div>)}</div>
             <button type="button" onClick={() => setPanel('preview')}>Quick flip preview →</button>
         </>;
         if (page.type === 'author') {
@@ -155,6 +155,7 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
                     </div>
                 </header>
                 {person?.bio && <p>{person.bio}</p>}
+                {page.article.pdfPath && <p><a href={page.article.pdfPath} target="_blank" rel="noopener noreferrer">Open the full article ↗</a></p>}
                 <FollowAuthor key={page.article.author} author={page.article.author} session={session} returnTo={returnTo} measuring={measuring} />
             </>;
         }
@@ -339,7 +340,10 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
                     </div>}
                 <div className="book-navigation"><button type="button" disabled={position === 0} onClick={() => go(position - 1)} aria-label="Previous book pages" className="book-turn book-turn-previous" title="Turn back"><span aria-hidden="true">‹</span></button><div role="status">{position + 1}{hasRightPage ? `–${position + 2}` : ''} / {pages.length}</div><button type="button" disabled={closingPage} onClick={() => go(position + step)} aria-label="Next book pages" className="book-turn book-turn-next" title="Turn page"><span aria-hidden="true">›</span></button></div>
                 </div>
-                <nav className="book-chapter-tabs" aria-label="Issue chapters"><button type="button" onClick={() => go(findSection('contents'))}>Table of Contents</button>{articles.map(article => <button type="button" key={article.pageLink} aria-label={`Chapter ${article.articleNumber}: ${article.title}`} aria-current={activeArticle?.pageLink === article.pageLink && position > 1 ? 'page' : undefined} onClick={() => chapter(article)}>{article.category}</button>)}<button type="button" aria-pressed={panel === 'search'} onClick={() => setPanel(panel === 'search' ? '' : 'search')}>Search issue</button><button type="button" aria-pressed={panel === 'notes'} onClick={() => setPanel(panel === 'notes' ? '' : 'notes')}>Notebook</button><button type="button" aria-pressed={panel === 'discussion'} onClick={() => setPanel(panel === 'discussion' ? '' : 'discussion')}>Discussion</button><button type="button" onClick={() => go(findSection('closing'))}>Closing page</button></nav>
+                <nav className="book-chapter-tabs" aria-label="Issue chapters"><button type="button" aria-label="Table of Contents" title="Table of Contents" onClick={() => go(findSection('contents'))}>Contents</button>{articles.map(article => {
+                    const shortLabel = ({ 'Criminal Justice': 'Crim. Justice', 'Criminal Law': 'Crim. Law', 'Environmental Law': 'Environment', 'Constitutional Law': 'Constitutional', 'Privacy Law': 'Privacy', 'Family Law': 'Family' })[article.category] || article.category;
+                    return <button type="button" key={article.pageLink} aria-label={`Chapter ${article.articleNumber}: ${article.title}`} title={article.category} aria-current={activeArticle?.pageLink === article.pageLink && position > 1 ? 'page' : undefined} onClick={() => chapter(article)}>{shortLabel}</button>;
+                })}<button type="button" aria-pressed={panel === 'search'} aria-label="Search issue" title="Search issue" onClick={() => setPanel(panel === 'search' ? '' : 'search')}>Search</button><button type="button" aria-pressed={panel === 'notes'} aria-label="Notebook" title="Notebook" onClick={() => setPanel(panel === 'notes' ? '' : 'notes')}>Notes</button><button type="button" aria-pressed={panel === 'discussion'} aria-label="Discussion" title="Discussion" onClick={() => setPanel(panel === 'discussion' ? '' : 'discussion')}>Discuss</button><button type="button" aria-label="Closing page" title="Closing page" onClick={() => go(findSection('closing'))}>End</button></nav>
 
                 <progress className="book-progress" value={record.finishedAt ? pages.length : position + (hasRightPage ? 2 : 1)} max={pages.length} aria-label="Issue reading progress" />
                 {citation && <aside className="book-citation" aria-label={`Footnote ${citation.number}`}><strong>Footnote {citation.number}</strong><p>{citation.text}</p><button type="button" onClick={() => setCitation(null)}>Close footnote</button></aside>}

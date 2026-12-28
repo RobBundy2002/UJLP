@@ -53,7 +53,7 @@ function IssueEdition() {
                         ) : <IssueCover issue={issue} />}
                         <div className="issue-landing-overview">
                             <p className="issue-section-kicker">In this issue</p>
-                            <h2>Two inquiries.<br /><em>A wider perspective.</em></h2>
+                            <h2>{issueArticles.length === 6 ? 'Six papers.' : issueArticles.length === 3 ? 'Three papers.' : issueArticles.length === 2 ? 'Two inquiries.' : 'One issue.'}<br /><em>A wider perspective.</em></h2>
                             <p>{issue.overview}</p>
                             {showBookControls && <button type="button" className="issue-edition-button" onClick={openBook}>Open book reader →</button>}
                             {issue.pdfPath && <a href={issue.pdfPath} download className="issue-edition-button">Download complete issue <span aria-hidden="true">↓</span></a>}
@@ -69,7 +69,7 @@ function IssueEdition() {
                         <p className="issue-section-kicker">Featured article</p>
                         {featuredArticle ? (
                             <>
-                                <h2><Link to={featuredArticle.pageLink}>{featuredArticle.title}</Link></h2>
+                                <h2>{featuredArticle.pdfPath ? <a href={featuredArticle.pdfPath} target="_blank" rel="noopener noreferrer">{featuredArticle.title}</a> : <Link to={featuredArticle.pageLink}>{featuredArticle.title}</Link>}</h2>
                                 <p className="issue-edition-byline">
                                     By {featuredArticle.authorLink ? (
                                         <Link to={featuredArticle.authorLink}>{featuredArticle.author}</Link>
@@ -79,7 +79,7 @@ function IssueEdition() {
                                 </p>
                                 <p className="issue-edition-excerpt">{featuredArticle.excerpt}</p>
                                 <div className="issue-edition-actions">
-                                    <Link to={featuredArticle.pageLink} className="issue-edition-button">Read article</Link>
+                                    {featuredArticle.pdfPath ? <a href={featuredArticle.pdfPath} target="_blank" rel="noopener noreferrer" className="issue-edition-button">Read article ↗</a> : <Link to={featuredArticle.pageLink} className="issue-edition-button">Read article</Link>}
                                     <Link to="/journal/index" className="issue-edition-button secondary">Browse archive</Link>
                                 </div>
                             </>
@@ -101,7 +101,7 @@ function IssueEdition() {
                                 <li key={article.pageLink || `${issueId}-${article.articleNumber}`}>
                                     <span className="issue-edition-number">{String(article.articleNumber).padStart(2, '0')}</span>
                                     <div>
-                                        <h3><Link to={article.pageLink}>{article.title}</Link></h3>
+                                        <h3>{article.pdfPath ? <a href={article.pdfPath} target="_blank" rel="noopener noreferrer">{article.title}</a> : <Link to={article.pageLink}>{article.title}</Link>}</h3>
                                         <p>
                                             <span>
                                                 {article.authorLink ? (
@@ -128,8 +128,8 @@ function IssueEdition() {
                         <div>
                             <h3>Authors</h3>
                             <ul>{issueArticles.map(article => <li key={article.pageLink}>
-                                <Link to={article.authorLink}>{article.author}</Link>
-                                <Link className="issue-masthead-article" to={article.pageLink}>{article.title}</Link>
+                                {article.authorLink ? <Link to={article.authorLink}>{article.author}</Link> : <span>{article.author}</span>}
+                                {article.pdfPath ? <a className="issue-masthead-article" href={article.pdfPath} target="_blank" rel="noopener noreferrer">{article.title}</a> : <Link className="issue-masthead-article" to={article.pageLink}>{article.title}</Link>}
                             </li>)}</ul>
                         </div>
                         {issue.editors?.length > 0 && <div>

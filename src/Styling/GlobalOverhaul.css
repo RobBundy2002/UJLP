@@ -1423,6 +1423,7 @@ main { width: 100%; max-width: none; margin: 0; padding: 0; transform: none; }
 .issue-cover-frame::after { right: .6rem; bottom: .6rem; border-right: 1px solid; border-bottom: 1px solid; }
 .issue-spine { display: grid; height: 100%; place-items: center; border-right: 1px solid rgba(231,222,203,.15); color: #8498a9; font-size: .55rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); }
 .issue-volume-copy { position: relative; z-index: 1; display: flex; min-width: 0; height: 100%; flex-direction: column; justify-content: center; align-items: center; gap: .18rem; padding: clamp(1.85rem, 3.3vw, 2.35rem) clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem); text-align: center; }
+.issue-current-badge { position: absolute; top: .72rem; right: .85rem; z-index: 2; padding: .3rem .55rem; border: 1px solid color-mix(in srgb, var(--issue-accent) 60%, transparent); border-radius: 999px; color: var(--issue-accent); background: #101a20; font-size: .57rem; font-weight: 750; letter-spacing: .1em; line-height: 1; text-transform: uppercase; }
 .issue-volume-copy small { position: static; width: 100%; margin: 0 0 1.15rem; transform: none; color: #8498a9; font-size: .62rem; font-weight: 700; letter-spacing: .14em; line-height: 1.45; text-align: center; text-transform: uppercase; }
 .issue-volume-copy .issue-cover-university { margin-top: auto; margin-bottom: 0; }
 .issue-volume-copy .issue-volume-count { margin-top: .45rem; }
@@ -2777,7 +2778,7 @@ main { width: 100%; max-width: none; margin: 0; padding: 0; transform: none; }
 
 .constellation-map-shell {
     position: relative;
-    min-height: 650px;
+    min-height: 690px;
     overflow: hidden;
     background:
         linear-gradient(rgba(231,222,203,.038) 1px, transparent 1px),
@@ -2804,6 +2805,12 @@ main { width: 100%; max-width: none; margin: 0; padding: 0; transform: none; }
 
 .constellation-lines .constellation-spokes path {
     opacity: .8;
+}
+
+.constellation-lines .constellation-spokes .education-field-link {
+    stroke-width: 2.7;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(241,140,98,.45));
 }
 
 .constellation-lines .constellation-bridges path {
@@ -2879,23 +2886,22 @@ main { width: 100%; max-width: none; margin: 0; padding: 0; transform: none; }
 
 .constellation-map-shell .constellation-node {
     z-index: 5;
-    display: flex;
-    width: clamp(9.25rem, 14vw, 12.4rem);
-    min-height: 7.85rem;
-    aspect-ratio: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: .45rem;
-    padding: 1rem;
-    border: 1px solid rgba(231,222,203,.22);
-    border-radius: .4rem;
+    display: grid;
+    width: clamp(8rem, 11vw, 9.25rem);
+    min-height: 0;
+    aspect-ratio: 1;
+    place-content: center;
+    justify-items: center;
+    gap: .4rem;
+    padding: .8rem;
+    border: 1px solid rgba(231,222,203,.24);
+    border-radius: 50%;
     background:
-        linear-gradient(135deg, rgba(255,255,255,.06), transparent 34%),
-        linear-gradient(180deg, rgba(13,33,50,.98), rgba(7,17,31,.98));
+        radial-gradient(circle at 30% 20%, rgba(241,140,98,.13), transparent 58%),
+        rgba(8,20,33,.96);
     color: #f7f1e7;
-    text-align: left;
-    box-shadow: 0 18px 44px rgba(0,0,0,.25);
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0,0,0,.22), inset 0 0 0 .35rem rgba(231,222,203,.025);
     transform: translate(-50%, -50%);
 }
 
@@ -2913,12 +2919,13 @@ main { width: 100%; max-width: none; margin: 0; padding: 0; transform: none; }
 }
 
 .constellation-node strong {
+    max-width: 8rem;
     color: #f7f1e7;
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(1.15rem, 2vw, 1.65rem);
+    font-size: clamp(.92rem, 1.4vw, 1.2rem);
     font-weight: 400;
-    letter-spacing: -.04em;
-    line-height: 1;
+    letter-spacing: -.035em;
+    line-height: 1.08;
 }
 
 .constellation-node em {
@@ -3125,40 +3132,35 @@ main { width: 100%; max-width: none; margin: 0; padding: 0; transform: none; }
         min-height: 0;
     }
 
+    .constellation-map-shell {
+        min-height: 680px;
+    }
+
     .constellation-map-shell .constellation-node {
-        width: min(8.7rem, 36vw);
-        min-height: 7.45rem;
-        padding: .78rem;
+        width: min(6.1rem, 26vw);
+        min-height: 0;
+        padding: .52rem;
+        gap: .26rem;
+        border-radius: 50%;
     }
 
-    .constellation-map-shell .constellation-node:nth-of-type(1) {
-        left: 19% !important;
-        top: 23% !important;
-    }
-
-    .constellation-map-shell .constellation-node:nth-of-type(2) {
-        left: 81% !important;
-        top: 23% !important;
-    }
-
-    .constellation-map-shell .constellation-node:nth-of-type(3) {
-        left: 19% !important;
-        top: 78% !important;
-    }
-
-    .constellation-map-shell .constellation-node:nth-of-type(4) {
-        left: 81% !important;
-        top: 78% !important;
-    }
+    .constellation-map-shell .constellation-node:nth-of-type(1) { left: 17% !important; top: 20% !important; }
+    .constellation-map-shell .constellation-node:nth-of-type(2) { left: 50% !important; top: 12% !important; }
+    .constellation-map-shell .constellation-node:nth-of-type(3) { left: 83% !important; top: 20% !important; }
+    .constellation-map-shell .constellation-node:nth-of-type(4) { left: 17% !important; top: 50% !important; }
+    .constellation-map-shell .constellation-node:nth-of-type(5) { left: 83% !important; top: 50% !important; }
+    .constellation-map-shell .constellation-node:nth-of-type(6) { left: 31% !important; top: 82% !important; }
+    .constellation-map-shell .constellation-node:nth-of-type(7) { left: 69% !important; top: 82% !important; }
 
     .constellation-node strong {
-        font-size: 1rem;
+        max-width: 5rem;
+        font-size: .82rem;
         overflow-wrap: anywhere;
     }
 
     .constellation-node small,
     .constellation-node em {
-        font-size: .48rem;
+        font-size: .4rem;
     }
 
     .constellation-intel dl div {
@@ -3181,9 +3183,13 @@ main { width: 100%; max-width: none; margin: 0; padding: 0; transform: none; }
         font-size: .48rem;
     }
 
+    .constellation-map-shell {
+        min-height: 640px;
+    }
+
     .constellation-map-shell .constellation-node {
-        width: min(7.7rem, 36vw);
-        min-height: 7rem;
+        width: min(5.35rem, 25vw);
+        padding: .42rem;
     }
 }
 

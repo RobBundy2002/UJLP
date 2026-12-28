@@ -58,11 +58,11 @@ export default function ArticleLibrary({ showTimeline = true }) {
         <div className="browse-articles browse-grid">
             {visible.map(article => <article className="browse-article" key={article.pageLink}>
                 <div className="browse-article-meta"><Link to={`/research/${article.researchSlug}`}><Highlight query={query}>{article.category}</Highlight></Link><span>{getIssueLabel(article.issue)}</span></div>
-                <h3><Link to={article.pageLink}><Highlight query={query}>{article.title}</Highlight></Link></h3>
+                <h3>{article.pdfPath ? <a href={article.pdfPath} target="_blank" rel="noopener noreferrer"><Highlight query={query}>{article.title}</Highlight></a> : <Link to={article.pageLink}><Highlight query={query}>{article.title}</Highlight></Link>}</h3>
                 <p>By <button className="browse-inline" type="button" onClick={() => setAuthor(article.author)}><Highlight query={query}>{article.author}</Highlight></button> · {article.date}</p>
                 <p><Highlight query={query}>{article.excerpt}</Highlight></p>
                 <div className="browse-actions">
-                    <Link to={article.pageLink}>Read article →</Link>
+                    {article.pdfPath ? <a href={article.pdfPath} target="_blank" rel="noopener noreferrer">Read article ↗</a> : <Link to={article.pageLink}>Read article →</Link>}
                     <details className="browse-article-options">
                         <summary aria-label={`More options for ${article.title}`}>More <span aria-hidden="true">···</span></summary>
                         <div>
@@ -75,7 +75,7 @@ export default function ArticleLibrary({ showTimeline = true }) {
         </div>
         {!visible.length && <div className="browse-empty"><p>{shelf === 'saved' ? 'No saved articles match these filters.' : shelf === 'recent' ? 'No recently viewed articles match these filters.' : 'No articles match these filters.'}</p><button type="button" onClick={() => update({ q: '', issue: 'all', shelf: 'all' })}>Show all articles</button></div>}
         {showTimeline && <div className="browse-timeline"><h3>Issues by year</h3>{[...new Set(issues.filter(item => item.id !== 'all').map(item => item.id.split('-')[0]))].sort().reverse().map(year => <details key={year}><summary>{year}</summary>{issues.filter(item => item.id.startsWith(`${year}-`)).map(item => <div key={item.id}><Link to={`/journal/issue/${item.id}`}>{getIssueLabel(item.id)}</Link><span>{item.publicationDate}</span><button type="button" onClick={() => viewIssue(item.id)}>View articles</button></div>)}</details>)}</div>}
-        {preview && <SidePanel title="Article details" onClose={() => setPreview(null)}><p className="browse-eyebrow">{preview.category}</p><h3>{preview.title}</h3><p>By {preview.author} · {preview.date}</p><p>{getIssueLabel(preview.issue)} · pp. {preview.pageRange}</p><h4>Abstract</h4><p>{preview.excerpt}</p><div className="browse-actions"><Link to={preview.pageLink}>Read article →</Link><button type="button" aria-pressed={bookmarks.includes(preview.pageLink)} onClick={() => toggleSave(preview.pageLink)}>{bookmarks.includes(preview.pageLink) ? 'Saved ✓' : 'Save article'}</button></div></SidePanel>}
+        {preview && <SidePanel title="Article details" onClose={() => setPreview(null)}><p className="browse-eyebrow">{preview.category}</p><h3>{preview.title}</h3><p>By {preview.author} · {preview.date}</p><p>{getIssueLabel(preview.issue)} · pp. {preview.pageRange}</p><h4>Abstract</h4><p>{preview.excerpt}</p><div className="browse-actions">{preview.pdfPath ? <a href={preview.pdfPath} target="_blank" rel="noopener noreferrer">Read article ↗</a> : <Link to={preview.pageLink}>Read article →</Link>}<button type="button" aria-pressed={bookmarks.includes(preview.pageLink)} onClick={() => toggleSave(preview.pageLink)}>{bookmarks.includes(preview.pageLink) ? 'Saved ✓' : 'Save article'}</button></div></SidePanel>}
         {author && <AuthorPanel author={author} onClose={() => setAuthor(null)} />}
     </section>;
 }

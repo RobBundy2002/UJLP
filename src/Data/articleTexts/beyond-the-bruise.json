@@ -1,0 +1,787 @@
+{
+  "sourcePdf": "/ArticlePDFs/078-Beyond-the-Bruise.docx",
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "",
+      "paragraphs": [
+        [
+          {
+            "text": "Virginia's statutory framework for child abuse and neglect does not adequately distinguish between physical and emotional abuse. Although Virginia law recognizes both physical and mental injury as forms of harm to children, the statutory definitions provide limited guidance regarding what constitutes legally cognizable emotional abuse, how emotional harm should be distinguished from physical abuse, and what evidence is sufficient to establish such harm. This ambiguity is particularly consequential in cases involving children exposed to domestic violence, where a child may experience significant psychological or emotional harm without sustaining physical injury. This Note examines the limitations of Virginia's existing statutory framework and argues that the current definitions require greater doctrinal precision. Through an analysis of Virginia statutes, relevant case law, and comparative approaches to child abuse and domestic violence, this Note identifies inconsistencies in how emotional harm is conceptualized and demonstrated in legal proceedings. It argues that Virginia should adopt clearer standards for identifying emotional abuse and evaluating the psychological harm caused by exposure to domestic violence. A more precise framework would allow courts and child welfare agencies to recognize meaningful emotional harm while maintaining an appropriate evidentiary threshold for state intervention. Clarifying these standards would promote more consistent adjudication and better protect children whose injuries may be psychological rather than physically observable."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "Introduction",
+      "paragraphs": [
+        [
+          {
+            "text": "A child does not have to be struck to experience domestic violence. A child may hear one parent threaten the other from another room, witness a parent or sibling being assaulted, or live in a household where violence, intimidation, and fear have become ordinary features of daily life. Even when the child is never physically touched, repeated exposure to domestic violence can affect the child’s psychological development, emotional security, and sense of safety. A child may develop persistent anxiety, "
+          },
+          {
+            "text": "experience difficulty"
+          },
+          {
+            "text": " sleeping, withdraw from family and peers, or exhibit behavioral changes that interfere with ordinary development. These consequences are not merely incidental to the violence between "
+          },
+          {
+            "text": "adults, and"
+          },
+          {
+            "text": " may constitute independent injuries to the child."
+          }
+        ],
+        [
+          {
+            "text": "Yet, the legal significance of these injuries is less straightforward. When a child suffers a physical injury, the evidence may be visible and relatively easy to "
+          },
+          {
+            "text": "document:"
+          },
+          {
+            "text": " bruising, fractures, medical records, or testimony describing an assault. Psychological injury, by contrast, may emerge gradually, manifest differently among different children, and require an individualized assessment of the child’s emotional and cognitive developmental functioning. The absence of visible injury can therefore make it more difficult to establish that a child has suffered abuse or faces a substantial risk of harm, even where the child has repeatedly experienced the emotional instability accompanying domestic violence"
+          }
+        ],
+        [
+          {
+            "text": "Virginia’s child protection statutes formally recognize both physical and mental injury within its statutory definition of an abused or neglected child."
+          },
+          {
+            "note": "1"
+          },
+          {
+            "text": " The problem, therefore, is not that Virginia law excludes emotional injury. Rather, Virginia’s child-protection framework disproportionately privileges physical manifestations of abuse, leaving emotional and psychological injury rather "
+          },
+          {
+            "text": "underdeveloped as an independent basis for legal intervention. Although the Commonwealth recognizes mental injury in principle, its framework provides less concrete guidance for identifying, evaluating, and establishing such harm, particularly when a child’s exposure to domestic violence does not result in physical injury. "
+          }
+        ],
+        [
+          {
+            "text": "This disparity creates three related problems. First, a definitional disparity exists between the comparatively concrete categories used to identify physical abuse and the broader, less operationalized language governing mental abuse. Second, an evidentiary disparity arises because physical injuries often produce tangible proof, while psychological injuries require more nuanced evidence of emotional, behavioral, and developmental functioning. Third, these disparities create a practical risk that emotional harm will receive less independent legal recognition, particularly when physical abuse is absent or when the record contains more immediately visible forms of maltreatment. The result is a framework in which psychological injury may be acknowledged but remain difficult to translate into a legally actionable finding."
+          }
+        ],
+        [
+          {
+            "text": "This essay argues that Virginia must develop a more coherent framework for evaluating emotional injury in child domestic-violence cases. Courts and child-protection agencies should assess the severity, frequency, and duration of domestic violence; the child’s age and developmental circumstances; evidence of psychological, behavioral, or functional impairment; and the likelihood of continued exposure and future harm. They must also distinguish the conduct of the abusive family member(s) from the protective efforts and practical circumstances of the non-abusive family member. Exposure to domestic violence should not automatically establish abuse or neglect, but neither should the absence of physical injury prevent courts from recognizing psychological harm as an independent form of child maltreatment."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "section-3",
+      "title": "I.   Virginia's Current Legal Framework: The Subordination of Emotional Abuse to Physical Abuse",
+      "paragraphs": [
+        [
+          {
+            "text": "Virginia's child-protection framework recognizes mental injury as a legally cognizable form of child abuse and neglect. Under Virginia Code §16.1-228, a child may be considered abused or neglected when a parent or other person responsible for the child's care creates or inflicts, threatens to create or inflict, or allows a physical or mental injury to be created or inflicted by other than accidental means."
+          },
+          {
+            "note": "2"
+          },
+          {
+            "text": " The statute also includes circumstances in which a caretaker creates a substantial risk of death, disfigurement, or impairment of bodily or mental functions."
+          },
+          {
+            "note": "3"
+          },
+          {
+            "text": " By expressly including mental injury and impairment of mental functions, the General Assembly recognized that a child may suffer legally significant harm without sustaining a physical injury. "
+          }
+        ],
+        [
+          {
+            "text": "The Virginia Administrative Code further distinguishes between physical abuse and mental abuse or neglect. Under 22 VAC 40-705-30(A), physical abuse occurs when a caretaker inflicts or allows a nonaccidental physical injury or creates a substantial risk of death, disfigurement, or impairment of bodily functions."
+          },
+          {
+            "note": "4"
+          },
+          {
+            "text": " This definition identifies recognizable physical consequences and "
+          },
+          {
+            "text": "risks. Physical injuries may be documented through medical examinations"
+          },
+          {
+            "note": "5"
+          },
+          {
+            "text": ", photographs"
+          },
+          {
+            "note": "6"
+          },
+          {
+            "text": ", medical records, and testimony"
+          },
+          {
+            "note": "7"
+          },
+          {
+            "text": " concerning the nature and circumstances of the injury. The Department of Social Services’ Child and Family Services Manual further identifies multiple types of physical abuse and provides guidance for evaluating specific physical injuries and risks."
+          },
+          {
+            "note": "8"
+          },
+          {
+            "text": " "
+          }
+        ],
+        [
+          {
+            "text": "Regulations also separately define mental abuse or neglect under 22 VAC 40-705-30(C). It occurs when “a caretaker creates, inflicts, threatens to create or inflict, or allows a mental injury to be inflicted upon a child by other than accidental means, or creates a substantial risk of impairment of the child’s mental functions.”"
+          },
+          {
+            "note": "9"
+          },
+          {
+            "text": " Omissions by a caretaker that result in harm to a child's psychological and emotional health or development are also included in the law."
+          },
+          {
+            "note": "10"
+          },
+          {
+            "text": " This language recognizes psychological and emotional health as interests independently protected by Virginia law. It also confirms that the relevant injury need not be physical and that a substantial risk of impairment may be sufficient."
+          }
+        ],
+        [
+          {
+            "text": "Nevertheless, these regulatory frameworks provide less than concrete guidance for determining when emotional distress becomes legally cognizable mental injury. Physical abuse is organized around identifiable forms of bodily injury and the risk of physical impairment. Mental abuse, by contrast, is defined through broader concepts such as “mental injury,” “psychological or emotional health,” and “impairment of mental functions.” These concepts are necessarily more individualized, but their breadth can create uncertainty about what degree of emotional or behavioral consequence is sufficient to support intervention. A child may experience persistent fear, anxiety, or distress after witnessing domestic violence. Yet, the legal significance of those symptoms depends on how they are documented, connected to the caretaker’s conduct, and evaluated in relation to the child’s functioning. "
+          }
+        ],
+        [
+          {
+            "text": "The Department of Social Services’ Child and Family Services own guidance illustrates both the recognition of mental abuse and the difficulty of establishing it. The "
+          },
+          {
+            "text": "March 2025 Child and Family Services Manual"
+          },
+          {
+            "text": " explains that “mental abuse or neglect may arise from caretaker conduct that is violent, hostile, intimidating, or frightening.”"
+          },
+          {
+            "note": "11"
+          },
+          {
+            "text": " It specifically recognizes that domestic-violence incidents may constitute mental abuse or neglect when they result in demonstrated psychological or emotional dysfunction, or create a threat of dysfunction, in the child."
+          },
+          {
+            "note": "12"
+          },
+          {
+            "text": " The Manual, therefore, does not treat domestic violence as legally irrelevant merely because the child was not physically assaulted; it acknowledges that a child’s exposure to abuse may produce psychological harm independently of physical injury. At the same time, the Manual requires documentation supporting a connection, or nexus, between the caretaker’s actions or omissions and the child’s mental dysfunction or threatened "
+          },
+          {
+            "text": "dysfunction before a founded administrative disposition of mental abuse or neglect may be made."
+          },
+          {
+            "note": "13"
+          },
+          {
+            "text": " The Manual identifies psychiatric or psychological evaluations, examinations, written summaries, and letters from professionals providing treatment or services to the child or family as possible forms of supporting documentation."
+          },
+          {
+            "note": "14"
+          },
+          {
+            "text": " This requirement reflects a legitimate concern: child-protection findings should rest on evidence connecting the alleged maltreatment to the child’s condition, rather than on assumptions that every child exposed to domestic violence must necessarily sustain a legally sufficient injury as a prerequisite."
+          }
+        ],
+        [
+          {
+            "text": "Indeed, the documentation requirement also exposes the practical difficulty of establishing mental abuse. A child’s psychological injury may not be immediately visible, may not have been formally diagnosed, and may not have resulted in access to counseling or psychological treatment. A child may demonstrate distress through changes in sleep, school performance, relationships, or behavior rather than through a clinical diagnosis. If the evidence is evaluated primarily through formal psychological documentation, children without access to those services may face additional obstacles in having their injuries recognized. The question is not whether professional evidence is useful; it plainly is. The question is whether the legal framework gives adequate weight to the broader range of evidence through which psychological harm may be demonstrated. "
+          }
+        ],
+        [
+          {
+            "text": "Importantly, the Department’s guidance also recognizes that physical and mental abuse must be evaluated independently. The "
+          },
+          {
+            "text": "Child and Family Services Manual"
+          },
+          {
+            "text": " instructs Family Services Specialists to make a separate founded or unfounded disposition for each category of abuse alleged in an investigation."
+          },
+          {
+            "note": "15"
+          },
+          {
+            "text": " It expressly provides that an investigation may establish both physical and mental abuse, and that each disposition must independently be supported by a preponderance of the evidence."
+          },
+          {
+            "note": "16"
+          },
+          {
+            "text": " This instruction is particularly important—it confirms that mental abuse is not merely an additional consequence to be considered when physical abuse has already been established; it is a separate category that must be evaluated on its own evidence. That distinction must encompass meaningful consequences for cases involving domestic violence. When a child is exposed to violence between caregivers, the investigation should not end with determining whether the child was physically struck or injured. The agency must separately consider whether the child sustained a mental injury or faces a substantial risk of impairment of mental functioning. While the Department’s guidance already contemplates this independent assessment, the remaining difficulty is ensuring that the legal and evidentiary framework provides sufficiently clear standards for carrying it out."
+          }
+        ],
+        [
+          {
+            "text": "Virginia appellate doctrine further supports the proposition that actual physical injury is not always necessary."
+          },
+          {
+            "note": "17"
+          },
+          {
+            "text": " In "
+          },
+          {
+            "text": "Jenkins v. Winchester Department of Social Services"
+          },
+          {
+            "text": ", the Court of Appeals of Virginia explained that the statutory definition of an abused or neglected child does not require proof that the child has already experienced actual harm or impairment."
+          },
+          {
+            "note": "18"
+          },
+          {
+            "text": " The phrase “substantial risk” speaks "
+          },
+          {
+            "text": "prospectively and permits intervention to prevent further injury."
+          },
+          {
+            "note": "19"
+          },
+          {
+            "text": " This principle is particularly significant in cases involving children exposed to domestic violence, whose psychological harm may develop gradually or manifest through emotional and behavioral changes rather than immediate, observable injury. A child should not have to experience a clinically established psychological injury before the law can recognize a substantial risk that continued exposure to domestic violence will impair the child’s mental functioning. The challenge, however, is determining when exposure and its associated distress establish a legally sufficient risk of psychological impairment, rather than merely a concerning circumstance."
+          }
+        ],
+        [
+          {
+            "text": "However, the prospective nature of Virginia’s substantial-risk standard is particularly relevant to cases involving children exposed to domestic violence, although its application must be distinguished from a finding of emotional injury based on exposure alone. In "
+          },
+          {
+            "text": "Farrell v. Warren, "
+          },
+          {
+            "text": "the Court of Appeals applied the substantial-risk framework in considering whether a child faced a future risk of abuse or neglect based on the circumstances surrounding the abuse of a sibling."
+          },
+          {
+            "note": "20"
+          },
+          {
+            "text": " The record included an altercation between the mother and the father of her older child that was sufficiently loud to prompt police involvement, as well as expert testimony that children may suffer psychological damage from merely hearing domestic violence. Farrell nevertheless rested on a broader record of risks, including prior physical abuse of a child by the mother’s boyfriend and other concerns regarding the children’s safety and care. The court’s reliance on "
+          },
+          {
+            "text": "Jenkins v. Winchester Department of Social Services"
+          },
+          {
+            "text": ", which explains that the statutory concept of “substantial risk” speaks prospectively and does not require proof of actual impairment, therefore supports a narrower but important proposition: Virginia law permits intervention before injury has occurred, and domestic-violence exposure may form part of the evidence establishing that risk. It does not, however, establish that exposure alone constitutes mental abuse or neglect. Rather, Farrell demonstrates that domestic-violence exposure and its potential psychological consequences may inform a preventive abuse-and-neglect determination, even where the child’s own physical injury is not the central concern. Yet the decision does not provide a clear framework for determining when psychological risk, considered independently of physical abuse and other forms of maltreatment, warrants intervention. The case thus illustrates both the potential for preventive intervention and the need for a clearer standard for evaluating psychological risk independently of physical abuse and other forms of maltreatment."
+          }
+        ],
+        [
+          {
+            "text": "The central problem is, therefore, not a complete absence of legal recognition. Virginia’s statutes, regulations, and administrative guidance recognize mental injury, permit intervention based on threatened impairment, and require separate consideration of mental abuse. Yet the practical framework remains less developed than the framework for physical abuse. Unlike physical injury, psychological harm may not produce readily observable evidence, and its effects may emerge through changes in a child’s emotional functioning, behavior, or development. The regulatory language is broad, the required connection between caretaker conduct and psychological dysfunction "
+          },
+          {
+            "text": "may be difficult to establish, and the evidence of emotional injury may be obscured by a system more accustomed to identifying and proving physical harm."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "section-4",
+      "title": "II.   The Consequences of an Unequal Framework: Virginia Case Law",
+      "paragraphs": [
+        [
+          {
+            "text": "The disparity between physical and emotional injury becomes particularly important when courts evaluate children exposed to domestic violence. Virginia appellate decisions illustrate that psychological consequences of domestic violence may be relevant to abuse-and-neglect determinations, even when a child has not been directly struck or physically injured. They also recognize that intervention may be warranted based on a substantial risk of future impairment, without proof that actual injury has already occurred. However, these decisions do not establish a consistent standard for treating emotional injury as an independent basis for legal intervention. Because the records frequently include additional evidence of physical abuse, parental instability, substance use, or other risks, they offer limited guidance on when psychological harm or threatened impairment alone may be sufficient to support a finding of abuse or neglect."
+          }
+        ],
+        [
+          {
+            "text": "In "
+          },
+          {
+            "text": "Redman v. Roanoke City Department of Social Services"
+          },
+          {
+            "text": ", the Court of Appeals considered the removal of a child whose mother had a history of domestic-violence relationships and repeated involvement with the Department."
+          },
+          {
+            "note": "21"
+          },
+          {
+            "text": " The case involved a child who was present during a domestic altercation between the mother and another individual."
+          },
+          {
+            "note": "22"
+          },
+          {
+            "text": " Although the child may have been on a different floor of the home, the altercation was loud enough to be heard during a contemporaneous telephone call to authorities."
+          },
+          {
+            "note": "23"
+          },
+          {
+            "text": " The child was also present while police investigated the incident."
+          },
+          {
+            "note": "24"
+          },
+          {
+            "text": " The Department presented testimony from a licensed clinical psychologist, Dr. Claire Mundy, who evaluated the mother’s psychological condition and parenting capacity."
+          },
+          {
+            "note": "25"
+          },
+          {
+            "text": " Dr. Mundy testified that a child need not be physically struck, or even directly see domestic violence, for the experience to cause psychological damage and explained that merely hearing domestic violence can cause harm to a child."
+          },
+          {
+            "note": "26"
+          },
+          {
+            "text": " "
+          }
+        ],
+        [
+          {
+            "text": "This testimony is significant because it directly challenges the assumption that a child must be physically involved in an assault to suffer an injury relevant to child-protection proceedings. The Court of Appeals ultimately affirmed the circuit court’s removal decision,"
+          },
+          {
+            "note": "27"
+          },
+          {
+            "text": " but "
+          },
+          {
+            "text": "Redman"
+          },
+          {
+            "text": " should not be characterized as a case in which the court rejected a claim of emotional abuse because the child lacked physical injuries. The record included a history of repeated domestic-violence incidents, prior removals, concerns about the mother’s relationships and judgment, substance-use concerns, and other evidence bearing on the child’s safety."
+          },
+          {
+            "note": "28"
+          },
+          {
+            "text": " The decision therefore does not establish that psychological harm alone was sufficient to support the outcome, but rather "
+          },
+          {
+            "text": "Redman "
+          },
+          {
+            "text": "demonstrates that psychological injury from exposure to domestic violence is a recognized concern in Virginia child-protection proceedings.  More significantly, the psychologist’s testimony identifies "
+          },
+          {
+            "text": "psychological injury as a potential form of "
+          },
+          {
+            "text": "harm in its own right, rather"
+          },
+          {
+            "text": " than one dependent upon physical injury to the child. Her testimony thus supports an independent theory of harm in evaluating abuse and neglect: a child’s exposure to domestic violence may threaten the child’s mental functioning even where physical injury is absent."
+          },
+          {
+            "note": "29"
+          },
+          {
+            "text": " This understanding is consistent with Virginia’s statutory recognition of mental injury and substantial risk of impairment of mental functions, although Redman does not establish that exposure-related psychological harm alone is legally sufficient to support removal. Ultimately, the court did not need to determine whether exposure and psychological injury, standing alone, would have supported the same result. Accordingly, Redman helps establish the relevance and potential independence of psychological harm, while leaving unresolved the evidentiary and legal threshold at which that harm, or the substantial risk of it, becomes sufficient for intervention. That unresolved question is central to the doctrinal gap this note identifies."
+          }
+        ],
+        [
+          {
+            "text": "Napier v. Wise County Department of Social Services"
+          },
+          {
+            "text": " provides another illustration of the relationship between domestic violence and children’s psychological well-being."
+          },
+          {
+            "note": "30"
+          },
+          {
+            "text": " The case involved three children who had witnessed their father’s repeated physical abuse of their mother. The children reportedly lived in fear of their father, who regularly struck their mother and threatened her life. One child’s counselor reported that the child “constantly worries if her "
+          },
+          {
+            "text": "Mother"
+          },
+          {
+            "text": " is okay.” After the children were removed, their counselor reported that all three displayed symptoms of post-traumatic stress."
+          },
+          {
+            "note": "31"
+          },
+          {
+            "text": " These facts evince that a child’s exposure to domestic violence may produce identifiable emotional and psychological consequences. The child’s persistent concern for the mother’s safety was not simply evidence that the child had witnessed an isolated disagreement; it reflected the way repeated violence had shaped the child’s emotional experience and sense of security. The reported post-traumatic stress symptoms further suggested that the consequences extended beyond immediate fear during individual incidents."
+          }
+        ],
+        [
+          {
+            "text": "Nonetheless, "
+          },
+          {
+            "text": "Napier"
+          },
+          {
+            "text": " also has important limitations. The record included evidence that the father physically abused the children themselves: one child reported being struck with belts, and another reported being hit in the eye by a bottle thrown at the mother."
+          },
+          {
+            "note": "32"
+          },
+          {
+            "text": " The majority affirmed the termination of the mother’s parental rights based on the broader record and the statutory requirements governing termination. The decision therefore cannot fairly be presented as an example of a court refusing to recognize emotional harm because the children had not been physically injured. Instead, Napier illustrates a broader difficulty in Virginia’s case law: psychological harm arising from domestic violence frequently appears alongside evidence of physical abuse, making it difficult to determine whether emotional injury is being recognized as an independent form of harm or considered primarily within the context of other maltreatment. Where psychological injury occurs without accompanying physical abuse, the cases offer less clarity regarding the circumstances in which that injury, or the substantial risk of it, independently warrants intervention. The dissent, however, offers a particularly useful perspective on the danger of "
+          },
+          {
+            "text": "conflating exposure to domestic violence with the non-abusive parent’s unfitness. Judge Chaney emphasized that the mother had been the victim of prolonged domestic violence and argued that she had remedied the circumstances that led to the children’s removal by separating from the abusive father. The dissent also discussed the mother’s financial dependence on the father and the resulting housing instability after she left him."
+          },
+          {
+            "note": "33"
+          },
+          {
+            "text": " Although the dissent did not prevail, its analysis highlights an important distinction: the fact that children have been harmed by domestic violence does not automatically establish that the non-abusive parent is unwilling or unable to protect them. This distinction should inform any framework for evaluating emotional abuse. Courts must be able to recognize the psychological injury caused by domestic violence without automatically attributing responsibility for that injury to the parent who was also victimized. A parent may remain in an abusive household because of threats, financial dependence, limited housing options, or the danger associated with leaving. A legal standard that treats continued exposure as conclusive evidence of the non-abusive parent’s neglect risks punishing victims for circumstances created by the abusive parent."
+          }
+        ],
+        [
+          {
+            "text": "A more recent illustration appears in "
+          },
+          {
+            "text": "Uwasomba"
+          },
+          {
+            "text": " v. Henrico County Department of Social Services."
+          },
+          {
+            "note": "34"
+          },
+          {
+            "text": " The case involved three young children whose father repeatedly subjected their mother to domestic violence. The mother reported that the children had witnessed prior incidents, including an incident in which the father sexually assaulted her. She also reported that, after hearing the father threaten to slit her throat, one of the children began mimicking the act by pretending to slit his own throat."
+          },
+          {
+            "note": "35"
+          },
+          {
+            "text": " The child’s conduct suggested that the threat had become psychologically salient enough to be reproduced through the child’s own behavior. It illustrates how exposure to domestic violence may affect a child’s sense of safety and may manifest through observable behavioral responses, even when the child is not the direct target of the violence. The Court of Appeals affirmed the termination of the mother’s parental rights. The record, however, included more than the child’s exposure to domestic violence. The Department also relied on the mother’s repeated decisions to permit the father to return to the home, her violation of a protective order, concerns about her ability to protect the children, and other evidence concerning her parenting and mental "
+          },
+          {
+            "text": "health.²"
+          },
+          {
+            "text": "² Accordingly, "
+          },
+          {
+            "text": "Uwasomba"
+          },
+          {
+            "text": " does not establish that the court treated emotional harm as independently sufficient, nor does it show that the court rejected emotional injury because the children were not physically assaulted. Instead, "
+          },
+          {
+            "text": "Uwasomba"
+          },
+          {
+            "text": " illustrates how emotional injury requires more explicit treatment in Virginia law. The child’s imitation of a threat of lethal violence was a concrete behavioral manifestation of the child’s exposure. Yet the appellate decision evaluated that fact as part of a broader record concerning parental fitness and child safety. The case leaves open the question of how courts should assess such behavior when the evidence of emotional injury is "
+          },
+          {
+            "text": "substantial"
+          },
+          {
+            "text": " but the record does not include direct physical assault against the child."
+          }
+        ],
+        [
+          {
+            "text": "Taken together,"
+          },
+          {
+            "text": " Redman, Napier, "
+          },
+          {
+            "text": "and "
+          },
+          {
+            "text": "Uwasomba"
+          },
+          {
+            "text": " reveal that Virginia courts and child-protection professionals recognize the psychological consequences of domestic violence. They also demonstrate that children need not be direct physical victims to experience serious harm. But none of these decisions squarely establish a coherent framework for determining when exposure to "
+          },
+          {
+            "text": "domestic violence, accompanied by emotional or behavioral consequences, independently constitutes mental abuse or neglect. The problem is not simply that psychological injury may be treated as secondary to physical abuse, but that its independent legal significance remains insufficiently defined. That absence matters. If courts evaluate emotional harm only as part of a broader inquiry into physical abuse, parental unfitness, or household instability, the psychological injury may never receive a distinct legal analysis. A child’s fear, anxiety, trauma symptoms, or behavioral changes may be acknowledged as background facts without a clear determination of whether those consequences independently satisfy Virginia’s definition of mental abuse or create a substantial risk of impairment of mental functioning. This uncertainty also complicates the attribution of responsibility, particularly when the non-abusive parent is a victim of the same domestic violence that has harmed the child. The lesson for Virginia is not that every child who witnesses domestic violence should be adjudicated abused or neglected. Rather, courts should have a clear method for deciding when exposure has produced, or creates a substantial risk of producing, an independently cognizable mental injury. Without that method, psychological harm risks remaining secondary to the more readily identifiable physical consequences of domestic violence."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "section-5",
+      "title": "III.   Evaluating Emotional Abuse: What Constitutes Legally Cognizable Harm?",
+      "paragraphs": [
+        [
+          {
+            "text": "The difficulty in recognizing emotional abuse is not that psychological injury cannot be proven. It is that psychological injury does not necessarily produce the same forms of evidence as physical injury. A bruise, fracture, or other bodily injury may be documented through a medical examination. Emotional harm may instead appear through a pattern of changes in a child’s behavior, relationships, emotional responses, or developmental functioning. A coherent legal framework must therefore account for the different ways in which psychological injury manifests."
+          }
+        ],
+        [
+          {
+            "text": "Research on children exposed to domestic violence supports the need for this broader inquiry. A meta-analysis by Katherine Kitzmann and her coauthors examined 118 studies concerning the psychosocial outcomes of children exposed to interparental violence. The researchers found that children who witnessed domestic violence experienced significantly worse outcomes than children who had not witnessed such violence, and that their outcomes were not significantly different from those of physically abused children in the studies reviewed."
+          },
+          {
+            "note": "36"
+          },
+          {
+            "text": " A separate meta-analysis by Sarah Evans, Corrie Davies, and David DiLillo examined sixty studies and found moderate associations between exposure to domestic violence and both internalizing symptoms, such as anxiety and depression, and externalizing symptoms, such as aggression and behavioral difficulties. The researchers also identified a relationship between exposure and trauma symptoms."
+          },
+          {
+            "note": "37"
+          },
+          {
+            "text": " These findings do not establish that every child exposed to domestic violence has suffered a legally sufficient mental injury. Nor should courts substitute population-level research for individualized evidence about a particular child. They do, however, undermine the assumption that exposure is necessarily harmless unless the child is physically assaulted. They demonstrate that exposure can be associated with "
+          },
+          {
+            "text": "meaningful psychological and behavioral consequences and that those consequences warrant individualized evaluation."
+          }
+        ],
+        [
+          {
+            "text": "Virginia’s administrative guidance already provides a foundation for evaluating potential emotional injury."
+          },
+          {
+            "note": "38"
+          },
+          {
+            "text": " The Department’s Child and Family Services Manual instructs investigators to consider a child’s age and developmental capacity, behavioral and emotional factors, vulnerability, and ability to self-protect."
+          },
+          {
+            "note": "39"
+          },
+          {
+            "text": " It also identifies medical and psychological information, credible witness statements, and the child’s own statements as potential evidence supporting a founded disposition. These considerations provide a basis for a more consistent assessment of psychological harm, but their significance should be clarified through a framework that expressly evaluates emotional and behavioral consequences as potential evidence of mental "
+          },
+          {
+            "text": "injury in their own right"
+          },
+          {
+            "text": ". Building on this guidance, courts and child-protection agencies should consider observable changes in a child’s behavior and functioning when evaluating potential emotional injury. Relevant evidence may include persistent anxiety, fearfulness, withdrawal, aggression, difficulty sleeping, regression in developmental behavior, impaired concentration, declining school performance, or difficulty maintaining relationships. A child may also demonstrate distress through hypervigilance, repeated concern for a victimized parent, or behavior that reflects an attempt to anticipate or prevent future violence. The significance of any "
+          },
+          {
+            "text": "particular behavior"
+          },
+          {
+            "text": " will depend on the child’s circumstances. A temporary change in mood following a frightening incident may not establish mental injury. But a persistent pattern of behavioral or developmental changes, particularly when connected to repeated exposure to violence, may provide evidence of actual impairment or threatened impairment. The inquiry should therefore focus not merely on whether a child displayed distress, but on the nature, duration, severity, and functional consequences of that distress. The purpose of these considerations is to help distinguish transient emotional distress from psychological harm or substantial risk of impairment warranting legal intervention, without requiring physical injury as a prerequisite."
+          }
+        ],
+        [
+          {
+            "text": "A child’s own statements may provide important evidence of emotional harm. Children may describe fear of a parent, concern that a parent will be killed, anxiety about returning home, or attempts to monitor the safety of the victimized parent. These statements may reveal how the child understands and experiences the violence, even when the child cannot articulate the psychological consequences in clinical terms. The circumstances of exposure are equally important. Courts should consider whether the child directly witnessed an assault, heard threats or violence from another room, intervened during an incident, attempted to protect a parent or sibling, or repeatedly experienced the aftermath of violent episodes. A child who repeatedly hears threats of serious violence may experience a persistent sense of danger even without witnessing the physical assault itself. The relevant inquiry should not be limited to whether the child saw the "
+          },
+          {
+            "text": "violence, but"
+          },
+          {
+            "text": " should account for the child’s actual exposure to the threatening environment. This distinction is consistent with the expert testimony in "
+          },
+          {
+            "text": "Redman,"
+          },
+          {
+            "text": " where the psychologist explained that a child may suffer psychological damage from hearing domestic violence without seeing or experiencing physical contact."
+          },
+          {
+            "note": "40"
+          },
+          {
+            "text": " It is also consistent with the evidence in "
+          },
+          {
+            "text": "Uwasomba"
+          },
+          {
+            "text": ", where a child’s imitation of a threat "
+          },
+          {
+            "text": "made against the mother illustrated how exposure could manifest in the child’s behavior."
+          },
+          {
+            "note": "41"
+          },
+          {
+            "text": " These cases demonstrate why courts should consider the child’s experience of violence broadly, rather than defining exposure solely by physical proximity to an assault."
+          }
+        ],
+        [
+          {
+            "text": "Expert testimony can help courts understand the relationship between domestic violence and a child’s psychological functioning. Psychologists, psychiatrists, licensed professional counselors, and other qualified professionals may evaluate whether a child’s symptoms are consistent with trauma, anxiety, or other forms of psychological impairment. Such testimony may also help distinguish ordinary distress from more persistent impairment and assess whether continued exposure creates a substantial risk of future harm. However, a formal diagnosis should not become an absolute prerequisite for recognizing emotional abuse. Requiring a clinical diagnosis in every case would risk excluding children whose symptoms have not yet been evaluated, whose families lack access to mental-health services, or whose distress is observable through behavior and testimony rather than formal treatment records. Expert testimony should strengthen the evidentiary record, not become the only permissible means of establishing mental injury. Virginia’s own administrative guidance provides support for this approach. The Department’s Manual identifies psychological evaluations and examinations, written summaries, and letters from professionals providing treatment or services as possible documentation of mental abuse."
+          },
+          {
+            "note": "42"
+          },
+          {
+            "text": " It also recognizes the evidentiary relevance of medical or psychological information, credible witnesses, and statements made by the child."
+          },
+          {
+            "note": "43"
+          },
+          {
+            "text": " The framework therefore need not depend exclusively on expert testimony. Instead, courts should consider the totality of the evidence, including the child’s statements, behavioral changes, school or treatment records, witness observations, and expert evaluations where available."
+          }
+        ],
+        [
+          {
+            "text": "Finally, courts should distinguish between actual psychological impairment and a substantial risk of future impairment. Virginia law expressly recognizes both."
+          },
+          {
+            "note": "44"
+          },
+          {
+            "text": " This distinction is especially important in domestic-violence cases because the law should not require children to endure repeated exposure until the psychological consequences become severe or irreversible. A child who has already developed persistent anxiety, trauma symptoms, or significant behavioral changes may demonstrate actual mental injury. A child who has not yet displayed substantial psychological symptoms may nevertheless face a substantial risk of mental impairment if exposure to domestic violence is severe, repeated, escalating, or likely to continue. The relevant question is not whether the child faces a theoretical possibility of emotional harm, but whether the circumstances establish a substantial risk that continued exposure to domestic violence will impair the child’s mental functioning. The distinction between actual injury and threatened injury also preserves the preventive purpose of child-protection law. As Jenkins explains, the statutory concept of substantial risk is prospective."
+          },
+          {
+            "note": "45"
+          },
+          {
+            "text": " Requiring proof of completed psychological injury in every case would undermine that principle by delaying intervention until after the harm the statute is designed to prevent has occurred."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "section-6",
+      "title": "IV.   Toward a More Coherent Legal Standard",
+      "paragraphs": [
+        [
+          {
+            "text": "Virginia must develop a more consistent framework for evaluating mental injury in cases involving children exposed to domestic violence. The purpose of such a framework would not be to create an automatic presumption that exposure constitutes abuse or neglect. Rather, it would ensure that courts and child-protection agencies independently evaluate psychological injury and threatened impairment, even when a child has not sustained physical injury. A useful framework should consider five factors: the severity of the domestic violence; the frequency and duration of exposure; the child’s age and developmental circumstances; evidence of psychological, behavioral, or functional impairment; and the likelihood of continued exposure and future harm. These factors would provide a structured method for evaluating emotional injury while preserving the individualized nature of abuse-and-neglect proceedings."
+          }
+        ],
+        [
+          {
+            "text": "First, courts should consider the severity of the domestic violence. Not all incidents present the same degree of danger or psychological threat. Courts should examine the nature of the conduct, including physical assaults, threats of serious injury or death, intimidation, coercive behavior, destruction of property, and the presence or use of weapons. The severity of the violence may affect the likelihood that a child will experience fear, trauma, or a persistent sense of insecurity. A threat to kill a parent, for example, may create a substantial psychological threat even if the child never witnesses physical contact."
+          }
+        ],
+        [
+          {
+            "text": "Second, courts should evaluate the frequency and duration of exposure. Repeated exposure may have different consequences from an isolated incident. Courts should consider whether violence occurred regularly, whether the child was present during multiple incidents, whether the child repeatedly heard threats or assaults, and whether the household remained characterized by intimidation or fear between incidents. The inquiry should also account for escalation: a pattern of increasingly severe incidents may indicate a heightened risk of future psychological injury. "
+          }
+        ],
+        [
+          {
+            "text": "Third, courts should consider the child’s age and developmental circumstances. The same exposure may affect children differently depending on their age, maturity, developmental stage, and ability to understand or respond to violence. A young child may not be able to explain the source of fear or articulate the consequences of exposure. An older child may understand explicit threats but feel responsible for protecting a parent or sibling. Courts should therefore avoid requiring a uniform form of emotional expression or "
+          },
+          {
+            "text": "assuming that"
+          },
+          {
+            "text": " a child who does not verbalize distress has not experienced harm. The Department’s own assessment guidance recognizes age, developmental capacity, vulnerability, and behavioral and emotional factors as relevant considerations."
+          },
+          {
+            "note": "46"
+          }
+        ],
+        [
+          {
+            "text": "Fourth, courts should evaluate evidence of psychological, behavioral, or functional impairment. This factor should include the child’s statements, observed behavioral changes, school performance, relationships, sleep, emotional regulation, and any available psychological or medical assessments. Courts should consider both direct evidence of impairment and evidence of threatened impairment. A formal diagnosis may be probative, but it should not be mandatory in every case. The objective should be to determine whether the child’s emotional or psychological functioning has been impaired, or whether the circumstances create a substantial risk that it will be impaired."
+          }
+        ],
+        [
+          {
+            "text": "Fifth, courts should assess the likelihood of continued exposure and future harm. A single incident may be relevant, but the likelihood of recurrence is especially important where the child remains in a household characterized by ongoing violence, threats, or coercive control. Courts should consider whether the abusive parent continues to have access to the child, whether protective orders or safety plans are in place, whether the abusive parent has violated prior interventions, and whether the non-abusive parent has access to realistic means of protecting the child. This factor would allow courts to distinguish between a past incident that no longer presents a meaningful threat and an ongoing pattern that places the child at continuing risk."
+          }
+        ],
+        [
+          {
+            "text": "These factors should guide, rather than replace, the statutory inquiry. Courts must still determine whether the conduct satisfies Virginia’s definition of abuse or neglect, including the required relationship between the caretaker’s conduct and the child’s actual or threatened injury. The factors would simply provide a more consistent way to evaluate the psychological consequences of exposure and to distinguish legally significant harm from exposure alone. Equally important, Virginia’s framework must distinguish the abusive parent’s conduct from the protective efforts and circumstances of the non-abusive parent. The existence of psychological harm does not, by itself, establish that the parent who experienced the domestic violence failed to exercise appropriate care. As stated earlier, a parent may remain in a relationship due to variable factors."
+          },
+          {
+            "note": "47"
+          },
+          {
+            "text": " Treating the victimized parent’s continued presence in the household as automatic neglect would ignore the realities of domestic violence and risk imposing responsibility on the person subjected to the abuse. "
+          }
+        ],
+        [
+          {
+            "text": "A coherent framework would therefore serve two complementary purposes. By clarifying how emotional and behavioral consequences may establish actual mental injury or a substantial risk of impairment, Virginia could better identify and respond to psychological harm arising from domestic violence. Such a framework would also help prevent the automatic attribution of responsibility to a non-abusive parent who is themselves a victim of domestic violence, by directing attention to the abusive parent’s conduct and the realistic protective options available to the other parent. Virginia need not abandon its existing statutory framework to achieve this result. The law already recognizes mental injury, threatened impairment, and the need for separate dispositions for physical and mental "
+          },
+          {
+            "text": "abuse."
+          },
+          {
+            "text": "⁴"
+          },
+          {
+            "text": "¹"
+          },
+          {
+            "text": " What is needed is a clearer and more consistent application of those principles to domestic-violence cases. By identifying the evidence courts should consider and the factors that should guide their analysis, Virginia can make emotional injury more independently actionable without treating every instance of exposure as automatic abuse or neglect."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "section-7",
+      "title": "Conclusion",
+      "paragraphs": [
+        [
+          {
+            "text": "The absence of physical injury does not mean the absence of harm. Children exposed to domestic violence may experience persistent fear, anxiety, trauma symptoms, and behavioral or developmental consequences even when they are never physically assaulted. Virginia law formally recognizes mental injury as a basis for child-protection intervention, but the framework for identifying and establishing that injury remains comparatively less concrete than the framework governing physical abuse. As a result, psychological harm risks being treated as secondary to physical injury, rather than evaluated as an independent form of child maltreatment. "
+          }
+        ],
+        [
+          {
+            "text": "Virginia’s statutes and administrative guidance already provide the foundation for a more coherent approach. The law recognizes mental injury and substantial risk of impairment, and the Department’s own guidance requires separate consideration of physical and mental abuse. Yet the practical application of these principles remains difficult when emotional injury is less visible, less easily documented, or intertwined with the broader circumstances of domestic violence. The cases discussed in this Note illustrate the importance of psychological evidence while also revealing the absence of a clear framework for evaluating that evidence independently. "
+          }
+        ],
+        [
+          {
+            "text": "Virginia should therefore adopt a more consistent, individualized standard that considers the severity, frequency, and duration of domestic violence; the child’s age and developmental circumstances; evidence of psychological, behavioral, or functional impairment; and the likelihood of continued exposure and future harm. Courts should also distinguish the abusive parent’s conduct from the protective efforts and practical constraints of the non-abusive parent. Such an approach would neither presume that every child who witnesses domestic violence has suffered legally actionable abuse nor require a child to sustain physical injury before psychological harm is taken seriously."
+          }
+        ],
+        [
+          {
+            "text": "Ultimately, emotional injury should not have to resemble physical injury before the law recognizes its significance. A child’s psychological well-being is an independent interest protected by Virginia’s child-protection framework. The law should treat it as one."
+          }
+        ]
+      ]
+    }
+  ],
+  "footnotes": {
+    "1": "Va. Code § 16.1-228 (2026).",
+    "2": "Id. § 16.1-228(1).",
+    "3": "Id.",
+    "4": "22 Va. Admin. Code § 40-705-30(A) (2026).",
+    "5": "Va. Code § 63.2-1509(1–2) (2026).",
+    "6": "Va. Code § 63.2-1520 (2026).",
+    "7": "22 Va. Admin. Code § 40-705-30(C) (2026).",
+    "8": "Child and Family Services Manual, Va. Dept of Soc. Servs., ch. C, § 2.3, at 4–10 (Mar. 2025), https://www.dss.virginia.gov/media/vdss/family-services/documents/protection-and-prevention-/cps-manuals/03-2025/March_2025__section_2_definitions_of_abuse_and_neglect.pdf.",
+    "9": "22 Va. Admin. Code § 40-705-30(C) (2026).",
+    "10": "Id. § 40-705-30(C)(1).",
+    "11": "Child and Family Services Manual, supra note 8, § 2.6.2, at 20.",
+    "12": "Id.",
+    "13": "Id. § 2.6.3, at 20–21.",
+    "14": "Id. at 21.",
+    "15": "Child and Family Services Manual, supra note 8, § 4.6.27.1, at 116–117.",
+    "16": "Id.",
+    "17": "Jenkins v. Winchester Dep’t of Soc. Serv., 409 S.E.2d 16, 19 (Va. Ct. App. 1991).",
+    "18": "Id.",
+    "19": "Id.",
+    "20": "Farrell v. Warren Cnty. Dep't of Soc. Servs., 719 S.E.2d 329, 339 (Va. Ct. App. 2012) (affirming findings that a child's siblings were abused or neglected under Va. Code Ann. § 16.1-228(1) based on the parents' treatment of the sibling and their history, and applying Jenkins's rule that “substantial risk” “speaks in futuro”).",
+    "21": "Redman v. Roanoke City Dep't of Soc. Servs., No. 0098-23-3, slip op. at 3-8 (Va. Ct. App. May 14, 2024).",
+    "22": "Id. at 5-6.",
+    "23": "Id. at 6 n.8.",
+    "24": "Id.",
+    "25": "Id. at 6,11.",
+    "26": "Id.",
+    "27": "Id. at 13-15.",
+    "28": "Id. at 3–7, 12.",
+    "29": "Id. at 6.",
+    "30": "Napier v. Wise Cnty. Dep't of Soc. Servs., No. 0518-21-3, slip op. at 35–36 (Va. Ct. App. Mar. 1, 2022) (unpublished) (Chaney, J., dissenting).",
+    "31": "Id. at 36.",
+    "32": "Id.",
+    "33": "Id. at 35–39.",
+    "34": "Uwasomba v. Henrico Cnty. Dep't of Soc. Servs., No. 1728-25-2, slip op. at 2 (Va. Ct. App. July 7, 2026) (unpublished).",
+    "35": "Id.",
+    "36": "Katherine M. Kitzmann et al., Child Witnesses to Domestic Violence: A Meta-Analytic Review, 71 J. Consulting & Clinical Psych. 339 (2003).",
+    "37": "Sarah E. Evans, Corrie Davies & David DiLillo, Exposure to Domestic Violence: A Meta-Analysis of Child and Adolescent Outcomes, 13 Aggression & Violent Behav. 131 (2008).",
+    "38": "Id. § 4.6.28, at 118.",
+    "39": "Va. Dep't of Soc. Servs., supra note 8, ch. C, § 4.6.26, at 115.",
+    "40": "Redman, slip op. at 6.",
+    "41": "Uwasomba, slip op. at 2.",
+    "42": "Va. Dep't of Soc. Servs., supra note 8, ch. C, § 2.6.3, at 21.",
+    "43": "Id. § 4.6.28, at 118.",
+    "44": "Va. Code Ann. § 16.1-228(1); 22 Va. Admin. Code § 40-705-30(C).",
+    "45": "Jenkins, 409 S.E.2d at 19.",
+    "46": "Va. Dep't of Soc. Servs., supra note 8, ch. C, § 4.6.26, at 115.",
+    "47": "See Napier, slip op. at 38–39 (Chaney, J., dissenting)."
+  }
+}
