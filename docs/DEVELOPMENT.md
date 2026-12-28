@@ -13,7 +13,7 @@ Use Node 22.22.2+ or 24.15+ to match the test dependencies.
 | `npm run test:browser` | Test mobile PDFs, permanent links, overflow, and desktop reader controls against the build. Set `BROWSER=firefox` or `BROWSER=webkit` to change engines. |
 | `npm run docs:diagrams` | Render the architecture diagrams to SVG and PNG in `automation-results/diagrams/`. |
 | `npm run docs:links` | Check paths, filename case, and anchors in Markdown. Pass a local Wiki checkout as the last argument to check links it points into this repo. |
-| `npm run validate:publication` | Compare issue metadata, article order and page ranges, and PDF text. See `automation-results/editorial-inventory.md` for the paragraph-sample review. |
+| `npm run validate:publication` | Check article order, mastheads, page ranges and manuscript text against the supplied files. Compare PDFs page by page when a combined issue PDF exists. Word sources require Python 3.8+ and use the page count saved in the document. See `automation-results/editorial-inventory.md` for the paragraph review. |
 
 The `/__dev` gallery is available in the local fixture server. Switch among guest, member, alum, and admin test accounts. The gallery links to the real reader and portal components and includes empty, loading, and error examples. It uses synthetic data in browser storage and makes no Supabase requests. Use the **Debug UJLP fixture frontend** VS Code configuration after starting the fixture server on port 3000.
 

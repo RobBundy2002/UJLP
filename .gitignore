@@ -29,6 +29,7 @@ coverage/
 !docs/notification-email-self-events.sql
 !docs/notification-email-announcements.sql
 !docs/notification-email-social.sql
+!docs/notification-email-realtime.sql
 docs/*.txt
 
 # Logs
