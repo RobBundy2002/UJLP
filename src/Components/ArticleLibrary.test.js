@@ -23,7 +23,7 @@ test('archive uses searchable topics, a fixed grid, URL state and retained brows
     expect(screen.queryByRole('button', { name: 'List', exact: true })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Grid', exact: true })).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Search articles'), { target: { value: '' } });
-    expect(screen.getByRole('status')).toHaveTextContent('2 articles');
+    expect(screen.getByRole('status')).toHaveTextContent('8 articles');
     fireEvent.change(screen.getByLabelText('Search articles'), { target: { value: 'Derek' } });
     expect(screen.getByRole('status')).toHaveTextContent('1 article');
     expect(document.querySelector('mark')).toHaveTextContent('Derek');

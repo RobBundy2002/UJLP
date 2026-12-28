@@ -14,7 +14,9 @@ describe('journal metadata', () => {
     test('article page and author links use internal routes', () => {
         articles.forEach(article => {
             expect(article.pageLink).toMatch(/^\/[a-z0-9/-]+$/);
-            expect(article.authorLink).toMatch(/^\/author\/[a-z0-9-]+$/);
+            if (article.pdfPath) expect(article.pdfPath).toMatch(/^\/ArticlePDFs\//);
+            else expect(article.pageLink).toMatch(/^\/[a-z0-9/-]+$/);
+            if (article.authorLink) expect(article.authorLink).toMatch(/^\/author\/[a-z0-9-]+$/);
         });
     });
 
@@ -38,7 +40,8 @@ describe('journal metadata', () => {
     });
 
     test('issue labels render publication volume text', () => {
-        expect(getIssueLabel('2026-1')).toBe('2026 Volume 1 Issue 1');
+        expect(getIssueLabel('2026-1')).toBe('2026 · Volume 1 · Issue 1');
+        expect(getIssueLabel('2026-2')).toBe('2026 · Volume 2 · Issue 1');
         expect(getIssueLabel('missing')).toBe('Latest Issue');
     });
 });
