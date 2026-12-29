@@ -116,4 +116,4 @@ Parameterized routes require a real identifier. Staff routes are also generated 
 ## Content inventory
 
 - Article text files: 8
-- Public PDFs: 13
+- Public PDFs: 14
