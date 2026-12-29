@@ -249,7 +249,67 @@ const session = { access_token: 'local-book-test', user: { id: userId, email: 'r
             assert.equal(await page.getByRole('button', { name: /^About / }).count(), 0);
             assert(await page.locator('.article-meta .article-author-mobile').isVisible());
         }
+        await page.goto(`${base}/journal/issue/2026-2`);
+        const entries = page.locator('.issue-masthead li');
+        await entries.first().waitFor();
+        assert.equal(await entries.count(), 6);
+        const credits = await entries.evaluateAll(items => items.map(item => ({
+            author: item.querySelector('.issue-masthead-name').textContent,
+            path: item.querySelector('.issue-masthead-article').getAttribute('href'),
+            roles: [...item.querySelectorAll('.article-credits dt')].map(term => term.textContent),
+            names: [...item.querySelectorAll('.article-credits dd')].map(names => names.textContent)
+        })));
+        for (const entry of credits) {
+            assert.match(entry.roles[0], /^Executive Editors?$/);
+            assert.match(entry.roles[1], /^Editors?$/);
+            assert.equal(entry.names.filter(Boolean).length, 2);
+        }
+        assert(await page.locator('.issue-masthead').evaluate(node => node.scrollWidth <= node.clientWidth), 'Mobile masthead fits');
+        const paths = credits.map(entry => entry.path);
+        assert.equal(new Set(paths).size, 6);
+        assert.deepEqual(await page.locator('.issue-edition-list h3 a').evaluateAll(links => links.map(link => link.getAttribute('href'))), paths);
+        assert.equal(await page.locator('.issue-edition-featured h2 a').getAttribute('href'), paths[0]);
+        const articlePage = await context.newPage();
+        articlePage.on('pageerror', error => errors.push(error.message));
+        for (const [index, entry] of credits.entries()) {
+            assert.match(entry.path, /^\/[a-z0-9-]+$/);
+            await articlePage.setViewportSize({ width: 375, height: 812 });
+            await articlePage.goto(base + entry.path);
+            await articlePage.locator('.article-reader-text p').first().waitFor();
+            assert.equal(await articlePage.locator('.article-author-mobile').textContent(), entry.author);
+            assert.deepEqual(await articlePage.locator('.article-credits dd').allTextContents(), entry.names);
+            assert(await articlePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), entry.path);
+            if (entry.path === '/who-gets-a-clean-slate-volume-2') {
+                assert.equal(await articlePage.locator('.article-table tbody tr').count(), 6);
+                assert.equal(await articlePage.locator('.article-table tbody tr').first().locator('td').last().textContent(), 'The judge, unless the defendant objects');
+            }
+            const pdf = await articlePage.getByRole('link', { name: 'Open original PDF' }).getAttribute('href');
+            assert.match(pdf, /\.pdf$/i);
+            const response = await context.request.get(base + pdf);
+            assert.match(response.headers()['content-type'], /application\/pdf/);
+            await articlePage.setViewportSize({ width: 1280, height: 900 });
+            await articlePage.getByRole('tab', { name: 'Original PDF' }).waitFor();
+            assert.equal(await articlePage.locator('.article-desktop-contents button:empty').count(), 0);
+            if (index < paths.length - 1) assert.equal(await articlePage.getByRole('link', { name: /^Next article/ }).getAttribute('href'), paths[index + 1]);
+        }
+        await articlePage.close();
+        await page.setViewportSize({ width: 1280, height: 1300 });
+        await page.locator('.issue-masthead').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await page.setViewportSize({ width: 1024, height: 768 });
+        await page.getByRole('button', { name: 'Open book reader' }).click();
+        const december = page.locator('.issue-book-dialog[data-pagination-ready="true"]');
+        await december.waitFor();
+        const spread = december.locator('.book-spread [data-page-index]');
+        for (const [index, entry] of credits.entries()) {
+            await december.getByRole('button', { name: new RegExp(`^Chapter ${index + 1}:`) }).click();
+            await spread.locator('.book-author-byline').getByText(entry.author, { exact: true }).waitFor();
+            assert.deepEqual(await spread.locator('.article-credits dt').allTextContents(), entry.roles);
+            assert.deepEqual(await spread.locator('.article-credits dd').allTextContents(), entry.names, entry.author);
+            assert(await spread.locator('.book-leaf-scroll').evaluateAll(leaves =>
+                leaves.every(leaf => leaf.scrollHeight <= leaf.clientHeight + 1)
+            ), `Chapter ${index + 1} credits fit`);
+        }
         assert.deepEqual(errors, []);
-        console.log('PASS: desktop spreads, mobile PDF access, keyboard turns, chapter tabs, manuscript search, preview, follow, private notes, ribbon, discussion, closing page, and bookshelf.');
+        console.log('PASS: desktop spreads, mobile PDF access, keyboard turns, chapter tabs, manuscript search, preview, follow, private notes, ribbon, discussion, closing page, bookshelf and December editorial credits.');
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => server.close());

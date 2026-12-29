@@ -61,8 +61,8 @@ function ResearchArea() {
         <section className="research-area-works"><div className="section-content">
             <div className="research-area-heading"><span>Published in this field</span><Link to="/journal/index">Complete index →</Link></div>
             {areaArticles.map((article, index) => <article key={article.pageLink}>
-                {article.pdfPath ? <a className="research-area-work-hitbox" href={article.pdfPath} target="_blank" rel="noopener noreferrer" aria-label={`Read ${article.title}`} /> : <Link className="research-area-work-hitbox" to={article.pageLink} aria-label={`Read ${article.title}`} />}
-                <span>{String(index + 1).padStart(2, '0')}</span><div><small>{getIssueLabel(article.issue)} · {article.date}</small><h2>{article.pdfPath ? <a href={article.pdfPath} target="_blank" rel="noopener noreferrer">{article.title}</a> : <Link to={article.pageLink}>{article.title}</Link>}</h2><p>By {article.authorLink ? <Link to={article.authorLink}>{article.author}</Link> : <span>{article.author}</span>}</p></div>
+                <Link className="research-area-work-hitbox" to={article.pageLink} aria-label={`Read ${article.title}`} />
+                <span>{String(index + 1).padStart(2, '0')}</span><div><small>{getIssueLabel(article.issue)} · {article.date}</small><h2><Link to={article.pageLink}>{article.title}</Link></h2><p>By {article.authorLink ? <Link to={article.authorLink}>{article.author}</Link> : <span>{article.author}</span>}</p></div>
             </article>)}
             {!areaArticles.length && <p className="research-area-empty">No published work is attached to this field yet.</p>}
         </div></section>

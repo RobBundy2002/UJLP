@@ -141,42 +141,43 @@
         ],
         [
           {
-            "text": "TABLE 1. Sealing without a petition, by case outcome"
+            "text": "TABLE 1. Sealing without a petition, by case outcome",
+            "tableRows": 6
           }
         ],
         [
           {
-            "text": "Case outcome Sealed without a petition? Who has to act"
+            "text": "Case outcome · Sealed without a petition? · Who has to act"
           }
         ],
         [
           {
-            "text": "Misdemeanor acquittal or Yes, when the case ends The judge, unless the dismissal with prejudice defendant objects § 19.2-392.8(A)"
+            "text": "Misdemeanor acquittal or dismissal with prejudice § 19.2-392.8(A) · Yes, when the case ends · The judge, unless the defendant objects"
           }
         ],
         [
           {
-            "text": "Felony acquittal or Only if the defendant asks right away The defendant and the dismissal with prejudice and the prosecutor agrees prosecutor § 19.2-392.8(B)"
+            "text": "Felony acquittal or dismissal with prejudice § 19.2-392.8(B) · Only if the defendant asks right away and the prosecutor agrees · The defendant and the prosecutor"
           }
         ],
         [
           {
-            "text": "Misdemeanor nolle Not when the case ends. It can be The State Police, then the prosequi or dismissal sealed later in a State Police review court without prejudice held at least once a year, if the person has no convictions and no arrests or § 19.2-392.11 charges in the past three years."
+            "text": "Misdemeanor nolle prosequi or dismissal without prejudice § 19.2-392.11 · Not when the case ends. It can be sealed later in a State Police review held at least once a year, if the person has no convictions and no arrests or charges in the past three years. · The State Police, then the court"
           }
         ],
         [
           {
-            "text": "Felony nolle prosequi or No The person files an dismissal without expungement petition prejudice § 19.2-392.2"
+            "text": "Felony nolle prosequi or dismissal without prejudice § 19.2-392.2 · No · The person files an expungement petition"
           }
         ],
         [
           {
-            "text": "Deferred dismissal No The person files a sealing petition §§ 19.2-392.12, 19.2-392.12:1"
+            "text": "Deferred dismissal §§ 19.2-392.12, 19.2-392.12:1 · No · The person files a sealing petition"
           }
         ],
         [
           {
-            "text": "Conviction Only seven listed misdemeanors, The State Police, then the after seven years with no new court. For anything else, the §§ 19.2-392.6, 19.2-392.7, 19.2-392.12 conviction person files a sealing petition."
+            "text": "Conviction §§ 19.2-392.6, 19.2-392.7, 19.2-392.12 · Only seven listed misdemeanors, after seven years with no new conviction · The State Police, then the court. For anything else, the person files a sealing petition."
           }
         ],
         [

@@ -60,7 +60,7 @@ function fail(message) {
 const errors = [];
 const { issues, articles, researchAreas } = loadJournalData();
 const appRoutes = extractAppRoutes();
-const pdfPaths = extractPdfPaths();
+const pdfPaths = [...new Set([...extractPdfPaths(), ...articles.map(article => article.pdfPath).filter(Boolean)])];
 
 const issueIds = new Set(issues.map(issue => issue.id));
 const articleRoutes = new Set();
@@ -98,7 +98,7 @@ articles.forEach(article => {
     fail(`Article "${article.title}" references unknown research area "${article.researchSlug}".`);
   }
 
-  if (!article.pdfPath && !appRoutes.has(article.pageLink)) {
+  if (!appRoutes.has(article.pageLink)) {
     fail(`Article "${article.title}" pageLink "${article.pageLink}" is not registered in App.js routes.`);
   }
 
@@ -141,4 +141,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Content validation passed: ${articles.length} articles, ${issues.length - 1} issue, ${pdfPaths.length} PDF references.`);
+console.log(`Content validation passed: ${articles.length} articles, ${issues.length - 1} issues, ${pdfPaths.length} PDF references.`);

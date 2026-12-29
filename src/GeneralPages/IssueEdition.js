@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import IssueBook from '../Components/IssueBook';
 import IssueCover from '../Components/IssueCover';
+import ArticleCredits, { hasArticleCredits } from '../Components/ArticleCredits';
 import useJournalSession from '../Hooks/useJournalSession';
 import useNarrowReader from '../Hooks/useNarrowReader';
 import ParticleBackground from '../Components/ParticleBackground';
@@ -14,11 +15,8 @@ function MastheadEntry({ name, profile, article }) {
     return (
         <li>
             <span className="issue-masthead-name">{profile ? <Link to={profile}>{name}</Link> : name}</span>
-            {article && (article.pdfPath ? (
-                <a className="issue-masthead-article" href={article.pdfPath} target="_blank" rel="noopener noreferrer">
-                    {article.title}<span aria-hidden="true"> ↗</span>
-                </a>
-            ) : <Link className="issue-masthead-article" to={article.pageLink}>{article.title}</Link>)}
+            {article && <Link className="issue-masthead-article" to={article.pageLink}>{article.title}</Link>}
+            {hasArticleCredits(article) && <ArticleCredits article={article} />}
         </li>
     );
 }
@@ -82,7 +80,7 @@ function IssueEdition() {
                         <p className="issue-section-kicker">Featured article</p>
                         {featuredArticle ? (
                             <>
-                                <h2>{featuredArticle.pdfPath ? <a href={featuredArticle.pdfPath} target="_blank" rel="noopener noreferrer">{featuredArticle.title}</a> : <Link to={featuredArticle.pageLink}>{featuredArticle.title}</Link>}</h2>
+                                <h2><Link to={featuredArticle.pageLink}>{featuredArticle.title}</Link></h2>
                                 <p className="issue-edition-byline">
                                     By {featuredArticle.authorLink ? (
                                         <Link to={featuredArticle.authorLink}>{featuredArticle.author}</Link>
@@ -92,7 +90,7 @@ function IssueEdition() {
                                 </p>
                                 <p className="issue-edition-excerpt">{featuredArticle.excerpt}</p>
                                 <div className="issue-edition-actions">
-                                    {featuredArticle.pdfPath ? <a href={featuredArticle.pdfPath} target="_blank" rel="noopener noreferrer" className="issue-edition-button">Read article ↗</a> : <Link to={featuredArticle.pageLink} className="issue-edition-button">Read article</Link>}
+                                    <Link to={featuredArticle.pageLink} className="issue-edition-button">Read article</Link>
                                     <Link to="/journal/index" className="issue-edition-button secondary">Browse archive</Link>
                                 </div>
                             </>
@@ -114,7 +112,7 @@ function IssueEdition() {
                                 <li key={article.pageLink || `${issueId}-${article.articleNumber}`}>
                                     <span className="issue-edition-number">{String(article.articleNumber).padStart(2, '0')}</span>
                                     <div>
-                                        <h3>{article.pdfPath ? <a href={article.pdfPath} target="_blank" rel="noopener noreferrer">{article.title}</a> : <Link to={article.pageLink}>{article.title}</Link>}</h3>
+                                        <h3><Link to={article.pageLink}>{article.title}</Link></h3>
                                         <p>
                                             <span>
                                                 {article.authorLink ? (
@@ -142,7 +140,7 @@ function IssueEdition() {
                     </div>
                     <div className="issue-masthead-grid">
                         <div>
-                            <h3>Authors</h3>
+                            <h3>{issueArticles.some(hasArticleCredits) ? 'Authors and editors' : 'Authors'}</h3>
                             <ul>{issueArticles.map(article => (
                                 <MastheadEntry key={article.pageLink} name={article.author} profile={article.authorLink} article={article} />
                             ))}</ul>

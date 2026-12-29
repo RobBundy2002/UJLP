@@ -289,6 +289,25 @@
     --portrait-width: 2.5rem;
 }
 
+.book-leaf .article-credits {
+    margin: 0 0 1.1rem;
+    color: #343739;
+    font: .88rem/1.5 Georgia, serif;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.book-leaf .article-credits > div + div { margin-top: .45rem; }
+
+.book-leaf .article-credits dt {
+    color: #73462f;
+    font: 600 .66rem/1.6 system-ui, sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.book-leaf .article-credits dd { margin: 0; }
+
 .book-closing-author {
     margin-block: 1.5rem;
 }

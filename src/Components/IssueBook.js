@@ -4,6 +4,7 @@ import { createIssuePages, paragraphText, paragraphPieces, searchIssuePages } fr
 import { people } from '../Data/people';
 import { useBrowserState } from '../Hooks/useBrowserState';
 import Portrait from './Portrait';
+import ArticleCredits, { hasArticleCredits } from './ArticleCredits';
 import useBookPagination, { pageElements, mergeParagraphs } from '../Hooks/useBookPagination';
 import Highlight from './Highlight';
 import ShareReadingNote from './ShareReadingNote';
@@ -154,8 +155,9 @@ export default function IssueBook({ issue, articles, session, name, passage, onC
                             onClick={() => previewAuthor(page.article)}>{page.article.author}</button>
                     </div>
                 </header>
+                {hasArticleCredits(page.article) && <ArticleCredits article={page.article} />}
                 {person?.bio && <p>{person.bio}</p>}
-                {page.article.pdfPath && <p><a href={page.article.pdfPath} target="_blank" rel="noopener noreferrer">Open the full article ↗</a></p>}
+                {page.article.pdfPath && <p><Link to={page.article.pageLink}>Open the full article →</Link></p>}
                 <FollowAuthor key={page.article.author} author={page.article.author} session={session} returnTo={returnTo} measuring={measuring} />
             </>;
         }

@@ -755,12 +755,18 @@
 .jh-intro-grid h2, .jh-featured h2, .jh-join h2 { font-size: clamp(2.9rem, 5.5vw, 5.8rem); font-weight: 400; letter-spacing: -.06em; line-height: .92; }
 .jh-intro-copy { padding-top: .45rem; }
 .jh-intro-copy p { color: var(--muted) !important; font-size: 1.02rem; line-height: 1.85; }
-.jh-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(3.5rem, 8vw, 8rem); border-top: 1px solid var(--line); }
+.jh-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(3.5rem, 8vw, 8rem); border-top: 1px solid var(--line); }
 .jh-stats > div { display: flex; align-items: baseline; gap: .8rem; min-height: 126px; padding: 1.7rem 1.5rem 1.3rem 0; border-right: 1px solid var(--line); }
 .jh-stats > div + div { padding-left: 1.5rem; }
 .jh-stats > div:last-child { border-right: 0; }
 .jh-stats strong { color: #f18c62; font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 400; letter-spacing: -.06em; }
 .jh-stats span { max-width: 7rem; color: var(--muted); font-size: .72rem; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; }
+@media (max-width: 960px) {
+    .jh-stats { grid-template-columns: repeat(2, 1fr); }
+    .jh-stats > div:nth-child(odd) { padding-left: 0; }
+    .jh-stats > div:nth-child(even) { border-right: 0; }
+    .jh-stats > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
 
 .jh-featured { padding: clamp(6rem, 11vw, 11rem) clamp(1.5rem, 7vw, 7rem); background: #07111f; border-top: 1px solid var(--line); }
 .home-desktop-issue { display: block; border-top: 1px solid var(--line); background: #07111f; }

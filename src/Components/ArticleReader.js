@@ -20,8 +20,41 @@ function CitationText({ text }) {
     });
 }
 
-function ArticleReader({ articleId, title, author, onAuthorPreview }) {
-    const manuscript = manuscripts[articleId];
+// Retain paragraph IDs for passage links and the fitted book's annotations.
+function renderParagraphs(paragraphs, prefix, renderText) {
+    const blocks = [];
+    for (let i = 0; i < paragraphs.length; i++) {
+        const tokens = paragraphs[i];
+        const id = prefix + i;
+        const rowCount = tokens[0]?.tableRows;
+        if (!rowCount) {
+            blocks.push(<p key={id} id={id}>{tokens.map(renderText)}</p>);
+            continue;
+        }
+        const [headers, ...rows] = paragraphs.slice(i + 1, i + 2 + rowCount).map(row => row[0].text.split(' · '));
+        blocks.push(
+            <div key={id} className="article-table" role="region" aria-labelledby={id} tabIndex={0}>
+                <table>
+                    <caption id={id}>{tokens[0].text}</caption>
+                    <thead><tr id={prefix + (i + 1)}>{headers.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+                    <tbody>{rows.map(([label, ...cells], index) => (
+                        <tr id={prefix + (i + 2 + index)} key={label}>
+                            <th scope="row">{label}</th>
+                            {cells.map((cell, column) => <td key={headers[column + 1]}>{cell}</td>)}
+                        </tr>
+                    ))}</tbody>
+                </table>
+            </div>
+        );
+        i += rowCount + 1;
+    }
+    return blocks;
+}
+
+function ArticleReader({ articleId, title, author, onAuthorPreview, sourcePdf, manuscriptSource }) {
+    const manuscript = manuscriptSource || manuscripts[articleId];
+    const pdfPath = sourcePdf || manuscript.sourcePdf;
+    const hasFootnotes = Object.keys(manuscript.footnotes || {}).length > 0;
     const deepLink = window.location.hash.slice(1).split(':~:text=')[0];
     const [format, setFormat] = useState('online');
     const narrow = useNarrowReader();
@@ -135,14 +168,14 @@ function ArticleReader({ articleId, title, author, onAuthorPreview }) {
     const contents = () => (
         <ol>{manuscript.sections.map(section => (
             <li key={section.id}><button type="button" aria-current={activeSection === section.id ? 'location' : undefined} onClick={() => jumpTo(section.id)}>{section.title}</button></li>
-        ))}<li><button type="button" onClick={() => jumpTo('footnotes')}>Footnotes</button></li></ol>
+        ))}{hasFootnotes && <li><button type="button" onClick={() => jumpTo('footnotes')}>Footnotes</button></li>}</ol>
     );
 
     return (
         <section className="article-reading-room reading-paper" aria-label="Read the article"
             data-text-size={textSize} data-line-spacing={lineSpacing}>
             {narrow ? <div className="article-reader-tabs">
-                <a className="article-mobile-pdf" href={manuscript.sourcePdf} target="_blank" rel="noopener noreferrer">Open original PDF <span aria-hidden="true">↗</span></a>
+                <a className="article-mobile-pdf" href={pdfPath} target="_blank" rel="noopener noreferrer">Open original PDF <span aria-hidden="true">↗</span></a>
             </div> : <div className="article-reader-tabs" role="tablist" aria-label="Article format">
                 {['online', 'pdf'].map(format => <button key={format} id={`${articleId}-tab-${format}`} type="button" role="tab" aria-selected={mode === format} aria-controls={`${articleId}-panel`} tabIndex={mode === format ? 0 : -1} onClick={() => setFormat(format)} onKeyDown={event => {
                     if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
@@ -183,24 +216,24 @@ function ArticleReader({ articleId, title, author, onAuthorPreview }) {
                 {shareUrl && <input aria-label="Passage link" readOnly value={shareUrl} onFocus={event => event.target.select()} />}
             </div>, document.body)}
             <div id={`${articleId}-panel`} role={narrow ? undefined : 'tabpanel'} aria-labelledby={narrow ? undefined : `${articleId}-tab-${mode}`} tabIndex={narrow ? undefined : 0}>
-                {mode === 'pdf' ? <PDFViewer pdfPath={manuscript.sourcePdf} title={title} author={author} /> : <>
+                {mode === 'pdf' ? <PDFViewer pdfPath={pdfPath} title={title} author={author} /> : <>
                     <details className="article-mobile-contents" ref={mobileContentsRef}>
                         <summary>On this page</summary><nav aria-label="Article sections on mobile">{contents()}</nav>
                     </details>
                     <div className="article-reader-layout">
-                        <nav className="article-desktop-contents" aria-label="Article sections"><p>On this page</p>{contents()}<a href={manuscript.sourcePdf} target="_blank" rel="noopener noreferrer">Open published PDF ↗</a></nav>
+                        <nav className="article-desktop-contents" aria-label="Article sections"><p>On this page</p>{contents()}<a href={pdfPath} target="_blank" rel="noopener noreferrer">Open published PDF ↗</a></nav>
                         <div className="article-reader-text" ref={textRef}>
                             {manuscript.sections.map(section => <section key={section.id} ref={element => { sectionRefs.current[section.id] = element; }} aria-labelledby={`${articleId}-${section.id}`}>
                                 <h2 id={`${articleId}-${section.id}`} tabIndex={-1}>{section.title}</h2>
-                                {section.paragraphs.map((tokens, paragraphIndex) => <p key={paragraphIndex} id={`${articleId}-${section.id}-p-${paragraphIndex}`}>{tokens.map((token, tokenIndex) => {
+                                {renderParagraphs(section.paragraphs, `${articleId}-${section.id}-p-`, (token, tokenIndex) => {
                                     if (token.note) return <sup key={tokenIndex}><button type="button" className="article-footnote-reference" id={`${articleId}-ref-${token.note}`} aria-label={`Read footnote ${token.note}`} aria-haspopup="dialog" onClick={event => openNote(token.note, event)}>{token.note}</button></sup>;
                                     return token.italic ? <em key={tokenIndex}>{token.text}</em> : <React.Fragment key={tokenIndex}>{token.text}</React.Fragment>;
-                                })}</p>)}
+                                })}
                             </section>)}
-                            <section className="article-endnotes" aria-labelledby={`${articleId}-footnotes`}>
+                            {hasFootnotes && <section className="article-endnotes" aria-labelledby={`${articleId}-footnotes`}>
                                 <h2 id={`${articleId}-footnotes`} tabIndex={-1}>Footnotes</h2>
                                 <ol>{Object.entries(manuscript.footnotes).map(([number, text]) => <li key={number} id={`${articleId}-note-${number}`} value={Number(number)}><CitationText text={text} /> <button type="button" aria-label={`Return to footnote ${number} in the article`} onClick={() => { const ref = document.getElementById(`${articleId}-ref-${number}`); ref?.scrollIntoView({ block: 'center' }); ref?.focus({ preventScroll: true }); }}>↩</button></li>)}</ol>
-                            </section>
+                            </section>}
                         </div>
                     </div>
                 </>}

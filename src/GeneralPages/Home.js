@@ -3,8 +3,15 @@ import '../Styling/Home.css';
 import { Link } from 'react-router-dom';
 import ParticleBackground from '../Components/ParticleBackground';
 import IssueShelf from '../Components/IssueShelf';
-import { articles, issues } from '../Data/journalData';
-import { currentTeamMemberCount } from '../Data/staffData';
+import { articles, issues, researchAreas } from '../Data/journalData';
+import { people } from '../Data/people';
+
+const journalStats = [
+    ['Articles published', articles.length],
+    ['Issues published', issues.filter(issue => issue.id !== 'all').length],
+    ['Research areas', Object.keys(researchAreas).length],
+    ['Team members', people.length],
+];
 
 function Home() {
     return (
@@ -42,10 +49,10 @@ function Home() {
                             </p>
                     </div>
                 </div>
-                <div className="jh-stats" aria-label="Journal at a glance">
-                    <div><strong>02</strong><span>Articles published</span></div>
-                    <div><strong>{String(currentTeamMemberCount).padStart(2, '0')}</strong><span>Team members</span></div>
-                    <div><strong>04</strong><span>Research areas</span></div>
+                <div className="jh-stats" role="group" aria-label="Journal at a glance">
+                    {journalStats.map(([label, value]) => (
+                        <div key={label}><strong>{String(value).padStart(2, '0')}</strong><span>{label}</span></div>
+                    ))}
                 </div>
             </section>
 

@@ -36,12 +36,129 @@ export const articles = [
         excerpt: 'This essay uses the experiences of Gregory Swanson and John Merchant at the University of Virginia School of Law to examine the limits of legal measures and the role of social change in achieving equal opportunity in higher education.',
         pageLink: '/unequalopportunity'
     },
-    {"title": "Justice on the Waitlist: The Constitutional Cost of an Underfunded Public Defense System", "author": "Ian Gilstrap", "category": "Criminal Justice", "researchSlug": "criminal-justice", "date": "December 2026", "issue": "2026-2", "articleNumber": 1, "pageRange": "1–32", "excerpt": "An examination of the constitutional consequences of underfunded public defense systems and the gap between the right to counsel and access to an appointed lawyer.", "pageLink": "/justice-on-the-waitlist", "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/001 Justice on the Waitlist.pdf"},
-    {"title": "Who Gets a Clean Slate? How Location and Cost Shape Expungement and Sealing Under Virginia’s New Law", "author": "Ryan Arsenault", "category": "Criminal Law", "researchSlug": "criminal-justice", "date": "December 2026", "issue": "2026-2", "articleNumber": 2, "pageRange": "33–45", "excerpt": "A look at how geography, court procedures, and costs shape access to Virginia’s new expungement and record-sealing law.", "pageLink": "/who-gets-a-clean-slate-volume-2", "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/033 Who Gets a Clean Slate-1.pdf"},
-    {"title": "Redefining “Waters of the United States”: Why Congress Must Clarify the Clean Water Act’s Ambiguous Jurisdiction", "author": "Caroline South", "category": "Environmental Law", "researchSlug": "environmental-law", "date": "December 2026", "issue": "2026-2", "articleNumber": 3, "pageRange": "46–52", "excerpt": "An analysis of federal water jurisdiction after Sackett v. EPA and the case for congressional clarification of the Clean Water Act.", "pageLink": "/redefining-waters-of-the-united-states", "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/046 Redefining Waters of the United States.pdf"},
-    {"title": "The Cost of Automatic Justice: The Constitutional Deficiencies of Statutory Exclusion", "author": "Amy Cherian", "category": "Constitutional Law", "researchSlug": "constitutional-law", "date": "December 2026", "issue": "2026-2", "articleNumber": 4, "pageRange": "53–65", "excerpt": "A constitutional critique of statutory exclusion and its effect on juveniles transferred into adult court.", "pageLink": "/the-cost-of-automatic-justice", "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/053 The Cost of Automatic Justice-1.pdf"},
-    {"title": "The Legal Balancing Act of Sharenting", "author": "Alexis Chen", "category": "Privacy Law", "researchSlug": "privacy-law", "date": "December 2026", "issue": "2026-2", "articleNumber": 5, "pageRange": "66–77", "excerpt": "An exploration of the legal and privacy interests raised when parents create and share a child’s digital footprint.", "pageLink": "/the-legal-balancing-act-of-sharenting", "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/066 The Legal Balancing Act of Sharenting-1.pdf"},
-    {"title": "Beyond the Bruise: Emotional Harm in Child Domestic-Violence Cases Under Virginia Law", "author": "Pauline Tsui", "category": "Family Law", "researchSlug": "family-law", "date": "December 2026", "issue": "2026-2", "articleNumber": 6, "pageRange": "78–89", "excerpt": "A proposal for clearer Virginia standards for identifying and evaluating emotional harm to children exposed to domestic violence.", "pageLink": "/beyond-the-bruise", "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/078-Beyond-the-Bruise.docx"}
+    {
+        "title": "Justice on the Waitlist: The Constitutional Cost of an Underfunded Public Defense System",
+        "author": "Ian Gilstrap",
+        "category": "Criminal Justice",
+        "researchSlug": "criminal-justice",
+        "date": "December 2026",
+        "issue": "2026-2",
+        "articleNumber": 1,
+        "pageRange": "1–32",
+        "excerpt": "An examination of the constitutional consequences of underfunded public defense systems and the gap between the right to counsel and access to an appointed lawyer.",
+        "pageLink": "/justice-on-the-waitlist",
+        "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/001 Justice on the Waitlist.pdf",
+        "executiveEditors": [
+            "Shelby Eliasek"
+        ],
+        "editors": [
+            "Aayush Tendulkar",
+            "Monica Sarkisian",
+            "Beauford Matthews"
+        ]
+    },
+    {
+        "title": "Who Gets a Clean Slate? How Location and Cost Shape Expungement and Sealing Under Virginia’s New Law",
+        "author": "Ryan Arsenault",
+        "category": "Criminal Law",
+        "researchSlug": "criminal-justice",
+        "date": "December 2026",
+        "issue": "2026-2",
+        "articleNumber": 2,
+        "pageRange": "33–45",
+        "excerpt": "A look at how geography, court procedures, and costs shape access to Virginia’s new expungement and record-sealing law.",
+        "pageLink": "/who-gets-a-clean-slate-volume-2",
+        "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/033 Who Gets a Clean Slate-1.pdf",
+        "executiveEditors": [
+            "Derek Tsai"
+        ],
+        "editors": [
+            "Max Levy",
+            "Matthew Len"
+        ]
+    },
+    {
+        "title": "Redefining “Waters of the United States”: Why Congress Must Clarify the Clean Water Act’s Ambiguous Jurisdiction",
+        "author": "Caroline South",
+        "category": "Environmental Law",
+        "researchSlug": "environmental-law",
+        "date": "December 2026",
+        "issue": "2026-2",
+        "articleNumber": 3,
+        "pageRange": "46–52",
+        "excerpt": "An analysis of federal water jurisdiction after Sackett v. EPA and the case for congressional clarification of the Clean Water Act.",
+        "pageLink": "/redefining-waters-of-the-united-states",
+        "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/046 Redefining Waters of the United States.pdf",
+        "executiveEditors": [
+            "Casey Pita"
+        ],
+        "editors": [
+            "Skylar Dalil",
+            "Mimi Reschly-Krasowski",
+            "Eunbin Lee"
+        ]
+    },
+    {
+        "title": "The Cost of Automatic Justice: The Constitutional Deficiencies of Statutory Exclusion",
+        "author": "Amy Cherian",
+        "category": "Constitutional Law",
+        "researchSlug": "constitutional-law",
+        "date": "December 2026",
+        "issue": "2026-2",
+        "articleNumber": 4,
+        "pageRange": "53–65",
+        "excerpt": "A constitutional critique of statutory exclusion and its effect on juveniles transferred into adult court.",
+        "pageLink": "/the-cost-of-automatic-justice",
+        "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/053 The Cost of Automatic Justice-1.pdf",
+        "executiveEditors": [
+            "Evan Proudkii"
+        ],
+        "editors": [
+            "Ava Wilkins",
+            "Annabelle Bragdon",
+            "Yinou Zhang"
+        ]
+    },
+    {
+        "title": "The Legal Balancing Act of Sharenting",
+        "author": "Alexis Chen",
+        "category": "Privacy Law",
+        "researchSlug": "privacy-law",
+        "date": "December 2026",
+        "issue": "2026-2",
+        "articleNumber": 5,
+        "pageRange": "66–77",
+        "excerpt": "An exploration of the legal and privacy interests raised when parents create and share a child’s digital footprint.",
+        "pageLink": "/the-legal-balancing-act-of-sharenting",
+        "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/066 The Legal Balancing Act of Sharenting-1.pdf",
+        "executiveEditors": [
+            "Will Olszewski"
+        ],
+        "editors": [
+            "Rylie Reid",
+            "Ava Ross"
+        ]
+    },
+    {
+        "title": "Beyond the Bruise: Emotional Harm in Child Domestic Violence Cases Under Virginia Law",
+        "author": "Pauline Tsui",
+        "category": "Family Law",
+        "researchSlug": "family-law",
+        "date": "December 2026",
+        "issue": "2026-2",
+        "articleNumber": 6,
+        "pageRange": "78–94",
+        "excerpt": "A proposal for clearer Virginia standards for identifying and evaluating emotional harm to children exposed to domestic violence.",
+        "pageLink": "/beyond-the-bruise",
+        "pdfPath": "/ArticlePDFs/Volume-2-Issue-1/078 Beyond the Bruise.pdf",
+        "executiveEditors": [
+            "Will Olszewski"
+        ],
+        "editors": [
+            "Lindsey Dufault",
+            "Catherine Ziegler"
+        ]
+    }
 ];
 
 export const getIssueLabel = (issueId) => {

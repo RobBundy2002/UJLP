@@ -67,6 +67,12 @@ for (const issue of issues.filter(item => item.id !== 'all')) {
         const first = compact(word ? word.body.slice(0, 1000) : pages[0]);
         check(first.includes(compact(article.title)) && first.includes(compact(article.author)) && compact(article.date) === date,
             `${slug}: article title, author, or date differs from metadata`);
+        if (article.executiveEditors || article.editors) {
+            const [lead, team] = [article.executiveEditors || [], article.editors || []];
+            const credit = lead.join(', ') + ' (Executive Editor), ' + team.slice(0, -1).join(', ') + ', and ' + team.at(-1);
+            check(lead.length > 0 && team.length > 0 && first.includes(compact(credit)),
+                `${slug}: editorial credits differ from the first page of the published PDF`);
+        }
         check(matchesCover(word ? compact(word.header) : first), `${slug}: article masthead differs from issue metadata`);
         if (issuePages) {
             check(pages && pages.every((page, pageIndex) => compact(page) === compact(issuePages[offset + pageIndex] || '')),

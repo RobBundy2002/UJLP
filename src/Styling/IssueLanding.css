@@ -175,6 +175,34 @@
     color: var(--jh-ember);
 }
 
+.issue-masthead li:has(.article-credits) {
+    display: flex;
+    flex-direction: column;
+}
+
+.issue-masthead .article-credits {
+    display: grid;
+    gap: .65rem;
+    margin: auto 0 0;
+    padding-top: 1rem;
+    color: var(--jh-ink);
+    font: .9rem/1.55 Inter, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.issue-masthead .article-credits dt {
+    color: var(--jh-ember);
+    font-size: .67rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+
+.issue-masthead .article-credits dd {
+    margin: .1rem 0 0;
+    text-wrap: pretty;
+}
+
 @media (min-width: 781px) {
     .issue-masthead-grid,
     .issue-masthead-grid > :only-child ul {

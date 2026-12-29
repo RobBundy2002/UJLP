@@ -308,10 +308,11 @@
 .jh-issue .issue-edition-featured h2 {
     margin: 0;
     color: var(--jh-ink);
-    font-size: clamp(2.35rem, 4.9vw, 4.9rem);
+    font-size: clamp(1.75rem, 3.1vw, 3rem);
     font-weight: 400;
-    letter-spacing: -.07em;
-    line-height: .95;
+    letter-spacing: -.035em;
+    line-height: 1.12;
+    text-wrap: balance;
 }
 
 .jh-issue .issue-edition-featured h2 a,

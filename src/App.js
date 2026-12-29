@@ -29,6 +29,7 @@ import Charlie from './Bios/Charlie'
 import Rhett from './Bios/Rhett';
 import logo from "./HeaderLogo.jpeg";
 import UnequalOpportunity from "./ArticlePages/UnequalOpportunity";
+import JournalArticle from "./ArticlePages/JournalArticle";
 import SchoolhouseSecrets from "./ArticlePages/SchoolhouseSecrets";
 import JoinTheTeam from "./GeneralPages/JoinTheTeam";
 import ComingSoon1 from "./Bios/ComingSoon1";
@@ -503,6 +504,12 @@ function App() {
                         <Route path="/author/comingsoon8" element={<BioFrame name="Coming Soon 8"><ComingSoon8 /></BioFrame>} />
                         <Route path="/unequalopportunity" element={<UnequalOpportunity />} />
                         <Route path="/schoolhousesecrets" element={<SchoolhouseSecrets />} />
+                        <Route path="/justice-on-the-waitlist" element={<JournalArticle />} />
+                        <Route path="/who-gets-a-clean-slate-volume-2" element={<JournalArticle />} />
+                        <Route path="/redefining-waters-of-the-united-states" element={<JournalArticle />} />
+                        <Route path="/the-cost-of-automatic-justice" element={<JournalArticle />} />
+                        <Route path="/the-legal-balancing-act-of-sharenting" element={<JournalArticle />} />
+                        <Route path="/beyond-the-bruise" element={<JournalArticle />} />
                         <Route path="*" element={<Navigate to="/" />} />
                     </Routes>
                 </main>

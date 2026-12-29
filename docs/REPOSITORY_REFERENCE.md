@@ -89,6 +89,12 @@ Parameterized routes require a real identifier. Staff routes are also generated 
 - `/author/comingsoon8`
 - `/unequalopportunity`
 - `/schoolhousesecrets`
+- `/justice-on-the-waitlist`
+- `/who-gets-a-clean-slate-volume-2`
+- `/redefining-waters-of-the-united-states`
+- `/the-cost-of-automatic-justice`
+- `/the-legal-balancing-act-of-sharenting`
+- `/beyond-the-bruise`
 - `*`
 
 ## Fixture-only routes
